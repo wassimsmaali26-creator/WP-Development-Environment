@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#141322;font-family:'Inter Display','Inter',sans-serif;color:#fff}
+</style></head><body><svg id="s" fill="#fff" width="2400" height="1500" viewBox="0 0 2400 1500"></svg>
+<script src="character.js"></script><script>
+const S=document.getElementById('s');
+const ages=[['bebe','BÉBÉ','0 AN','#3E3A86'],['enfant','ENFANT','6 ANS','#2F7356'],['ado','ADO','15 ANS','#80406A'],['adulte','ADULTE','30 ANS','#2F5788'],['vieux','VIEUX','75 ANS','#8A6330']];
+let h=`<defs><radialGradient id="spot" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+h+=`<text x="1200" y="92" text-anchor="middle" font-size="64" font-weight="900" letter-spacing="2">LA ROUE DE LA VIE</text>`;
+h+=`<text x="1200" y="140" text-anchor="middle" font-size="28" font-weight="600" fill="#FF9A2E" letter-spacing="6">PLANCHE DU PERSONNAGE</text>`;
+const pw=440,gap=24,x0=(2400-(5*pw+4*gap))/2;
+ages.forEach(([k,n,a,c],i)=>{const x=x0+i*(pw+gap),y=180,ph=760;
+ h+=`<rect x="${x}" y="${y}" width="${pw}" height="${ph}" rx="28" fill="${c}"/><rect x="${x}" y="${y}" width="${pw}" height="${ph}" rx="28" fill="url(#spot)"/>`;
+ h+=`<line x1="${x+40}" y1="${y+620}" x2="${x+pw-40}" y2="${y+620}" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>`;
+ h+=`<g transform="translate(${x+pw/2} ${y+620}) scale(1.25)">${character({age:k,expr:k==='bebe'?'joie':(k==='vieux'?'fier':'neutre')})}</g>`;
+ h+=`<text x="${x+pw/2}" y="${y+690}" text-anchor="middle" font-size="40" font-weight="900">${n}</text>`;
+ h+=`<text x="${x+pw/2}" y="${y+730}" text-anchor="middle" font-size="26" font-weight="700" fill="#FFD7A8">${a}</text>`;});
+const ex=[['neutre','NEUTRE'],['joie','HEUREUX'],['fier','FIER'],['surpris','SURPRIS'],['epuise','ÉPUISÉ'],['triste','ÉMU / TRISTE']];
+const ew=360,eg=20,ex0=(2400-(6*ew+5*eg))/2;
+ex.forEach(([k,n],i)=>{const x=ex0+i*(ew+eg),y=980,ph=440;
+ h+=`<rect x="${x}" y="${y}" width="${ew}" height="${ph}" rx="24" fill="#22203A"/>`;
+ h+=`<clipPath id="c${i}"><rect x="${x}" y="${y}" width="${ew}" height="${ph-70}" rx="24"/></clipPath>`;
+ h+=`<g clip-path="url(#c${i})"><g transform="translate(${x+ew/2} ${y+800}) scale(1.6)">${character({age:'adulte',expr:k})}</g></g>`;
+ h+=`<text x="${x+ew/2}" y="${y+ph-24}" text-anchor="middle" font-size="32" font-weight="900">${n}</text>`;});
+S.innerHTML=h;
+</script></body></html>
