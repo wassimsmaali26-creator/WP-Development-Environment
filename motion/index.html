@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development Environment — motion</title>
+<meta name="claude:search" content="Un film d'animation de 24 secondes qui présente l'extension WordPress Development Environment et ses cinq outils : blocage de l'indexation, rafraîchissement des permaliens, connexion sans mot de passe en local, écran d'erreur détaillé et affichage du template utilisé. Fond noir, grande typographie sans empattement, un interrupteur vert qui sert de fil conducteur. Lecture, pause et barre de progression pour se déplacer dans l'animation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: keynote calme, une idée par plan, beaucoup de noir et d'air.
+   IDEA: l'interrupteur « mode développement » qu'on bascule une fois, et tout se déroule.
+   PICTURE: une scène 16:9 ; chaque outil montré en train de marcher dans une petite fenêtre.
+   COLOUR and TYPE: noir #000, texte #f5f5f7, gris #98989d, vert #30d158 réservé à l'état « activé » ; Inter serré + JetBrains Mono pour le code.
+   LAYOUT: scène 1920×1080 mise à l'échelle, contrôles sous la scène (lecture, pause, barre de progression). */
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--dim:#98989d;--card:#161618;--line:#2c2c2e;--on:#30d158;--err:#ff453a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+.wrap{position:fixed;inset:0;display:grid;grid-template-rows:1fr auto}
+.view{position:relative;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:radial-gradient(1200px 700px at 50% 120%,#0d1f14 0%,#000 60%)}
+.sc{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
+h1,h2,p{margin:0}
+.hero{text-align:center;font-weight:700;font-size:132px;line-height:1.04;letter-spacing:-.035em}
+.hero span{display:block}
+.hero .g{color:var(--dim)}
+.tgbox{display:flex;flex-direction:column;align-items:center;gap:56px}
+.tg{width:360px;height:216px;border-radius:999px;background:#3a3a3c;position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.06)}
+.tg i{position:absolute;top:18px;left:18px;width:180px;height:180px;border-radius:50%;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.tgl{font-size:64px;font-weight:700;letter-spacing:-.03em;text-align:center;line-height:1.1}
+.tgl small{display:block;font-size:40px;font-weight:500;color:var(--dim);letter-spacing:-.015em;margin-top:18px}
+.f{grid-template-columns:640px 860px;gap:120px;place-content:center;place-items:center start}
+.f h2{font-size:84px;line-height:1.04;letter-spacing:-.035em;font-weight:700}
+.f p{font-size:38px;line-height:1.3;color:var(--dim);margin-top:28px;letter-spacing:-.01em}
+.f p b{color:var(--ink);font-weight:600}
+.win{width:860px;height:560px;border-radius:36px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 60px 120px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.bar{height:64px;display:flex;align-items:center;gap:12px;padding:0 28px;border-bottom:1px solid var(--line);font-size:22px;color:var(--dim)}
+.bar u{width:16px;height:16px;border-radius:50%;background:#3a3a3c;text-decoration:none}
+.bar em{font-style:normal;margin-left:18px}
+.code{font:500 34px/1.6 "JetBrains Mono",ui-monospace,monospace;padding:48px 56px;white-space:pre}
+.code .k{color:var(--dim)}.code .v{color:var(--ink)}.code .on{color:var(--on)}
+.cur{display:inline-block;width:18px;height:40px;background:var(--on);vertical-align:-6px;margin-left:4px}
+.url{display:flex;align-items:center;justify-content:space-between;margin:40px 48px 0;padding:0 36px;height:96px;border-radius:24px;background:#0b0b0c;font:500 32px "JetBrains Mono",monospace}
+.st{position:relative;width:110px;height:48px;overflow:hidden;font-weight:600}
+.st span{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px}
+.st .bad{background:rgba(255,69,58,.18);color:#ff6961}
+.st .ok{background:rgba(48,209,88,.18);color:var(--on)}
+.spin{position:absolute;left:50%;bottom:56px;margin-left:-110px;width:220px;height:220px}
+.fld{margin:0 72px;height:92px;border-radius:22px;background:#0b0b0c;display:flex;align-items:center;padding:0 32px;font-size:34px;gap:14px}
+.fld+.fld{margin-top:24px}
+.fld .lab{color:var(--dim);width:220px;font-size:26px}
+.dots i{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--ink);margin-right:10px}
+.badge{position:absolute;left:72px;right:72px;bottom:56px;height:96px;border-radius:999px;background:var(--on);color:#00210b;display:flex;align-items:center;justify-content:center;gap:16px;font-size:34px;font-weight:700}
+.errh{background:#2a0f0e;padding:34px 48px;border-bottom:1px solid #4a1614}
+.errh b{display:block;color:#ff6961;font-size:24px;font-weight:600;letter-spacing:.01em}
+.errh span{display:block;font-size:36px;font-weight:600;margin-top:8px;letter-spacing:-.01em}
+.stk{padding:22px 48px;font:500 26px/1.9 "JetBrains Mono",monospace;color:var(--dim)}
+.stk div:first-child{color:var(--ink)}
+.stk s{text-decoration:none;color:#ff6961}
+.pg{padding:44px 56px;display:grid;gap:22px}
+.pg i{display:block;height:28px;border-radius:10px;background:#2c2c2e}
+.pg .hd{height:200px;border-radius:20px;background:linear-gradient(135deg,#2c2c2e,#1f1f21)}
+.chip{position:absolute;right:40px;top:96px;padding:18px 30px;border-radius:20px;background:#fff;color:#000;font:600 30px "JetBrains Mono",monospace;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.chip small{display:block;font:500 20px Inter,sans-serif;color:#6e6e73;margin-bottom:4px}
+.ptr{position:absolute;width:44px;height:44px;left:520px;top:400px}
+.end{text-align:center}
+.end h2{font-size:120px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.end p{font-size:38px;color:var(--dim);margin-top:30px;letter-spacing:-.01em}
+.row{display:flex;gap:22px;justify-content:center;margin-bottom:84px}
+.pill{display:flex;align-items:center;gap:14px;height:76px;padding:0 30px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:26px;font-weight:600}
+.pill svg{width:30px;height:30px}
+.mini{display:inline-block;width:150px;height:90px;border-radius:999px;background:var(--on);position:relative;vertical-align:-6px;margin-right:34px}
+.mini::after{content:"";position:absolute;right:8px;top:8px;width:74px;height:74px;border-radius:50%;background:#fff}
+svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ctl{display:flex;align-items:center;gap:14px;padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));background:#0b0b0c;border-top:1px solid #1c1c1e}
+.ctl button{width:44px;height:44px;border-radius:50%;border:0;background:#2c2c2e;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.ctl button:focus-visible,.ctl input:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.ctl button svg{width:20px;height:20px}
+.ctl input{flex:1;accent-color:var(--on);height:44px}
+.ctl output{font:500 14px "JetBrains Mono",monospace;color:var(--dim);white-space:nowrap;width:9ch;text-align:right}
+.render .ctl{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="view" id="view">
+  <div class="stage" id="stage" role="img" aria-label="Animation : l'extension WordPress Development Environment présente ses cinq outils pour développer en local.">
+
+   <section class="sc" id="s1"><h1 class="hero"><span>Ton site WordPress.</span><span class="g">En local, sans friction.</span></h1></section>
+
+   <section class="sc" id="s2"><div class="tgbox">
+     <div class="tg" id="tg"><i></i></div>
+     <div class="tgl">Mode développement<small>Une extension. Cinq raccourcis.</small></div>
+   </div></section>
+
+   <section class="sc f" id="f0">
+    <div><h2>Invisible pour Google.</h2><p>L'indexation est coupée et le <b>robots.txt</b> bloque tous les moteurs.</p></div>
+    <div class="win"><div class="bar"><u></u><u></u><u></u><em>robots.txt</em></div>
+     <div class="code"><span class="k">User-agent:</span> <span class="v ty">*</span>
+<span class="k">Disallow:</span> <span class="on ty">/</span><span class="cur"></span></div></div>
+   </section>
+
+   <section class="sc f" id="f1">
+    <div><h2>Permaliens à jour.</h2><p>Les règles de réécriture sont régénérées. Fini les 404 sur tes <b>custom post types</b>.</p></div>
+    <div class="win"><div class="bar"><u></u><u></u><u></u><em>Navigateur</em></div>
+     <div class="url"><span>/projets/atelier-bois</span><span class="st"><span class="bad">404</span><span class="ok">200</span></span></div>
+     <svg class="spin" viewBox="0 0 48 48" style="color:var(--on)"><path d="M38 16a16 16 0 1 0 2 12"/><path d="M40 6v10H30"/></svg>
+    </div>
+   </section>
+
+   <section class="sc f" id="f2">
+    <div><h2>Connexion sans mot de passe.</h2><p>Choisis l'utilisateur, tape n'importe quoi. <b>Seulement depuis localhost.</b></p></div>
+    <div class="win"><div class="bar"><u></u><u></u><u></u><em>wp-login.php</em></div>
+     <div style="height:56px"></div>
+     <div class="fld"><span class="lab">Identifiant</span><span class="ty">admin</span></div>
+     <div class="fld"><span class="lab">Mot de passe</span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+     <div class="badge"><svg viewBox="0 0 24 24" width="36" height="36" style="stroke-width:3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Connecté · 127.0.0.1</div>
+    </div>
+   </section>
+
+   <section class="sc f" id="f3">
+    <div><h2>Des erreurs lisibles.</h2><p>Whoops remplace l'écran blanc par la <b>pile d'appels</b> complète.</p></div>
+    <div class="win"><div class="bar"><u></u><u></u><u></u><em>Whoops</em></div>
+     <div class="errh"><b>ErrorException</b><span>Undefined variable $post_id</span></div>
+     <div class="stk"><div>functions.php <s>:42</s></div><div>template-loader.php :106</div><div>wp-blog-header.php :19</div><div>index.php :17</div></div>
+    </div>
+   </section>
+
+   <section class="sc f" id="f4">
+    <div><h2>Quel template ?</h2><p>La page affiche le <b>fichier de thème</b> qui la génère.</p></div>
+    <div class="win"><div class="bar"><u></u><u></u><u></u><em>Article</em></div>
+     <div class="pg"><i class="hd"></i><i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:55%"></i></div>
+     <div class="chip"><small>Template</small>single-projet.php</div>
+     <svg class="ptr" viewBox="0 0 24 24" style="fill:#fff;stroke:#000;stroke-width:1.2"><path d="M5 3l14 8-6 1.5L10 19z"/></svg>
+    </div>
+   </section>
+
+   <section class="sc" id="s4"><div class="end">
+     <div class="row" id="pills"></div>
+     <h2><span class="mini"></span>Development Environment</h2>
+     <p>Pour WordPress · PHP 7 · WordPress 4.8.1 et plus</p>
+   </div></section>
+  </div>
+ </div>
+ <div class="ctl">
+  <button id="pp" aria-label="Pause"><svg viewBox="0 0 24 24" id="ppi"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button id="rs" aria-label="Revoir depuis le début"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg></button>
+  <input id="sc" type="range" min="0" max="1000" value="0" aria-label="Position dans l'animation">
+  <output id="tm">0,0 s</output>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const render=location.hash==='#render';
+if(render)document.body.classList.add('render');
+
+/* Scène 1920×1080 mise à l'échelle de la fenêtre */
+const view=$('#view'),stage=$('#stage');
+const fit=()=>{const k=Math.min(view.clientWidth/1920,view.clientHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`};
+const ro=new ResizeObserver(fit);ro.observe(view);
+
+/* Icônes des pastilles finales */
+const ic={
+ idx:'<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/>',
+ rw:'<path d="M19 8a8 8 0 1 0 1 7"/><path d="M20 3v5h-5"/>',
+ key:'<circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l3 3"/>',
+ err:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+ tpl:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'};
+const items=[['idx','Indexation coupée'],['rw','Permaliens'],['key','Connexion locale'],['err','Whoops'],['tpl','Templates']];
+$('#pills').innerHTML=items.map(([k,t])=>`<div class="pill"><svg viewBox="0 0 24 24" style="color:var(--on)">${ic[k]}</svg>${t}</div>`).join('');
+
+/* Texte tapé lettre par lettre */
+$$('.ty').forEach(el=>{el.innerHTML=[...el.textContent].map(c=>`<span>${c}</span>`).join('')});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches && !render;
+const M=v=>reduce?0:v;               /* déplacements coupés si mouvement réduit */
+const B=v=>reduce?'blur(0px)':`blur(${v}px)`;
+const ease='power3.out';
+
+gsap.set('.sc',{opacity:0});
+const tl=gsap.timeline({paused:true,defaults:{ease,duration:.9}});
+
+/* 1 — accroche */
+tl.addLabel('intro',.3)
+  .set('#s1',{opacity:1},'intro')
+  .from('#s1 .hero span',{opacity:0,y:M(60),filter:B(18),stagger:.55,duration:1.1},'intro')
+  .to('#s1',{opacity:0,scale:reduce?1:.96,filter:B(10),duration:.6,ease:'power2.in'},'+=1.1');
+
+/* 2 — l'interrupteur, élément signature */
+tl.addLabel('switch')
+  .set('#s2',{opacity:1},'switch')
+  .from('#tg',{opacity:0,scale:reduce?1:.8,duration:.7,ease:'back.out(1.6)'},'switch')
+  .from('#s2 .tgl',{opacity:0,y:M(30),filter:B(10)},'switch+=.2')
+  .to('#tg i',{x:144,duration:.55,ease:'power2.inOut'},'switch+=1.2')
+  .to('#tg',{backgroundColor:'#30d158',duration:.4},'<.1')
+  .to('.stage',{backgroundImage:'radial-gradient(1200px 700px at 50% 120%,#0f3a1d 0%,#000 60%)',duration:.8},'<')
+  .to('#s2',{opacity:0,y:M(-40),filter:B(10),duration:.6,ease:'power2.in'},'+=1');
+
+/* 3 — un plan par outil */
+const enter=(id)=>{const t=gsap.timeline();
+  t.set(id,{opacity:1})
+   .from(`${id} h2`,{opacity:0,y:M(50),filter:B(14)})
+   .from(`${id} p`,{opacity:0,y:M(30),filter:B(10)},'<.15')
+   .from(`${id} .win`,{opacity:0,x:M(120),scale:reduce?1:.94,duration:1.1},'<-.1');
+  return t};
+const exit=id=>gsap.to(id,{opacity:0,y:M(-50),filter:B(12),duration:.55,ease:'power2.in'});
+
+const scenes=[
+ ['#f0',t=>t.from('#f0 .ty span',{opacity:0,duration:.01,stagger:.12},'-=.4')
+           .to('#f0 .cur',{opacity:0,repeat:3,yoyo:true,duration:.25,ease:'steps(1)'})],
+ ['#f1',t=>t.to('#f1 .spin',{rotation:360,transformOrigin:'50% 50%',duration:1.1,ease:'power2.inOut'},'-=.3')
+           .to('#f1 .bad',{yPercent:-100,duration:.4},'-=.25')
+           .from('#f1 .ok',{yPercent:100,duration:.4},'<')],
+ ['#f2',t=>t.from('#f2 .ty span',{opacity:0,duration:.01,stagger:.09},'-=.4')
+           .from('#f2 .dots i',{scale:0,duration:.2,stagger:.07,ease:'back.out(3)'})
+           .from('#f2 .badge',{opacity:0,y:M(40),scale:reduce?1:.9,duration:.6,ease:'back.out(1.7)'},'+=.15')],
+ ['#f3',t=>t.from('#f3 .errh',{opacity:0,x:M(-80),duration:.6},'-=.35')
+           .from('#f3 .stk div',{opacity:0,x:M(-30),stagger:.12,duration:.45},'-=.2')],
+ ['#f4',t=>t.from('#f4 .ptr',{opacity:0,x:M(160),y:M(140),duration:.9,ease:'power2.inOut'},'-=.4')
+           .from('#f4 .chip',{opacity:0,scale:reduce?1:.6,transformOrigin:'100% 0',duration:.5,ease:'back.out(2)'},'-=.1')]
+];
+scenes.forEach(([id,act],i)=>{
+  tl.addLabel('tool'+i);
+  const t=enter(id);act(t);
+  tl.add(t,'tool'+i).add(exit(id),'+=1.3');
+});
+
+/* 4 — conclusion */
+tl.addLabel('end')
+  .set('#s4',{opacity:1},'end')
+  .from('#pills .pill',{opacity:0,y:M(40),scale:reduce?1:.9,stagger:.1,duration:.6,ease:'back.out(1.6)'},'end')
+  .from('#s4 h2',{opacity:0,y:M(40),filter:B(16),duration:1.1},'end+=.5')
+  .from('#s4 p',{opacity:0,y:M(20),filter:B(8)},'end+=.9')
+  .to({},{duration:2});
+
+/* Contrôles : lecture, pause, barre de progression */
+const pp=$('#pp'),ppi=$('#ppi'),sc=$('#sc'),tm=$('#tm');
+const D=tl.duration();
+const icon=()=>{const p=!tl.paused()&&tl.progress()<1;ppi.innerHTML=p?'<path d="M8 5v14M16 5v14"/>':'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>';pp.setAttribute('aria-label',p?'Pause':'Lecture')};
+tl.eventCallback('onUpdate',()=>{sc.value=Math.round(tl.progress()*1000);tm.textContent=tl.time().toFixed(1).replace('.',',')+' s';});
+tl.eventCallback('onComplete',icon);
+pp.addEventListener('click',()=>{if(tl.progress()>=1)tl.restart();else tl.paused(!tl.paused());icon()});
+$('#rs').addEventListener('click',()=>{tl.restart();icon()});
+sc.addEventListener('input',()=>{tl.pause().progress(sc.value/1000);icon()});
+addEventListener('keydown',e=>{if(e.key===' '&&e.target===document.body){e.preventDefault();pp.click()}});
+
+window.tl=tl;window.D=D;
+if(render){tl.progress(0)}
+else if(reduce){tl.progress(1);icon()}   /* mouvement réduit : image finale, lecture au choix */
+else{document.fonts.ready.then(()=>{tl.play();icon()})}
+}
+</script>
+</body>
+</html>
