@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aléatoire — edit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Figtree:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Figtree:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: edit TikTok, calme et sûr de lui, coupé sur les 808.
    IDEA: elle écrit, il s'en fiche. Il lance ALÉATOIRE, balaie ses notifs, répond « mdr » et verrouille.
@@ -43,12 +43,12 @@ svg{display:block}
 /* ---------- fond d'écran ---------- */
 #wp{background:radial-gradient(70% 38% at 18% 14%,#4157a0 0%,rgba(65,87,160,0) 70%),radial-gradient(60% 40% at 92% 52%,#6a4690 0%,rgba(106,70,144,0) 70%),radial-gradient(90% 45% at 30% 100%,#133a63 0%,rgba(19,58,99,0) 70%),linear-gradient(172deg,#1b2350 0%,#0e1534 52%,#080b1d 100%)}
 /* ---------- écran verrouillé de départ ---------- */
-#dateA{position:absolute;left:0;right:0;top:66px;text-align:center;font:600 20px/24px Inter;color:rgba(255,255,255,.88)}
-#clockA{position:absolute;left:0;right:0;top:86px;text-align:center;font:700 98px/1 Inter;letter-spacing:-.035em;color:rgba(255,255,255,.94)}
+#dateA{position:absolute;left:0;right:0;top:64px;text-align:center;font:600 19.5px/24px Inter;letter-spacing:-.01em;color:rgba(255,255,255,.86)}
+#clockA{position:absolute;left:0;right:0;top:82px;text-align:center;font:700 112px/1 Inter;letter-spacing:-.045em;color:rgba(255,255,255,.9);text-shadow:0 1px 0 rgba(255,255,255,.35),0 0 18px rgba(170,190,255,.18)}
 #nst{position:absolute;left:16px;top:640px;width:361px;height:66px}
-.nf{position:absolute;left:0;top:0;width:361px;min-height:66px;border-radius:24px;padding:12px 14px 12px 62px;
- background:rgba(120,120,132,.34);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
- box-shadow:inset 0 .6px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1);transform-origin:50% 100%}
+.nf{position:absolute;left:0;top:0;width:361px;min-height:66px;border-radius:26px;padding:12px 14px 12px 62px;
+ background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.09));backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+ box-shadow:inset 0 1.2px 0 rgba(255,255,255,.42),inset 0 0 0 .9px rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.06);transform-origin:50% 100%}
 .av{position:absolute;width:38px;height:38px;border-radius:50%;background:linear-gradient(#a9afbc,#848997);font:500 18px/38px Inter;text-align:center;color:#fff;letter-spacing:0}
 .nf .av{left:12px;top:50%;margin-top:-19px}
 .bdg{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:5px;background:linear-gradient(#5bf675,#0cbd2a);box-shadow:0 0 0 1.5px rgba(48,48,56,.9)}
@@ -62,7 +62,8 @@ svg{display:block}
 #home{visibility:hidden}
 .wd{position:absolute;top:66px;width:155px;height:155px;border-radius:22px;overflow:hidden}
 .ap{position:absolute;width:62px;text-align:center}
-.ap .ic{width:62px;height:62px;border-radius:14px;overflow:hidden;position:relative}
+.ap .ic{width:62px;height:62px;border-radius:15.5px;overflow:hidden;position:relative}
+.ap .ic::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1.1px 0 rgba(255,255,255,.5),inset 0 0 0 .7px rgba(255,255,255,.22),inset 0 -1px 1px rgba(0,0,0,.12);background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%)}
 .ap .ic svg{width:62px;height:62px}
 .ap span{display:block;margin:5px -12px 0;font:500 11.5px/14px Inter;letter-spacing:-.01em;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .rbdg{position:absolute;right:-7px;top:-7px;min-width:23px;height:23px;border-radius:12px;background:#ff3b30;font:500 14px/23px Inter;text-align:center;color:#fff;padding:0 6px;z-index:2}
@@ -113,7 +114,7 @@ svg{display:block}
 #npB{position:absolute;left:24px;right:24px;top:706px;height:24px;display:flex;justify-content:space-between;align-items:center}
 /* ---------- bannière ---------- */
 #ban{position:absolute;left:8px;width:377px;top:56px;min-height:70px;border-radius:26px;padding:13px 16px 13px 64px;z-index:30;visibility:hidden;
- background:rgba(44,44,48,.78);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);box-shadow:inset 0 .7px 0 rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.35)}
+ background:linear-gradient(180deg,rgba(70,66,64,.62),rgba(40,38,38,.7));backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);box-shadow:inset 0 1.2px 0 rgba(255,255,255,.38),inset 0 0 0 .9px rgba(255,255,255,.16),0 12px 30px rgba(0,0,0,.35)}
 #ban .av{left:14px;top:50%;margin-top:-19px}
 #ban b{display:block;font:600 15px/20px Inter}
 #ban p{font:400 15px/20px Inter}
@@ -140,17 +141,17 @@ svg{display:block}
 #typ i{width:8px;height:8px;border-radius:50%;background:#8d8d93}
 #mIn{position:absolute;left:0;top:470px;width:393px;height:40px}
 #mPlus{left:12px;top:2px;width:36px;height:36px}
-#mFld{position:absolute;left:56px;right:12px;top:2px;height:36px;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);font:400 17px/34px Inter;padding:0 40px 0 13px;letter-spacing:-.025em;white-space:nowrap;overflow:hidden}
+#mFld{position:absolute;left:56px;right:12px;top:2px;height:36px;border-radius:18px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 .8px rgba(255,255,255,.12);font:400 17px/34px Inter;padding:0 40px 0 13px;letter-spacing:-.025em;white-space:nowrap;overflow:hidden}
 #mPh{color:rgba(255,255,255,.32)}
 .car{display:inline-block;width:2px;height:21px;vertical-align:-4px;background:#0b84fe;margin-left:1px;border-radius:1px}
 #mMic{position:absolute;right:9px;top:7px}
 #mSend{position:absolute;right:3px;top:2px;width:30px;height:30px;border-radius:50%;background:#0b84fe;display:grid;place-items:center;visibility:hidden}
-#kb{position:absolute;left:0;top:516px;width:393px;height:336px;background:linear-gradient(180deg,#2f2f31,#262628);border-radius:0}
+#kb{position:absolute;left:0;top:516px;width:393px;height:336px;background:linear-gradient(180deg,rgba(52,52,56,.96),rgba(36,36,40,.98));border-radius:30px 30px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 .7px rgba(255,255,255,.07)}
 #qt{position:absolute;left:0;top:4px;width:393px;height:40px;display:flex}
 #qt div{flex:1;text-align:center;font:400 16.5px/40px Inter;color:#fff;letter-spacing:-.02em;position:relative;white-space:nowrap}
 #qt div+div::before{content:"";position:absolute;left:0;top:11px;height:18px;width:1px;background:rgba(255,255,255,.18)}
-.k{position:absolute;height:42px;border-radius:8.5px;background:#5c5c5f;box-shadow:0 1px 0 rgba(0,0,0,.45);font:400 23px/42px Inter;text-align:center;color:#fff;letter-spacing:0}
-.k.f{background:#3b3b3d;display:grid;place-items:center;font-size:16px}
+.k{position:absolute;height:42px;border-radius:10px;background:#626266;box-shadow:inset 0 .6px 0 rgba(255,255,255,.12);font:400 23px/42px Inter;text-align:center;color:#fff;letter-spacing:0}
+.k.f{background:#434347;display:grid;place-items:center;font-size:16px}
 .k.on{background:#7a7a7e}
 .k.f.on{background:#5c5c5f}
 #kpop{position:absolute;width:50px;height:58px;border-radius:10px;background:#7a7a7e;font:400 33px/52px Inter;text-align:center;color:#fff;visibility:hidden;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -191,7 +192,20 @@ svg{display:block}
 .rw .th.r{border-radius:50%;background:#333;display:grid;place-items:center}
 .rw b{display:block;font:600 16px/20px Figtree;letter-spacing:-.005em}
 .rw .dots{margin-left:auto;margin-right:4px}
-#rig{position:absolute;inset:0}
+#rig,#flt{position:absolute;inset:0}
+#flt{transform-origin:50% 50%}
+.pop{position:absolute;visibility:hidden}
+.pin2{position:absolute;left:0;top:0;transform-origin:0 0;color:#fff;font-family:Inter,system-ui,sans-serif;letter-spacing:-.015em}
+#pst{position:relative;width:361px;height:66px}
+.pop .nf,#pban{background:linear-gradient(180deg,rgba(64,66,80,.74),rgba(30,32,42,.82));backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);box-shadow:inset 0 1.2px 0 rgba(255,255,255,.45),inset 0 0 0 .9px rgba(255,255,255,.2),0 16px 36px rgba(10,15,30,.32)}
+#pban{position:relative;width:377px;min-height:70px;border-radius:26px;padding:13px 16px 13px 64px}
+#pban .av{left:14px;top:50%;margin-top:-19px}
+#pban b{display:block;font:600 15px/20px Inter}#pban p{font:400 15px/20px Inter}#pban small{position:absolute;right:16px;top:13px;font:400 13px/20px Inter;color:rgba(255,255,255,.55)}
+#pC{left:180px;top:500px;width:720px;height:720px;border-radius:20px;box-shadow:0 50px 110px rgba(20,25,40,.45),0 16px 40px rgba(20,25,40,.3)}
+#pmdr{position:relative;display:inline-block;padding:7px 12px 8px;border-radius:18px;background:#0b84fe;font:400 17px/22px Inter;letter-spacing:-.025em;white-space:nowrap;box-shadow:0 10px 26px rgba(10,40,90,.35)}
+#pmdr svg{position:absolute;right:-5px;bottom:0}
+#glint{position:absolute;top:-30%;left:0;width:110px;height:160%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.28),rgba(255,255,255,0));transform:skewX(-18deg);pointer-events:none}
+#ring{position:absolute;inset:0;border-radius:50%;border:2px solid #1ed760;opacity:0}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 </style>
 </head>
@@ -201,7 +215,7 @@ svg{display:block}
  <filter id="mbX" x="-40%" y="-20%" width="180%" height="140%"><feGaussianBlur id="mbXg" stdDeviation="0 0"/></filter>
 </defs></svg>
 <div id="stage">
- <div id="rig">
+ <div id="rig"><div id="flt">
  <div id="phone">
   <i class="pbtn" style="left:-6px;top:236px;height:52px"></i>
   <i class="pbtn" style="left:-6px;top:322px;height:96px"></i>
@@ -225,7 +239,11 @@ svg{display:block}
  </div>
  <div id="hero"></div>
  <div id="pan"><div id="panBg"></div><div id="pin"></div></div>
- </div>
+ <div class="pop" id="pN"><div class="pin2" style="transform:scale(2.55)"><div id="pst"></div></div></div>
+ <div class="pop" id="pB"><div class="pin2" style="transform:scale(2.55)"><div id="pban"></div></div></div>
+ <div class="pop cv" id="pC"></div>
+ <div class="pop" id="pM"><div class="pin2" style="transform:scale(6)"><div id="pmdr">mdr<svg viewBox="0 0 16 20" width="16" height="20"><path d="M0 0c.4 9.6 5 16.6 15.6 19.6C9 20.6 3.2 18.8 0 15.8z" fill="#0b84fe"/></svg></div></div></div>
+ </div></div>
  <div id="flash"></div>
 </div>
 
@@ -344,7 +362,7 @@ $('#alb').innerHTML=`<div class="A" style="left:10px;top:56px">${I.chevL}</div><
 /* ================= Spotify : lecteur ================= */
 $('#np').innerHTML=`<div id="npH">${I.chevD}<b>ALÉATOIRE</b>${I.dots()}</div><div id="npCov" class="cv"></div>
  <div id="npT">ALÉATOIRE</div><div id="npA" class="sub">${eb}<span>Iss</span></div>
- <div id="npAdd"><span id="npAdd0">${I.plusC()}</span><span id="npAdd1" style="opacity:0">${I.checkC}</span></div>
+ <div id="npAdd"><span id="npAdd0">${I.plusC()}</span><span id="npAdd1" style="opacity:0">${I.checkC}</span><i id="ring"></i></div>
  <div id="npBar"><div id="npFill"></div><div id="npKnob"></div></div><div id="npTm"><span id="npE">0:12</span><span id="npR">-2:24</span></div>
  <div class="ctl" style="left:38px">${I.shuffle('#1ed760',27)}<i id="shdot"></i></div><div class="ctl" style="left:114px">${I.prev}</div>
  <div class="ctl" id="npPlay" style="left:196.5px">${I.pause('#000',30)}</div><div class="ctl" style="left:279px">${I.next}</div><div class="ctl" style="left:355px">${I.repeat}</div>
@@ -376,7 +394,9 @@ $('#lockB').innerHTML=`<div id="hdB">21:07<span>Lun. 7 déc.</span></div><div id
  <div class="qb" style="left:46px">${I.torch}</div><div id="nB"><i></i>1 notification</div><div class="qb" style="left:288.7px">${I.cam}</div>`;
 
 /* ================= calque flottant ================= */
-$('#hero').innerHTML=spotLogo(186);
+$('#hero').innerHTML=spotLogo(186)+'<i id="glint"></i>';
+$('#pst').innerHTML=[0,1,2].map(i=>nf(i,LINA[i]).replace(`id="nf${i}"`,`id="pnf${i}"`)).join('');
+$('#pban').innerHTML=`<div class="av">L${badge}</div><b>Lina</b><p id="pbanT">${LINA[3]}</p><small>maintenant</small>`;
 const art=`<div class="th r">${I.person}</div>`;
 const ROW={
  song:`<div class="th cv"></div><div><b>ALÉATOIRE</b><div class="sub">${eb}Titre • Iss</div></div><span class="dots">${I.dots('#b3b3b3',22)}</span>`,
@@ -387,6 +407,9 @@ $('#pin').innerHTML=`<div id="sf">${I.mag('#121212',22,2.8)}<span id="sfq"><span
 
 /* ================= caméra ================= */
 const K=568/393,PX=244,PY=332,CX=296,CY=627.5;
+/* calque des éléments sortis : centre visé et largeur naturelle en px */
+const POP={pN:{cx:540,cy:760,w:361*2.55,h:66*2.55},pB:{cx:540,cy:600,w:377*2.55,h:70*2.55},pC:{cx:540,cy:860,w:720,h:720},pM:{cx:640,cy:820,w:0,h:37*6}};
+['pN','pB'].forEach(id=>gsap.set('#'+id,{left:POP[id].cx-POP[id].w/2,top:POP[id].cy-POP[id].h/2,width:POP[id].w,height:POP[id].h}));
 const ptRect=el=>{let x=0,y=0,e=el;while(e&&e.id!=='ui'){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}};
 const lookPt=(px,py,s,fx=540,fy=960)=>{const lx=12+px*K,ly=12+py*K;return{x:fx-PX-CX-s*(lx-CX),y:fy-PY-CY-s*(ly-CY),scale:s}};
 const look=(sel,s,fx,fy)=>{const r=ptRect($(sel));return lookPt(r.x+r.w/2,r.y+r.h/2,s,fx,fy)};
@@ -394,45 +417,66 @@ const WHOLE=(s=1.08,fy=960)=>lookPt(196.5,426,s,540,fy);
 
 /* ================= minutage ================= */
 const D=S.D;
-const T={n1:.34,n2:.995,n3:1.545,zin:.46,zout:1.975,unlock:2.422,dive:2.864,hero:3.306,press:3.75,stretch:4.19,panel:4.58,ty0:4.62,ty1:5.3,
- pick:5.52,back:5.64,drop:D,np:6.842,push:8.168,b1:9.105,b1off:9.92,like:10.378,b2:11.155,open:11.885,
- m0:12.42,m1:12.96,del0:13.22,del1:13.52,k1:13.65,k2:13.85,k3:14.15,send:14.355,deliv:14.6,typing:14.8,wide:15.24,lock:15.735,wake:16.265,out:18.35,end:S.end};
+const T={n1:.34,n2:.995,n3:1.545,pop:.56,zout:1.975,unlock:2.422,dive:2.864,hero:3.306,press:3.75,stretch:4.19,panel:4.58,ty0:4.62,ty1:5.3,
+ pick:5.52,back:5.64,drop:D,np:6.842,push:8.168,b1:9.105,b1off:9.92,like:10.378,b2:11.155,open:11.885,mo:12.1,
+ m0:12.56,m1:13.04,del0:13.22,del1:13.52,k1:13.65,k2:13.85,k3:14.15,send:14.355,deliv:14.6,typing:14.8,mpop:14.42,mback:15.12,wide:15.24,lock:15.735,wake:16.265,out:18.35,end:S.end};
 
 const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out',duration:.5}});
 const SFX=[];const sfx=(t,k)=>SFX.push([+(+t).toFixed(3),k]);
 const cam=(t,v,d=.5,ease='power3.inOut',more={})=>tl.to('#phone',{...v,duration:d,ease,...more},t);
 const mb=(t,id,amt,d)=>tl.fromTo(id,{attr:{stdDeviation:id==='#mbYg'?`0 ${amt}`:`${amt} 0`}},{attr:{stdDeviation:'0 0'},duration:d,ease:'power2.out',immediateRender:false},t);
+const mbIn=(t,id,amt,d)=>tl.fromTo(id,{attr:{stdDeviation:'0 0'}},{attr:{stdDeviation:id==='#mbYg'?`0 ${amt}`:`${amt} 0`},duration:d,ease:'power2.in',immediateRender:false},t);
 const flash=(t,a=.45,d=.3)=>tl.fromTo('#flash',{opacity:a},{opacity:0,duration:d,ease:'power2.out',immediateRender:false},t);
 const punch=(t,sel,s=1.04,d=.32)=>tl.fromTo(sel,{scale:s},{scale:1,duration:d,ease:'power2.out',immediateRender:false},t);
 const shake=(t,a=14)=>{const q=gsap.timeline();for(let i=0;i<5;i++)q.to('#rig',{x:(rnd()-.5)*a*2,y:(rnd()-.5)*a*2,duration:.03,ease:'none'});q.to('#rig',{x:0,y:0,duration:.06});tl.add(q,t)};
 const tap=(t,sel,s=.94)=>{tl.to(sel,{scale:s,duration:.07,ease:'power2.in'},t-.07).to(sel,{scale:1,duration:.22,ease:'back.out(3)'},t);sfx(t,'tap')};
+/* plans de caméra (position du téléphone) */
+const C={rise:WHOLE(1.0),n:WHOLE(.86,1030),alb:lookPt(196.5,470,1.85,540,760),alb2:lookPt(196.5,470,1.97,540,760),np:WHOLE(1.2,940),push:lookPt(196.5,470,1.5,540,940),
+ bd:WHOLE(.95,1040),like:lookPt(230,522,1.7,540,940),type:lookPt(196.5,486,1.92,540,860),msg:lookPt(196.5,372,1.55,500,880),wide:WHOLE(1.18,940),lock:WHOLE(1.26,930),lock2:WHOLE(1.36,930)};
+/* éléments qui sortent du téléphone : on part de leur place exacte à l'écran */
+const onStage=(r,c)=>{const sc=c.scale,lx=12+(r.x+r.w/2)*K,ly=12+(r.y+r.h/2)*K;return{x:PX+c.x+CX+sc*(lx-CX),y:PY+c.y+CY+sc*(ly-CY),w:r.w*K*sc}};
+const popFrom=(id,r,c)=>{const p=POP[id],o=onStage(r,c);return{x:o.x-p.cx,y:o.y-p.cy,scale:o.w/p.w}};
+const dim=(t,on,d=.35)=>{tl.fromTo('#phone',{filter:on?'brightness(1) blur(0px)':'brightness(.48) blur(5px)'},{filter:on?'brightness(.48) blur(5px)':'brightness(1) blur(0px)',duration:d,ease:'power2.out',immediateRender:false},t);if(!on)tl.set('#phone',{filter:'none'},t+d+.01)};
 
 gsap.set('#phone',{transformOrigin:'50% 50%',transformPerspective:2600,x:0,y:1550});
-gsap.set(['#nf0','#nf1','#nf2','#nB'],{opacity:0});gsap.set('#mini',{opacity:0,y:80});
+gsap.set(['#pN','#pB','#pC','#pM'],{transformOrigin:'50% 50%',transformPerspective:1800});
+gsap.set('#pan',{transformPerspective:2000});gsap.set('#hero',{transformPerspective:1400});
+gsap.set(['#nf0','#nf1','#nf2','#pnf0','#pnf1','#pnf2','#nB'],{opacity:0});gsap.set('#mini',{opacity:0,y:80});gsap.set('#npCov',{opacity:0});
 
-/* 1 — elle écrit, l'écran verrouillé s'allume */
-tl.set('#phone',{filter:'url(#mbY)'},0).fromTo('#phone',{y:1550,rotationX:16},{...WHOLE(1.02),rotationX:0,duration:.46,ease:'power4.out',immediateRender:false},0);
-mb(0,'#mbYg',70,.42);tl.set('#phone',{filter:'none'},.46);sfx(0,'whoosh');
-const nIn=(t,i)=>{tl.fromTo(`#nf${i}`,{opacity:0,y:34,scale:.9},{opacity:1,y:0,scale:1,duration:.42,ease:'back.out(1.5)',immediateRender:false},t);sfx(t,'note')};
+/* 1 — elle écrit : les notifs sortent du téléphone */
+tl.set('#phone',{filter:'url(#mbY)'},0).fromTo('#phone',{y:1550,rotationX:38,rotation:-7},{...C.rise,rotationX:0,rotation:0,duration:.5,ease:'power4.out',immediateRender:false},0);
+mb(0,'#mbYg',80,.45);tl.set('#phone',{filter:'none'},.5);sfx(0,'whoosh');
+const NS=i=>`#nf${i},#pnf${i}`,NC=i=>['.ct','.av','small'].map(c=>`#nf${i} ${c},#pnf${i} ${c}`).join(',');
+const nIn=(t,i)=>{tl.fromTo(NS(i),{opacity:0,y:34,scale:.9},{opacity:1,y:0,scale:1,duration:.42,ease:'back.out(1.5)',immediateRender:false},t);sfx(t,'note')};
 nIn(T.n1,0);
-tl.to('#nf0',{y:9,scale:.95,duration:.32},T.n2).to('#nf0 .ct,#nf0 .av,#nf0 small',{opacity:0,duration:.07},T.n2).to('#nf0',{backgroundColor:'rgba(120,120,132,.22)',duration:.3},T.n2);nIn(T.n2,1);
-tl.to('#nf0',{y:17,scale:.9,duration:.32},T.n3).to('#nf1',{y:9,scale:.95,duration:.32},T.n3).to('#nf1 .ct,#nf1 .av,#nf1 small',{opacity:0,duration:.07},T.n3).to('#nf1',{backgroundColor:'rgba(120,120,132,.22)',duration:.3},T.n3);nIn(T.n3,2);
-cam(T.zin,lookPt(196.5,676,1.78,540,930),.48);
-[T.n2,T.n3].forEach(t=>punch(t,'#nst',1.025,.3));
-cam(T.zout,WHOLE(1.0),.42);
-/* il déverrouille sans répondre */
+tl.to(NS(0),{y:9,scale:.95,opacity:.8,duration:.32},T.n2).to(NC(0),{opacity:0,duration:.07},T.n2);nIn(T.n2,1);
+tl.to(NS(0),{y:17,scale:.9,opacity:.55,duration:.32},T.n3).to(NS(1),{y:9,scale:.95,opacity:.8,duration:.32},T.n3).to(NC(1),{opacity:0,duration:.07},T.n3);nIn(T.n3,2);
+const rN={x:16,y:640,w:361,h:66};
+tl.set('#pN',{visibility:'visible',...popFrom('pN',rN,C.rise)},T.pop).set('#nst',{opacity:0},T.pop)
+  .to('#pN',{x:0,y:0,scale:1,duration:.46,ease:'power3.out'},T.pop)
+  .fromTo('#pN',{rotationX:28},{rotationX:0,duration:.6,ease:'power3.out',immediateRender:false},T.pop)
+  .to('#pN',{rotationY:-8,rotationX:4,duration:T.zout-T.pop-.4,ease:'sine.inOut'},T.pop+.4);
+cam(T.pop,C.n,.46);dim(T.pop,true,.4);sfx(T.pop,'zoom');
+[T.n2,T.n3].forEach(t=>punch(t,'#pst',1.04,.3));
+/* il balaie ses messages sans les lire */
+tl.set('#pN',{filter:'url(#mbX)'},T.zout).to('#pN',{x:-1350,rotation:-12,rotationY:-35,duration:.3,ease:'power3.in'},T.zout).set('#pN',{visibility:'hidden',filter:'none'},T.zout+.31);
+mbIn(T.zout,'#mbXg',60,.3);sfx(T.zout,'swipe');
+cam(T.zout+.05,C.rise,.4);dim(T.zout+.05,false,.35);
+/* déverrouillage */
 sfx(T.unlock,'swipe');
 tl.to('#lockA',{y:-220,duration:.26,ease:'power2.in'},T.unlock-.08).to('#lockA',{opacity:0,duration:.15,ease:'none'},T.unlock-.02)
   .to('#hi',{y:-60,opacity:0,duration:.2,ease:'power2.in'},T.unlock-.06).to('#hi',{y:0,opacity:1,duration:.2},T.unlock+.3)
   .set('#home',{visibility:'visible'},T.unlock+.06)
-  .fromTo('#home .wd,#home .ap,#hsrch,#dock',{opacity:0,scale:1.22},{opacity:1,scale:1,duration:.4,ease:'power3.out',stagger:{each:.01,from:'center'},immediateRender:false},T.unlock+.06)
-  .to('#phone',{rotationY:-10,rotationX:5,duration:.44,ease:'sine.inOut'},T.unlock);
+  .fromTo('#home',{filter:'blur(7px)'},{filter:'blur(0px)',duration:.34,ease:'power2.out',immediateRender:false},T.unlock+.06).set('#home',{filter:'none'},T.unlock+.41)
+  .fromTo('#home .wd,#home .ap,#hsrch,#dock',{opacity:0,scale:1.25},{opacity:1,scale:1,duration:.4,ease:'power3.out',stagger:{each:.01,from:'center'},immediateRender:false},T.unlock+.06)
+  .to('#phone',{rotationY:-18,rotationX:7,rotation:-2,duration:.44,ease:'sine.inOut'},T.unlock);
 /* 2 — il plonge vers Spotify */
-cam(T.dive,{...look('#spIc',3.35),rotationY:0,rotationX:0},T.hero-T.dive,'power4.in');
+cam(T.dive,{...look('#spIc',3.35),rotationY:0,rotationX:0,rotation:0},T.hero-T.dive,'power4.in');
 tl.set('#phone',{filter:'url(#mbX)'},T.hero-.16);mb(T.hero-.16,'#mbXg',26,.2);sfx(T.dive,'zoom');
 tl.set('#hero',{visibility:'visible'},T.hero).set('#phone',{opacity:0,filter:'none'},T.hero)
-  .fromTo('#hero',{scale:1},{scale:1.06,duration:.25,ease:'power2.out',immediateRender:false},T.hero).to('#hero',{scale:1,duration:.3,ease:'power2.inOut'},T.hero+.25)
-  .to('#hero',{scale:.88,duration:.08,ease:'power2.in'},T.press-.08).to('#hero',{scale:1,duration:.26,ease:'back.out(3)'},T.press);
+  .fromTo('#hero',{scale:1,rotationY:-30},{scale:1.07,rotationY:0,duration:.3,ease:'power2.out',immediateRender:false},T.hero).to('#hero',{scale:1,duration:.3,ease:'power2.inOut'},T.hero+.3)
+  .fromTo('#glint',{x:-260},{x:420,duration:.5,ease:'power2.inOut',immediateRender:false},T.hero+.1)
+  .to('#hero',{scale:.86,duration:.08,ease:'power2.in'},T.press-.08).to('#hero',{scale:1,duration:.26,ease:'back.out(3)'},T.press);
 sfx(T.press,'tap');
 /* l'icône s'étire et devient la barre de recherche de Spotify */
 const F=2.6016;
@@ -443,6 +487,7 @@ tl.to('#hero',{left:60+12*F,top:560+12*F,width:345*F,height:42*F,borderRadius:6*
 mb(T.stretch+.08,'#mbXg',34,.3);sfx(T.stretch,'stretch');
 gsap.set('#panBg',{clipPath:`inset(${12*F}px ${12*F}px ${672-54*F}px ${12*F}px round ${6*F}px)`});
 tl.set('#pan',{visibility:'visible'},T.panel).set('#hero',{visibility:'hidden'},T.panel+.02)
+  .fromTo('#pan',{rotationX:0},{rotationX:14,duration:.3,ease:'power2.out',immediateRender:false},T.ty0).to('#pan',{rotationX:0,rotationY:-6,duration:.7,ease:'power2.inOut'},T.ty0+.3)
   .to('#panBg',{clipPath:'inset(0px 0px 0px 0px round 44px)',duration:.42,ease:'power3.out'},T.ty0)
   .to('#sf',{backgroundColor:'#2a2a2a',color:'#ffffff',width:276,duration:.25,ease:'power2.out'},T.ty0)
   .to('#annul',{opacity:1,duration:.25},T.ty0+.08)
@@ -450,45 +495,56 @@ tl.set('#pan',{visibility:'visible'},T.panel).set('#hero',{visibility:'hidden'},
 const Q='iss aléatoire',dq=(T.ty1-T.ty0)/(Q.length-1),QT=[...Q].map((_,i)=>T.ty0+i*dq);
 QT.forEach(t=>sfx(t,'key'));
 tl.fromTo('.rw',{opacity:0,y:-10},{opacity:1,y:0,duration:.25,stagger:.05,immediateRender:false},QT[2]);
-tl.to('#pan',{scale:1.035,duration:T.pick-T.ty0,ease:'none',transformOrigin:'50% 30%'},T.ty0);
-/* il touche le single */
+tl.to('#pan',{scale:1.05,duration:T.pick-T.ty0,ease:'none',transformOrigin:'50% 30%'},T.ty0);
+/* il touche le single : passage éclair vers l'app */
 tap(T.pick,'#rw1',.97);tl.to('#rw1',{backgroundColor:'#2a2a2a',duration:.06},T.pick-.05);
-tl.to('#pan',{scale:1.12,opacity:0,duration:.16,ease:'power2.in'},T.back)
-  .set('#alb',{visibility:'visible'},T.back).set('#home',{visibility:'hidden'},T.back)
-  .set('#phone',{...lookPt(196.5,470,2.3,540,760),rotationY:0,rotationX:0,opacity:0},T.back)
-  .to('#phone',{opacity:1,duration:.16},T.back+.08)
-  .to('#phone',{...lookPt(196.5,470,1.85,540,760),duration:T.drop-T.back-.06,ease:'power2.out'},T.back+.06)
-  .set('#pan',{visibility:'hidden'},T.back+.23);
-sfx(T.back,'whoosh');
-/* 3 — lecture : le drop */
+tl.set('#pan',{filter:'url(#mbX)'},T.back).to('#pan',{x:-1400,rotationY:-30,duration:.2,ease:'power3.in'},T.back).set('#pan',{visibility:'hidden',filter:'none'},T.back+.21);
+mbIn(T.back,'#mbXg',55,.2);
+tl.set('#alb',{visibility:'visible'},T.back).set('#home',{visibility:'hidden'},T.back)
+  .set('#phone',{...C.alb,x:C.alb.x+1450,rotationY:28,rotationX:0,rotation:0,opacity:1,filter:'url(#mbX)'},T.back+.2)
+  .to('#phone',{...C.alb,rotationY:0,duration:.42,ease:'power3.out'},T.back+.2).set('#phone',{filter:'none'},T.back+.52)
+  .to('#phone',{...C.alb2,duration:T.drop-T.back-.62,ease:'power2.in'},T.back+.62);
+mb(T.back+.2,'#mbXg',55,.32);sfx(T.back,'whoosh');
+/* 3 — lecture : le drop, la pochette s'envole */
 tap(T.drop,'#albPlay',.86);
-tl.set('#trkT',{color:'#1ed760'},T.drop)
-  .fromTo('#mini',{y:80,opacity:0},{y:0,opacity:1,duration:.3,immediateRender:false},T.drop+.05);
-flash(T.drop,.42,.32);shake(T.drop,16);punch(T.drop,'#albCov',1.06,.4);
-/* le lecteur s'ouvre */
+tl.set('#trkT',{color:'#1ed760'},T.drop).fromTo('#mini',{y:80,opacity:0},{y:0,opacity:1,duration:.3,immediateRender:false},T.drop+.05);
+flash(T.drop,.42,.32);shake(T.drop,18);
+tl.set('#pC',{visibility:'visible',...popFrom('pC',{x:68.5,y:96,w:256,h:256},C.alb2),rotationY:0,rotation:0},T.drop).set('#albCov',{opacity:0},T.drop)
+  .to('#pC',{x:0,y:0,scale:1,duration:.44,ease:'power3.out'},T.drop)
+  .to('#pC',{rotationY:360,duration:.62,ease:'power2.inOut'},T.drop)
+  .fromTo('#pC',{rotation:-10},{rotation:0,duration:.5,ease:'back.out(2)',immediateRender:false},T.drop)
+  .to('#pC',{...popFrom('pC',{x:24,y:116,w:345,h:345},C.np),duration:.5,ease:'power3.inOut'},T.np)
+  .set('#npCov',{opacity:1},T.np+.5).set('#pC',{visibility:'hidden'},T.np+.5);
 sfx(T.np,'swipe');
 tl.set('#np',{visibility:'visible'},T.np).fromTo('#np',{y:852},{y:0,duration:.42,ease:'power3.out',immediateRender:false},T.np);
-cam(T.np,WHOLE(1.2,940),.5);
+cam(T.np,C.np,.5);
 tl.set('#alb',{visibility:'hidden'},T.np+.45);
-punch(7.72,'#npCov',1.035,.35);
-cam(T.push,lookPt(196.5,470,1.5,540,940),T.b1-T.push-.05,'sine.inOut');
-/* elle relance : bannière balayée */
-const banIn=(t,txt)=>{tl.set('#ban',{visibility:'visible'},t)
-  .fromTo('#ban',{y:-130,scale:.9,opacity:0},{y:0,scale:1,opacity:1,duration:.45,ease:'back.out(1.3)',immediateRender:false},t);sfx(t,'ding')};
-banIn(T.b1,LINA[3]);cam(T.b1,lookPt(196.5,96,1.72,540,760),.42);
-tl.to('#ban',{y:-150,opacity:0,duration:.26,ease:'power2.in'},T.b1off).set('#ban',{visibility:'hidden'},T.b1off+.27);sfx(T.b1off,'swipe');
-cam(T.b1off+.05,lookPt(230,522,1.7,540,940),.42);
-/* il ajoute le son à ses titres likés */
-tap(T.like,'#npAdd',.82);tl.to('#npAdd0',{opacity:0,duration:.08},T.like).fromTo('#npAdd1',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},T.like);
-cam(T.like+.3,WHOLE(1.2,940),T.b2-T.like-.3,'power2.inOut');
-banIn(T.b2,LINA[4]);cam(T.b2,lookPt(196.5,96,1.72,540,760),.42);
+tl.fromTo('#phone',{rotationY:0},{rotationY:14,duration:.5,ease:'sine.out',immediateRender:false},T.np+.5).to('#phone',{rotationY:0,duration:.8,ease:'sine.inOut'},T.push-.2);
+cam(T.push,C.push,T.b1-T.push-.05,'sine.inOut');
+/* elle relance : la bannière sort du téléphone, il la balaie */
+const banIn=(t)=>{tl.set('#ban',{visibility:'visible'},t).fromTo('#ban',{y:-130,scale:.9,opacity:0},{y:0,scale:1,opacity:1,duration:.45,ease:'back.out(1.3)',immediateRender:false},t);sfx(t,'ding')};
+const rB0=ptRect($('#ban')),rBm={...rB0,y:rB0.y-14};
+const banPop=(t,c)=>{tl.set('#pB',{visibility:'visible',...popFrom('pB',rBm,c),rotation:0,rotationY:0},t).set('#ban',{visibility:'hidden'},t)
+  .to('#pB',{x:0,y:0,scale:1,duration:.42,ease:'power3.out'},t).fromTo('#pB',{rotationX:24},{rotationX:0,duration:.55,ease:'power3.out',immediateRender:false},t)
+  .to('#pB',{rotationY:6,duration:.6,ease:'sine.inOut'},t+.42);cam(t,C.bd,.45);dim(t,true,.4);sfx(t,'zoom')};
+banIn(T.b1);banPop(T.b1+.18,C.push);
+tl.set('#pB',{filter:'url(#mbY)'},T.b1off).to('#pB',{y:-1200,duration:.28,ease:'power3.in'},T.b1off).set('#pB',{visibility:'hidden',filter:'none'},T.b1off+.29);
+mbIn(T.b1off,'#mbYg',60,.28);sfx(T.b1off,'swipe');
+dim(T.b1off+.05,false,.3);cam(T.b1off+.05,C.like,.42);
+/* il like le son à la place */
+tap(T.like,'#npAdd',.82);tl.to('#npAdd0',{opacity:0,duration:.08},T.like).fromTo('#npAdd1',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},T.like)
+  .fromTo('#ring',{scale:1,opacity:1},{scale:2.6,opacity:0,duration:.45,ease:'power2.out',immediateRender:false},T.like);
+cam(T.like+.3,C.np,T.b2-T.like-.3,'power2.inOut');
+banIn(T.b2);banPop(T.b2+.18,C.np);
 /* il ouvre enfin la conversation */
-tap(T.open,'#ban',.96);sfx(T.open+.02,'zoom');
+tap(T.open,'#pB',.95);sfx(T.open+.02,'zoom');
+tl.to('#pB',{...popFrom('pB',rB0,C.np),rotationY:0,duration:.16,ease:'power3.in'},T.open+.05).set('#pB',{visibility:'hidden'},T.open+.21).set('#ban',{visibility:'visible'},T.open+.21);
+cam(T.open+.05,C.np,.16,'power3.in');tl.fromTo('#phone',{filter:'brightness(.48) blur(5px)'},{filter:'brightness(1) blur(0px)',duration:.16,immediateRender:false},T.open+.05).set('#phone',{filter:'none'},T.open+.22);
 gsap.set('#msg',{clipPath:'inset(56px 8px 726px 8px round 26px)'});
-tl.set('#msg',{visibility:'visible'},T.open).to('#msg',{clipPath:'inset(0px 0px 0px 0px round 0px)',duration:.42,ease:'power3.inOut'},T.open)
-  .to('#ban',{opacity:0,duration:.15},T.open+.05).set('#ban',{visibility:'hidden'},T.open+.2).set('#np',{visibility:'hidden'},T.open+.45)
-  .to('#isl',{width:200,x:-37.5,duration:.4,ease:'back.out(1.4)'},T.open+.3).to('#sbR svg:first-child',{opacity:0,duration:.15},T.open+.3).to('#isl .th,#isl .wv',{opacity:1,duration:.2},T.open+.48);
-cam(T.open,lookPt(196.5,372,1.55,500,880),.5);
+tl.set('#msg',{visibility:'visible'},T.mo).to('#msg',{clipPath:'inset(0px 0px 0px 0px round 0px)',duration:.4,ease:'power3.inOut'},T.mo)
+  .to('#ban',{opacity:0,duration:.15},T.mo+.05).set('#ban',{visibility:'hidden'},T.mo+.2).set('#np',{visibility:'hidden'},T.mo+.45)
+  .to('#isl',{width:200,x:-37.5,duration:.4,ease:'back.out(1.4)'},T.mo+.3).to('#sbR svg:first-child',{opacity:0,duration:.15},T.mo+.3).to('#isl .th,#isl .wv',{opacity:1,duration:.2},T.mo+.48);
+cam(T.mo,C.type,.5);
 /* « dsl jetais » effacé, puis « mdr » */
 const MS=[];let s='';
 'dsl jetais'.split('').forEach((c,i)=>{s+=c;MS.push([T.m0+i*(T.m1-T.m0)/9,s,c])});
@@ -496,29 +552,40 @@ for(let i=0;i<10;i++){s=s.slice(0,-1);MS.push([T.del0+i*(T.del1-T.del0)/9,s,'⌫
 [['m',T.k1],['d',T.k2],['r',T.k3]].forEach(([c,t])=>{s+=c;MS.push([t,s,c])});
 MS.push([T.send+.04,'','send']);
 MS.forEach(([t,,c])=>sfx(t,c==='send'?'send':'key'));
+cam(T.del1+.03,C.msg,.42);
 tap(T.send,'#mSend',.8);
-const th=$('#thread');
+/* bulle « mdr » mesurée seule (à l'envoi), puis avec « Distribué » + points en dessous (au retour) */
+const rM=(()=>{gsap.set(['#deliv','#typ'],{display:'none'});gsap.set('#mine',{display:'block'});return ptRect($('#mine'))})();
+const rM2=(()=>{gsap.set('#deliv',{display:'block'});gsap.set('#typ',{display:'flex'});return ptRect($('#mine'))})();
 gsap.set(['#mine','#deliv','#typ'],{display:'none'});
 const addB=(t,sel,h)=>{tl.set(sel,{display:sel==='#typ'?'flex':'block'},t).fromTo('#thread',{y:h},{y:0,duration:.28,ease:'power2.out',immediateRender:false},t)};
 addB(T.send+.04,'#mine',48);tl.fromTo('#mine',{scale:.6,y:30,opacity:0},{scale:1,y:0,opacity:1,transformOrigin:'100% 100%',duration:.32,ease:'back.out(1.6)',immediateRender:false},T.send+.04);
 addB(T.deliv,'#deliv',17);tl.fromTo('#deliv',{opacity:0},{opacity:1,duration:.2,immediateRender:false},T.deliv);
 addB(T.typing,'#typ',44);tl.fromTo('#typ',{scale:.4,opacity:0},{scale:1,opacity:1,transformOrigin:'0 100%',duration:.3,ease:'back.out(2)',immediateRender:false},T.typing);
-[13.22,13.65,13.85,14.15].forEach(t=>punch(t,'#thread',1.012,.25));
+/* « mdr » sort du téléphone */
+POP.pM.w=rM.w*6;gsap.set('#pM',{left:POP.pM.cx-POP.pM.w/2,top:POP.pM.cy-POP.pM.h/2,width:POP.pM.w,height:POP.pM.h});
+tl.set('#pM',{visibility:'visible',...popFrom('pM',{...rM,y:rM.y+38},C.msg),rotation:0},T.mpop).set('#mine',{visibility:'hidden'},T.mpop)
+  .to('#pM',{x:0,y:0,scale:1,duration:.42,ease:'back.out(1.4)'},T.mpop).fromTo('#pM',{rotationY:-40,rotation:8},{rotationY:0,rotation:-3,duration:.5,ease:'power3.out',immediateRender:false},T.mpop)
+  .to('#pM',{rotationY:10,rotation:0,duration:T.mback-T.mpop-.5,ease:'sine.inOut'},T.mpop+.5)
+  .to('#pM',{...popFrom('pM',rM2,C.msg),rotationY:0,rotation:0,duration:.2,ease:'power3.in'},T.mback)
+  .set('#pM',{visibility:'hidden'},T.mback+.21).set('#mine',{visibility:'visible'},T.mback+.2);
+dim(T.mpop,true,.32);dim(T.mback,false,.22);sfx(T.mpop+.02,'zoom');
 /* 4 — il verrouille. Elle répond. Il ne regarde même pas. */
-cam(T.wide,WHOLE(1.18,940),.45);
+cam(T.mback+.22,C.wide,.4);
 tl.to('#pwr',{x:-3,duration:.06},T.lock-.06).to('#pwr',{x:0,duration:.12},T.lock+.05)
   .set('#off',{visibility:'visible'},T.lock).fromTo('#off',{opacity:0},{opacity:1,duration:.07,ease:'none',immediateRender:false},T.lock);
 sfx(T.lock,'lock');
+cam(T.lock+.02,{...WHOLE(1.02,960),rotationY:-30,rotation:-4},T.wake-T.lock-.02,'power2.out');
 tl.set(['#msg','#home'],{visibility:'hidden'},T.lock+.1).set('#lockB',{visibility:'visible'},T.lock+.1).set('#isl',{width:125,x:0},T.lock+.1).set('#sbR svg:first-child',{opacity:1},T.lock+.1).set('#isl .th,#isl .wv',{opacity:0},T.lock+.1).set('#wp',{visibility:'hidden'},T.lock+.1)
   .to('#off',{opacity:0,duration:.3,ease:'power2.out'},T.wake).set('#off',{visibility:'hidden'},T.wake+.31)
   .fromTo('#lockB',{scale:1.05},{scale:1,duration:.5,ease:'power3.out',immediateRender:false},T.wake)
   .fromTo('#nB',{opacity:0,scale:.7},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},T.wake+.12);
 sfx(T.wake,'ding');
-cam(T.wake,WHOLE(1.3,930),T.out-T.wake,'sine.inOut');
-punch(17.01,'#artB',1.015,.4);
+cam(T.wake,{...C.lock,rotationY:0,rotation:0},.6,'power3.out');
+cam(T.wake+.6,C.lock2,T.out-T.wake-.6,'sine.inOut');
 /* il s'en va : boucle */
-tl.set('#phone',{filter:'url(#mbY)'},T.out).to('#phone',{y:'+=1700',duration:.42,ease:'power4.in'},T.out);
-tl.fromTo('#mbYg',{attr:{stdDeviation:'0 0'}},{attr:{stdDeviation:'0 70'},duration:.42,ease:'power2.in',immediateRender:false},T.out);
+tl.set('#phone',{filter:'url(#mbY)'},T.out).to('#phone',{y:'+=1700',rotationX:40,rotation:10,duration:.42,ease:'power4.in'},T.out);
+mbIn(T.out,'#mbYg',70,.42);
 sfx(T.out,'whoosh');
 tl.to({},{duration:Math.max(.01,T.end-tl.duration())});
 
@@ -526,6 +593,7 @@ tl.to({},{duration:Math.max(.01,T.end-tl.duration())});
 const mm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const SUG={'':['Je','Oui','Ok'],'d':['“d”','de','dans'],'ds':['“ds”','des','dans'],'dsl':['“dsl”','Désolé','dsl'],'dsl ':['je','j\'ai','mais'],'dsl j':['“j”','je','j\'ai'],'dsl je':['“je”','je','jsuis'],'dsl jet':['“jet”','j\'étais','jette'],'dsl jeta':['“jeta”','j\'étais','jetait'],'dsl jetai':['“jetai”','j\'étais','jetais'],'dsl jetais':['“jetais”','j\'étais','jetait'],'m':['“m”','merci','mais'],'md':['“md”','mdr','MD'],'mdr':['“mdr”','mdrr','mdrrr']};
 const keyEl=c=>kb.querySelector(`.k[data-k="${CSS.escape(c)}"]`);
+const BE=[];S.pre.forEach(b=>BE.push([b,.008,0]));for(let b=D;b<T.end;b+=S.B)BE.push([b,.011,0]);S.big.forEach((b,i)=>BE.push([b,b<D?.012:.03,b<D?0:(i%2?.8:-.8)]));
 let lastRows=null,lastPlay=null,lastKey=null,lastSug=null;
 const rowsFor=n=>n<3?[]:n<6?['artist','song','single']:['song','single','artist'];
 const upd=()=>{const t=tl.time();
@@ -538,7 +606,10 @@ const upd=()=>{const t=tl.time();
  $('#sfq').innerHTML=n?Q.slice(0,n)+(Math.floor(t*2.4)%2||t<T.ty1+.1?'<i class="scar"></i>':''):'<span id="sfPh">Que souhaitez-vous écouter ?</span>';
  const R=rowsFor(n),rk=R.join();if(rk!==lastRows){lastRows=rk;['rw0','rw1','rw2'].forEach((id,i)=>{$('#'+id).innerHTML=R[i]?ROW[R[i]]:''})}
  const pl=t>=T.drop;if(pl!==lastPlay){lastPlay=pl;$('#albPi').innerHTML=pl?I.pause('#000',30):I.play('#000',30)}
- $('#banT').textContent=t<T.b2-.02?LINA[3]:LINA[4];
+ $('#banT').textContent=$('#pbanT').textContent=t<T.b2-.02?LINA[3]:LINA[4];
+ /* le téléphone flotte et prend chaque coup de 808 */
+ let kk=0,rz=0;for(const [b,a,r] of BE){const dt=t-b;if(dt>=0&&dt<.7){const e=Math.exp(-dt/.1);kk+=a*e;rz+=r*e}}
+ const am=t<D?.55:1;gsap.set('#flt',{scale:1+kk,rotation:rz,rotationY:4.5*Math.sin(t*1.05)*am,rotationX:2.6*Math.sin(t*.8+1.2)*am,transformPerspective:2400});
  /* position du morceau */
  const p=Math.max(0,t+S.spotOffset),pe=Math.floor(p);
  $('#npE').textContent=mm(p);$('#npR').textContent='-'+mm(S.spotLen-pe);
