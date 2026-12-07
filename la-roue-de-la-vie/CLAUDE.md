@@ -54,8 +54,10 @@ Le lire en début de session et le mettre à jour à chaque nouvelle décision.
 - [x] Personnage validé
 - [x] Script épisode 1 Japon (`episodes/01-japon/script.md`), avec ses sources
 - [ ] L'utilisateur veut ajouter des skills avant de générer quoi que ce soit
-- [ ] Voix off épisode 1
-- [ ] Animation et rendu de l'épisode 1
+- [ ] Voix off épisode 1 (clé ElevenLabs refusée pour l'instant : erreur 401)
+- [x] Animation de l'épisode 1 : `episodes/01-japon/video/anim.html`, rendu avec
+      `node video/render.js rendu/episode.mp4 [voix.mp3]` (sous-titres calés sur le minutage
+      du script, à recaler sur la vraie voix). Les MP4 vont dans `rendu/`, hors du dépôt.
 
 ## Archives
 - `archives/chagrin-d-amour/` : ancienne vidéo de l'utilisateur (avant ce concept),

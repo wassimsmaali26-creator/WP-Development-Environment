@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000;overflow:hidden}
+svg{display:block;font-family:'Inter Display','Inter',sans-serif}
+</style></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../personnage/character.js"></script>
+<script>
+// Épisode 1 · Japon. render(t) dessine l'image à l'instant t (secondes).
+const W = 1080, H = 1920, ORANGE = '#FF9A2E';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeIn = x => Math.pow(clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const pop = (lt, at, d = 0.35) => back((lt - at) / d);
+let SHIFT = 0; // remonte décor et personnage, sans bouger les gros textes du haut
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+const OUT = {
+  ecolier: { top: '#24365C', topSh: '#1B2A48', pants: '#24365C', shoes: '#F2EEE8' },
+  ado:     { top: '#2E2A44', topSh: '#24203A', pants: '#2E2A44', shoes: '#F2EEE8' },
+  costume: { top: '#2B2F3A', topSh: '#1F222B', pants: '#22252E', shoes: '#141414' },
+  mariage: { top: '#F4F1EA', topSh: '#DCD6CA', pants: '#2B2F3A', shoes: '#141414' },
+  gilet:   { top: '#F2C230', topSh: '#D6A41C', pants: '#3A4256', shoes: '#2B2B2B' },
+  vieux:   { top: '#7C5A3A', topSh: '#664830', pants: '#3A3A44', shoes: '#2B2B2B' },
+};
+const noCane = s => s.replace(/<path[^>]*#7A4E2E[^>]*\/>/, '');
+
+// Les scènes, calées sur le script (episodes/01-japon/script.md).
+const SCENES = [
+  { t0: 0, t1: 3, kind: 'roue', bg: '#1D1A3A',
+    say: "Aujourd'hui, la roue décide où tu nais… Japon." },
+  { t0: 3, t1: 11, kind: 'vie', idx: 0, label: 'NAISSANCE', bg: '#8C7FD6',
+    say: "Bonne pioche : ici, un bébé a deux fois moins de risques de mourir avant 1 an qu'en France." },
+  { t0: 11, t1: 19, kind: 'vie', idx: 1, label: '6 ANS', bg: '#3FA36B',
+    say: "À 6 ans, tu pars à l'école sans tes parents, avec les enfants du quartier. Et après le repas, c'est toi qui nettoies ta classe." },
+  { t0: 19, t1: 27, kind: 'vie', idx: 2, label: '15 ANS', bg: '#4A2C6B',
+    say: "À 15 ans, pour entrer au lycée, il faut réussir un examen. Alors le soir, comme plus d'un collégien sur deux, tu vas au juku, l'école du soir." },
+  { t0: 27, t1: 35, kind: 'vie', idx: 3, label: '25 ANS', bg: '#2F5FA8',
+    say: "À 25 ans, tu travailles. Tu as droit à 17 jours de congés… tu n'en prends que 11. En France, c'est 5 semaines." },
+  { t0: 35, t1: 43, kind: 'vie', idx: 4, label: '31 ANS', bg: '#D9668F',
+    say: "À 31 ans, tu te maries, pile l'âge moyen. Puis un enfant : au Japon, c'est 1,14 par femme. En France, 1,56." },
+  { t0: 43, t1: 51, kind: 'vie', idx: 5, label: '67 ANS', bg: '#E07B2A',
+    say: "À 67 ans, la retraite ? Pas encore : entre 65 et 69 ans, plus d'un Japonais sur deux travaille toujours." },
+  { t0: 51, t1: 57, kind: 'vie', idx: 6, label: '81 ANS', bg: '#B8892A',
+    say: "Et tu vis jusqu'à 81 ans. En France : 80. Une fille, elle, vivrait 87 ans : le record du monde." },
+  { t0: 57, t1: 60, kind: 'fin', bg: '#1D1A3A', say: "La roue tourne… Quel pays ensuite ?" },
+];
+const DURATION = 60;
+const AGES_BAR = ['0', '6', '15', '25', '31', '67', '81'];
+
+// Mots des sous-titres, chacun avec son instant (réparti selon la longueur des mots).
+for (const sc of SCENES) {
+  const words = sc.say.split(/\s+/);
+  const a = sc.t0 + 0.15, b = sc.t1 - 0.35;
+  const w = words.map(x => x.length + 2), tot = w.reduce((p, c) => p + c, 0);
+  let acc = 0;
+  sc.words = words.map((x, i) => { const s = a + (b - a) * acc / tot; acc += w[i]; return { w: x, s, e: a + (b - a) * acc / tot }; });
+  // groupes de 3 à 4 mots, coupés après la ponctuation
+  sc.groups = []; let g = [];
+  sc.words.forEach((x, i) => { g.push(i); if (g.length >= 4 || /[.,:?…]$/.test(x.w) && g.length >= 2) { sc.groups.push(g); g = []; } });
+  if (g.length) sc.groups.push(g);
+}
+// instant où un mot est prononcé, pour faire apparaître les gros chiffres en même temps
+const at = (sc, word) => { const w = sc.words.find(x => x.w.replace(/[.,:?…]+$/, '').toLowerCase() === word.toLowerCase()); return w ? w.s - sc.t0 : 0; };
+
+function bigText(txt, y, size, lt, t, opts = {}) {
+  if (lt < t) return '';
+  const k = pop(lt, t), fill = opts.fill || '#fff';
+  y += SHIFT;
+  return `<g transform="translate(540 ${y}) scale(${k})"><text text-anchor="middle" font-size="${size}" font-weight="900" fill="${fill}" stroke="#1A1428" stroke-width="${size * 0.09}" paint-order="stroke" letter-spacing="1">${esc(txt)}</text></g>`;
+}
+function chip(txt, x, y, lt, t, bg = '#fff', fg = '#1A1428', size = 44) {
+  if (lt < t) return '';
+  if (y < 1000) y += SHIFT;
+  const k = pop(lt, t), w = txt.length * size * 0.66 + 60;
+  return `<g transform="translate(${x} ${y}) scale(${k})"><rect x="${-w / 2}" y="${-size * 0.95}" width="${w}" height="${size * 1.45}" rx="${size * 0.72}" fill="${bg}"/><text text-anchor="middle" font-size="${size}" font-weight="900" fill="${fg}">${esc(txt)}</text></g>`;
+}
+const HS = 0.86; // taille globale du personnage
+function hero(c, x, y, scale, lt, enter = 0) {
+  scale *= HS;
+  const k = back((lt - enter) / 0.4), bob = Math.sin(lt * 5.2) * 6, sq = 1 + Math.sin(lt * 5.2) * 0.012;
+  return `<g transform="translate(${x} ${y}) scale(${scale * k} ${scale * k * sq}) translate(0 ${bob / scale})">${c}</g>`;
+}
+function sakura(x, y, r, n = 5) {
+  let s = '';
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; s += `<circle cx="${x + Math.cos(a) * r * 0.5}" cy="${y + Math.sin(a) * r * 0.5}" r="${r * 0.6}" fill="#FFC4D6"/>`; }
+  return s + `<circle cx="${x}" cy="${y}" r="${r * 0.35}" fill="#FF8FB1"/>`;
+}
+function petals(lt, n = 14) {
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const x = (i * 197 + lt * 60 + Math.sin(lt * 2 + i) * 40) % (W + 100) - 50, y = (i * 263 + lt * 140) % (H - 300) + 300;
+    s += `<ellipse cx="${x}" cy="${y}" rx="12" ry="8" fill="#FFC4D6" opacity=".75" transform="rotate(${(lt * 90 + i * 40) % 360} ${x} ${y})"/>`;
+  }
+  return s;
+}
+
+// --- La roue ---
+const WHEEL = [['JAPON', '#E94B5A', '🇯🇵'], ['MAROC', '#2E9E5B', '🇲🇦'], ['BRÉSIL', '#F2B830', '🇧🇷'], ['INDE', '#FF8A3D', '🇮🇳'],
+               ['CANADA', '#D93A3A', '🇨🇦'], ['NIGERIA', '#1F9A6B', '🇳🇬'], ['ALGÉRIE', '#4B8BE0', '🇩🇿'], ['PÉROU', '#9B5DE5', '🇵🇪']];
+function wheel(rot, cx = 540, cy = 980, R = 400) {
+  let s = `<circle cx="${cx}" cy="${cy}" r="${R + 26}" fill="#FFD27A"/><circle cx="${cx}" cy="${cy}" r="${R + 10}" fill="#1A1428"/>`;
+  s += `<g transform="rotate(${rot} ${cx} ${cy})">`;
+  const n = WHEEL.length, da = 360 / n;
+  WHEEL.forEach(([name, col, flag], i) => {
+    const a0 = (i * da - da / 2 - 90) * Math.PI / 180, a1 = (i * da + da / 2 - 90) * Math.PI / 180;
+    s += `<path d="M${cx},${cy} L${cx + R * Math.cos(a0)},${cy + R * Math.sin(a0)} A${R},${R} 0 0 1 ${cx + R * Math.cos(a1)},${cy + R * Math.sin(a1)} Z" fill="${col}" stroke="#1A1428" stroke-width="6"/>`;
+    s += `<g transform="rotate(${i * da} ${cx} ${cy})"><text x="${cx}" y="${cy - R * 0.74}" text-anchor="middle" font-size="64">${flag}</text>`;
+    s += `<text x="${cx}" y="${cy - R * 0.5}" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">${name}</text></g>`;
+  });
+  s += `</g><circle cx="${cx}" cy="${cy}" r="58" fill="#FFD27A" stroke="#1A1428" stroke-width="8"/><circle cx="${cx}" cy="${cy}" r="20" fill="${ORANGE}"/>`;
+  s += `<path d="M${cx - 44},${cy - R - 70} L${cx + 44},${cy - R - 70} L${cx},${cy - R + 24} Z" fill="#fff" stroke="#1A1428" stroke-width="8" stroke-linejoin="round"/>`;
+  return s;
+}
+
+function scene(sc, t) {
+  const lt = t - sc.t0;
+  let s = `<rect width="${W}" height="${H}" fill="${sc.bg}"/>`;
+  s += `<defs><radialGradient id="spot" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#spot)"/>`;
+  if (sc.kind === 'roue') {
+    const p = clamp(lt / 2.3), rot = 1800 * easeOut(p) - 1800 + 1800; // finit sur JAPON (secteur 0)
+    const shake = p >= 1 ? Math.sin(lt * 40) * Math.max(0, 1 - (lt - 2.3) * 3) * 4 : 0;
+    s += wheel(rot + shake);
+    if (lt > 2.3) s += bigText('JAPON', 1560, 150, lt, 2.3, { fill: '#fff' });
+    return s;
+  }
+  if (sc.kind === 'fin') {
+    s += wheel(-360 * easeIn(lt / 3) * 3);
+    s += bigText('QUEL PAYS', 1500, 110, lt, 0.4) + bigText('ENSUITE ? 👇', 1630, 110, lt, 0.8, { fill: ORANGE });
+    return s;
+  }
+  const FLOOR = 1420; SHIFT = 110;
+  s += `<g transform="translate(0 ${-SHIFT})"><rect x="0" y="${FLOOR}" width="${W}" height="${H}" fill="#000" opacity=".14"/>`;
+  switch (sc.idx) {
+    case 0: { // naissance
+      s += `<rect x="610" y="520" width="340" height="380" rx="20" fill="#CFE8FF" stroke="#fff" stroke-width="18"/><line x1="780" y1="520" x2="780" y2="900" stroke="#fff" stroke-width="12"/>`;
+      s += `<path d="M640,880 Q700,700 820,640" stroke="#6B4A3A" stroke-width="14" fill="none"/>` + sakura(820, 640, 50) + sakura(720, 720, 42) + sakura(900, 600, 38);
+      s += `<rect x="190" y="1250" width="380" height="170" rx="30" fill="#fff"/><rect x="190" y="1250" width="380" height="40" rx="20" fill="#E9E3FF"/>`;
+      s += hero(character({ age: 'bebe', expr: 'joie' }), 380, 1260, 2.6, lt);
+      const k = at(sc, 'deux');
+      s += bigText('×2', 560, 260, lt, k, { fill: ORANGE }) + bigText('PLUS SÛR', 670, 90, lt, k + 0.25);
+      s += chip('🇫🇷 4,1 ‰  ·  🇯🇵 ~1,8 ‰', 540, 1560, lt, at(sc, 'France'), '#fff', '#1A1428', 40);
+      break;
+    }
+    case 1: { // enfant
+      const broom = lt > at(sc, 'repas');
+      s += `<rect x="90" y="560" width="300" height="240" rx="12" fill="#2C5E45"/><rect x="90" y="560" width="300" height="240" rx="12" fill="none" stroke="#C9A06A" stroke-width="14"/>`;
+      s += `<text x="240" y="700" text-anchor="middle" font-size="64" font-weight="900" fill="#E8F4EC" opacity=".8">学校</text>`;
+      if (!broom) for (let i = 0; i < 3; i++) { // file d'enfants du quartier
+        const x = 760 + i * 110 - ((lt * 30) % 40);
+        s += `<g transform="translate(${x} ${FLOOR}) scale(0.9)">${character({ age: 'enfant', expr: 'joie', outfit: OUT.ecolier })}</g><ellipse cx="${x}" cy="${FLOOR - 278 * 0.9 + 8}" rx="58" ry="22" fill="#F7D53B"/>`;
+      }
+      s += `<rect x="${broom ? 150 : 300}" y="${FLOOR - 120}" width="110" height="120" rx="18" fill="#D8322E"/><rect x="${broom ? 150 : 300}" y="${FLOOR - 120}" width="110" height="34" rx="14" fill="#B02522"/>`;
+      s += hero(character({ age: 'enfant', expr: 'fier', outfit: OUT.ecolier }), 540, FLOOR, 2.0, lt);
+      s += `<ellipse cx="540" cy="${FLOOR - 276 * 2.0 * HS + 16 * HS}" rx="${128 * HS}" ry="${44 * HS}" fill="#F7D53B" transform="translate(0 ${Math.sin(lt * 5.2) * 6})"/>`;
+      if (broom) {
+        const sw = Math.sin(lt * 7) * 12;
+        s += `<g transform="rotate(${sw} 720 1000)"><line x1="720" y1="1000" x2="770" y2="${FLOOR - 40}" stroke="#A8743F" stroke-width="16" stroke-linecap="round"/><path d="M735,${FLOOR - 60} L815,${FLOOR - 60} L835,${FLOOR} L715,${FLOOR} Z" fill="#E9C46A"/></g>`;
+        s += bigText('MÉNAGE DE LA CLASSE', 560, 78, lt, at(sc, 'nettoies'));
+      } else s += bigText('SEUL À L\'ÉCOLE', 560, 92, lt, at(sc, 'parents'));
+      break;
+    }
+    case 2: { // ado
+      s += `<circle cx="860" cy="560" r="70" fill="#FFF3C4"/><circle cx="890" cy="540" r="62" fill="${sc.bg}"/>`;
+      for (let i = 0; i < 14; i++) s += `<circle cx="${(i * 173) % 1000 + 40}" cy="${(i * 97) % 300 + 330}" r="${3 + (i % 3)}" fill="#fff" opacity="${0.4 + 0.4 * Math.abs(Math.sin(lt * 2 + i))}"/>`;
+      s += `<rect x="560" y="1140" width="440" height="34" rx="10" fill="#8A5A3A"/><rect x="590" y="1174" width="24" height="246" fill="#6E4630"/><rect x="950" y="1174" width="24" height="246" fill="#6E4630"/>`;
+      const cols = ['#E94B5A', '#4B8BE0', '#F2B830', '#2E9E5B', '#9B5DE5', '#FF8A3D'];
+      for (let i = 0; i < 6; i++) s += `<rect x="${640 + (i % 2) * 8}" y="${1140 - 34 * (i + 1)}" width="170" height="30" rx="6" fill="${cols[i]}"/>`;
+      s += `<line x1="900" y1="1140" x2="900" y2="960" stroke="#333" stroke-width="10"/><path d="M860,960 L950,960 L920,900 L880,900 Z" fill="#F2B830"/><path d="M860,960 L950,960 L1010,1140 L800,1140 Z" fill="#FFF3C4" opacity=".18"/>`;
+      s += hero(character({ age: 'ado', expr: 'epuise', outfit: OUT.ado }), 360, FLOOR, 1.75, lt);
+      s += bigText("EXAMEN D'ENTRÉE", 560, 92, lt, at(sc, 'examen'));
+      s += chip('JUKU · 1 COLLÉGIEN SUR 2', 540, 1560, lt, at(sc, 'juku'), ORANGE, '#1A1428', 42);
+      break;
+    }
+    case 3: { // jeune adulte
+      for (let i = 0; i < 4; i++) s += `<rect x="${60 + i * 260}" y="${360 + (i % 2) * 60}" width="200" height="${700 - (i % 2) * 60}" fill="#244C88"/>`;
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 8; j++) s += `<rect x="${80 + i * 260 + (j % 2) * 90}" y="${400 + (i % 2) * 60 + Math.floor(j / 2) * 120}" width="70" height="70" fill="#FFE9A8" opacity="${(i + j) % 3 ? .55 : .2}"/>`;
+      const surprised = lt > at(sc, 'France');
+      s += hero(character({ age: 'adulte', expr: surprised ? 'surpris' : 'epuise', outfit: OUT.costume }), 540, FLOOR, 1.75, lt);
+      const k17 = at(sc, '17'), k11 = at(sc, '11');
+      if (lt > k17) {
+        s += bigText('17', 560, 230, lt, k17, { fill: lt > k11 ? '#9FB4D9' : '#fff' });
+        if (lt > k11) { const p = easeOut((lt - k11) / 0.3); s += `<line x1="420" y1="${500 + SHIFT}" x2="${420 + 240 * p}" y2="${500 + SHIFT - 40 * p}" stroke="#E94B5A" stroke-width="22" stroke-linecap="round"/>`; }
+      }
+      s += chip('11 JOURS PRIS', 540, 650, lt, k11 + 0.15, ORANGE, '#1A1428', 60);
+      s += chip('🇫🇷 5 SEMAINES', 540, 1560, lt, at(sc, 'France'), '#fff', '#1A1428', 48);
+      break;
+    }
+    case 4: { // famille
+      const baby = lt > at(sc, 'enfant');
+      if (!baby) {
+        s += `<path d="M260,${FLOOR} L260,700 Q540,420 820,700 L820,${FLOOR}" stroke="#fff" stroke-width="26" fill="none" opacity=".85"/>`;
+        for (let i = 0; i < 9; i++) { const a = Math.PI * (0.05 + 0.9 * i / 8); s += sakura(540 - Math.cos(a) * 330, 760 - Math.sin(a) * 300, 34); }
+        s += hero(character({ age: 'adulte', expr: 'joie', outfit: OUT.mariage }), 540, FLOOR, 1.75, lt);
+        s += bigText('MARIÉ À 31 ANS', 560, 96, lt, at(sc, 'maries'));
+      } else {
+        const kb = at(sc, 'enfant');
+        s += hero(character({ age: 'adulte', expr: 'triste', outfit: OUT.costume }), 420, FLOOR, 1.75, lt, kb);
+        s += hero(character({ age: 'bebe', expr: 'joie' }), 760, FLOOR, 1.6, lt, kb + 0.15);
+        s += bigText('1,14', 560, 240, lt, at(sc, '1,14'), { fill: ORANGE }) + bigText('ENFANT PAR FEMME', 640, 56, lt, at(sc, '1,14') + 0.2);
+        s += chip('🇫🇷 1,56', 540, 1560, lt, at(sc, '1,56'), '#fff', '#1A1428', 52);
+      }
+      break;
+    }
+    case 5: { // senior qui travaille
+      s += `<rect x="80" y="760" width="300" height="660" fill="#C9662A"/><rect x="700" y="560" width="300" height="860" fill="#C9662A"/>`;
+      for (let i = 0; i < 6; i++) s += `<rect x="${720 + (i % 2) * 140}" y="${600 + Math.floor(i / 2) * 160}" width="120" height="110" fill="#FFD9A8" opacity=".5"/>`;
+      s += `<path d="M180,${FLOOR} L230,${FLOOR - 120} L280,${FLOOR} Z" fill="#FF6A1A"/><rect x="200" y="${FLOOR - 72}" width="60" height="18" fill="#fff"/>`;
+      s += hero(noCane(character({ age: 'vieux', expr: 'fier', outfit: OUT.gilet })), 540, FLOOR, 1.75, lt);
+      const cs = 1.75 * HS, headTop = FLOOR - 362 * cs + Math.sin(lt * 5.2) * 6, q = cs / 1.75;
+      s += `<g transform="translate(540 ${headTop}) scale(${q})"><path d="M-112,64 Q0,-40 112,64 Z" fill="#2F5FA8"/><rect x="40" y="52" width="110" height="24" rx="12" fill="#2F5FA8"/></g>`;
+      s += bigText('LA RETRAITE ?', 560, 100, lt, at(sc, 'retraite'));
+      s += chip('PAS ENCORE !', 540, 650, lt, at(sc, 'Pas'), '#E94B5A', '#fff', 52);
+      s += chip('1 SUR 2 TRAVAILLE', 540, 1560, lt, at(sc, 'deux'), ORANGE, '#1A1428', 50);
+      break;
+    }
+    case 6: { // fin de vie
+      s += `<path d="M820,${FLOOR} Q800,1000 780,820 M790,920 Q700,860 640,780 M785,880 Q880,820 940,760" stroke="#6B4A3A" stroke-width="34" fill="none" stroke-linecap="round"/>`;
+      [[780, 700, 120], [640, 760, 90], [940, 700, 100], [700, 600, 90], [880, 600, 90]].forEach(([x, y, r]) => s += sakura(x, y, r, 6));
+      s += petals(lt);
+      s += hero(character({ age: 'vieux', expr: 'joie', outfit: OUT.vieux }), 380, FLOOR, 1.75, lt);
+      s += bigText('81 ANS', 540, 200, lt, at(sc, '81'), { fill: '#fff' });
+      s += chip('🇫🇷 80 ANS', 540, 640, lt, at(sc, '80'), '#fff', '#1A1428', 52);
+      s += chip('FILLE : 87 ANS · RECORD DU MONDE', 540, 1560, lt, at(sc, '87'), ORANGE, '#1A1428', 40);
+      break;
+    }
+  }
+  s += '</g>'; SHIFT = 0;
+  return s;
+}
+
+function hud(sc, t) {
+  let s = `<text x="540" y="118" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" letter-spacing="3" stroke="#1A1428" stroke-width="6" paint-order="stroke">LA ROUE DE LA VIE · ÉPISODE 1</text>`;
+  if (sc.kind !== 'vie') return s;
+  const x0 = 130, x1 = 950, y = 220, cur = sc.idx;
+  s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#fff" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>`;
+  s += `<line x1="${x0}" y1="${y}" x2="${x0 + (x1 - x0) * cur / 6}" y2="${y}" stroke="${ORANGE}" stroke-width="8" stroke-linecap="round"/>`;
+  AGES_BAR.forEach((a, i) => {
+    const x = x0 + (x1 - x0) * i / 6, on = i <= cur, now = i === cur;
+    const r = now ? 26 * pop(t - sc.t0, 0, 0.4) : 16;
+    s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? ORANGE : '#fff'}" fill-opacity="${on ? 1 : .45}" stroke="#1A1428" stroke-width="5"/>`;
+    s += `<text x="${x}" y="${y + 62}" text-anchor="middle" font-size="${now ? 36 : 28}" font-weight="900" fill="#fff" opacity="${on ? 1 : .6}">${a}</text>`;
+  });
+  return s;
+}
+
+function subtitles(sc, t) {
+  const wi = sc.words.findIndex(w => t >= w.s && t < w.e);
+  const idx = wi >= 0 ? wi : (t < sc.words[0].s ? -1 : sc.words.length - 1);
+  if (idx < 0) return '';
+  const g = sc.groups.find(g => g.includes(idx));
+  if (sc.kind === 'fin' || (sc.kind === 'roue' && t > 2.3)) return '';
+  const size = 64, y = 1560;
+  const spans = g.map(i => `<tspan fill="${i === idx ? ORANGE : '#fff'}">${esc(sc.words[i].w.toUpperCase())}</tspan>`).join(' ');
+  const w = sc.words[idx], k = 1 + 0.06 * (1 - easeOut((t - w.s) / 0.15));
+  let s = `<g transform="translate(540 ${y}) scale(${k})"><text text-anchor="middle" font-size="${size}" font-weight="900" stroke="#1A1428" stroke-width="12" paint-order="stroke" xml:space="preserve">${spans}</text></g>`;
+  return s;
+}
+
+function render(t) {
+  const sc = SCENES.find(s => t >= s.t0 && t < s.t1) || SCENES[SCENES.length - 1];
+  let s = scene(sc, t) + hud(sc, t) + subtitles(sc, t);
+  const lt = t - sc.t0; // petit flash blanc à chaque changement de scène
+  if (sc.t0 > 0 && lt < 0.18) s += `<rect width="${W}" height="${H}" fill="#fff" opacity="${0.5 * (1 - lt / 0.18)}"/>`;
+  document.getElementById('s').innerHTML = s;
+}
+window.render = render; window.DURATION = DURATION; window.SCENES = SCENES;
+render(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+</script></body></html>
