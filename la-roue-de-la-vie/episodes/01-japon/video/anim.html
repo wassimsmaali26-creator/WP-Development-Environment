@@ -65,14 +65,17 @@ for (const sc of SCENES) {
 // instant où un mot est prononcé, pour faire apparaître les gros chiffres en même temps
 const at = (sc, word) => { const w = sc.words.find(x => x.w.replace(/[.,:?…]+$/, '').toLowerCase() === word.toLowerCase()); return w ? w.s - sc.t0 : 0; };
 
+const SFXLOG = new Set(); let CUR_T0 = 0; // instants d'apparition des textes, pour les bruitages
 function bigText(txt, y, size, lt, t, opts = {}) {
   if (lt < t) return '';
+  SFXLOG.add(+(CUR_T0 + t).toFixed(2));
   const k = pop(lt, t), fill = opts.fill || '#fff';
   y += SHIFT;
   return `<g transform="translate(540 ${y}) scale(${k})"><text text-anchor="middle" font-size="${size}" font-weight="900" fill="${fill}" stroke="#1A1428" stroke-width="${size * 0.09}" paint-order="stroke" letter-spacing="1">${esc(txt)}</text></g>`;
 }
 function chip(txt, x, y, lt, t, bg = '#fff', fg = '#1A1428', size = 44) {
   if (lt < t) return '';
+  SFXLOG.add(+(CUR_T0 + t).toFixed(2));
   if (y < 1000) y += SHIFT;
   const k = pop(lt, t), w = txt.length * size * 0.66 + 60;
   return `<g transform="translate(${x} ${y}) scale(${k})"><rect x="${-w / 2}" y="${-size * 0.95}" width="${w}" height="${size * 1.45}" rx="${size * 0.72}" fill="${bg}"/><text text-anchor="middle" font-size="${size}" font-weight="900" fill="${fg}">${esc(txt)}</text></g>`;
@@ -147,11 +150,39 @@ function subtitles(sc, t) {
 
 function render(t) {
   const sc = SCENES.find(s => t >= s.t0 && t < s.t1) || SCENES[SCENES.length - 1];
+  CUR_T0 = sc.t0;
   let s = scene(sc, t) + hud(sc, t) + subtitles(sc, t);
   const lt = t - sc.t0; // petit flash blanc à chaque changement de scène
   if (sc.t0 > 0 && lt < 0.18) s += `<rect width="${W}" height="${H}" fill="#fff" opacity="${0.5 * (1 - lt / 0.18)}"/>`;
   document.getElementById('s').innerHTML = s;
 }
+// Bruitages : liste des sons et de leurs instants, lue par render.js (après un passage sur toutes les images).
+function sfxCues() {
+  const S = SCENES, T = (i, w) => S[i].t0 + at(S[i], w);
+  const cues = [];
+  const add = (type, t, extra = {}) => cues.push({ type, t: +t.toFixed(3), ...extra });
+  let last = -1, prev = 0; // cliquetis de la roue : un « tic » à chaque case qui passe
+  for (let t = 0; t < 2.3; t += 0.002) { const c = Math.floor(1800 * easeOut(t / 2.3) / 45); if (c !== prev && t - last > 0.03) { add('tick', t); last = t; } prev = c; }
+  prev = 0; last = -1;
+  for (let lt = 0; lt < 5; lt += 0.002) { const c = Math.floor(360 * 6 * easeIn(lt / 5) / 45); if (c !== prev && lt - last > 0.04) { add('tick', S[8].t0 + lt); last = lt; } prev = c; }
+  add('ding', 2.3); add('confetti', 2.3);
+  for (const sc of S) if (sc.t0 > 0) add('whoosh', sc.t0 - 0.12);
+  for (const t of [...SFXLOG]) add('pop', t);
+  add('strike', T(4, '11'));
+  [1.0, 1.5, 2.1, 2.6, 3.1].forEach(d => add('notif', S[8].t0 + d));
+  // ambiances, avec début et fin
+  const amb = (type, a, b) => add(type, a, { end: +b.toFixed(3) });
+  amb('musicbox', S[1].t0, S[1].t1);
+  amb('chime', S[2].t0 + 0.2, S[2].t0 + 4); amb('birds', S[2].t0, T(2, 'repas')); amb('sweep', T(2, 'repas'), S[2].t1);
+  amb('crickets', S[3].t0, S[3].t1); amb('clock', S[3].t0, S[3].t1);
+  amb('city', S[4].t0, S[4].t1); amb('train', S[4].t0, S[4].t1);
+  amb('shrine', S[5].t0 + 0.2, T(5, 'enfant')); amb('birds', S[5].t0, T(5, 'enfant'));
+  amb('traffic', S[6].t0, S[6].t1); add('doorchime', S[6].t0 + 1.2);
+  amb('furin', S[7].t0, S[7].t1); amb('birds', S[7].t0, S[7].t1);
+  amb('drumroll', S[8].t0, S[8].t1);
+  return cues;
+}
+window.sfxCues = sfxCues;
 window.render = render; window.DURATION = DURATION; window.SCENES = SCENES;
 render(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
 </script></body></html>
