@@ -81,6 +81,31 @@ def ambience(kind, d, t0):
     if kind == 'furin':  # clochette à vent en verre
         for _ in range(int(d * 0.9)): put(tone(2600 + rng.random() * 900, 1.5, 0.5, BELL), rng.random() * d)
         return norm(x, 0.05)
+    if kind == 'quake':  # grondement du séisme
+        return norm(band(rng.standard_normal(n), 25, 220) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t)) + band(rng.standard_normal(n), 900, 3000) * 0.08, 0.35)
+    if kind == 'snore':
+        y = band(rng.standard_normal(n), 80, 400) * np.clip(np.sin(2 * np.pi * 0.7 * t), 0, 1) ** 2
+        return norm(y, 0.12)
+    if kind == 'metro':  # roulement + « tac-tac » des rails
+        x += band(rng.standard_normal(n), 40, 500) * 0.5
+        k = 0.3
+        while k < d:
+            for o in (0, 0.12): put(norm(band(rng.standard_normal(int(0.04 * SR)), 200, 2000) * env(int(0.04 * SR), 0.001, 0.012), 1.0), k + o)
+            k += 0.9
+        return norm(x, 0.09)
+    if kind == 'baby':  # pleurs (voix synthétique qui monte et descend)
+        y = np.zeros(n); k = 0.0
+        while k < d - 0.3:
+            m = int(0.7 * SR); tt = np.arange(m) / SR
+            f = 480 + 180 * np.sin(np.pi * tt / 0.7) + 25 * np.sin(2 * np.pi * 7 * tt)
+            ph = 2 * np.pi * np.cumsum(f) / SR
+            w = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)) * np.sin(np.pi * tt / 0.7)
+            i = int(k * SR); y[i:i + m] += w[:n - i]; k += 0.85
+        return norm(y, 0.1)
+    if kind == 'steps':
+        k = 0.0
+        while k < d: put(norm(band(rng.standard_normal(int(0.03 * SR)), 150, 1500) * env(int(0.03 * SR), 0.001, 0.01), 1.0), k); k += 0.35
+        return norm(x, 0.07)
     if kind == 'drumroll':
         hits = np.zeros(n); k = 0.0
         while k < d - 0.2:
@@ -89,11 +114,29 @@ def ambience(kind, d, t0):
         return norm(x, 0.08)
     return x
 
+def success():  # petit arpège qui monte
+    out = np.zeros(int(0.9 * SR))
+    for i, f in enumerate([784, 988, 1175, 1568]):
+        y = tone(f, 0.5, 0.15, ((1, 1), (2, 0.3))); k = int(i * 0.07 * SR); out[k:k + len(y)] += y
+    return norm(out, 0.2)
+
+def crow_snd():  # « Croa ! croa ! »
+    out = np.zeros(int(0.6 * SR))
+    for o in (0, 0.3):
+        tt = t_(0.22); f = 620 - 200 * tt / 0.22
+        y = band(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) + 0.3 * rng.standard_normal(len(tt)), 500, 2500) * np.sin(np.pi * tt / 0.22)
+        i = int(o * SR); out[i:i + len(y)] += y
+    return out
+
 def main():
     cues = json.load(open(sys.argv[1])); out = sys.argv[2]; dur = float(sys.argv[3])
     mix = np.zeros(int(dur * SR) + SR)
     one = {'tick': tick, 'pop': pop, 'ding': ding, 'confetti': confetti, 'whoosh': whoosh, 'notif': notif,
            'strike': lambda: whoosh(0.22, 2500, 9000, 0.25),
+           'stamp': lambda: norm(band(rng.standard_normal(int(0.25 * SR)), 40, 400) * env(int(0.25 * SR), 0.001, 0.06) + 0.6 * tone(70, 0.25, 0.08), 0.45),
+           'success': success,
+           'hanko': lambda: norm(band(rng.standard_normal(int(0.3 * SR)), 30, 600) * env(int(0.3 * SR), 0.001, 0.05) + tone(55, 0.3, 0.1), 0.55),
+           'crow': lambda: norm(crow_snd(), 0.3),
            'doorchime': lambda: norm(tone(988, 0.9, 0.3, BELL) + np.r_[np.zeros(int(0.35 * SR)), tone(784, 0.55, 0.3, BELL)], 0.15)}
     for c in cues:
         y = one[c['type']]() if c['type'] in one else ambience(c['type'], c['end'] - c['t'], c['t'])

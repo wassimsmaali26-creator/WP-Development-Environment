@@ -6,6 +6,7 @@ svg{display:block;font-family:'Inter Display','Inter',sans-serif}
 <svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 <script src="../../../personnage/character.js"></script>
 <script src="decor.js"></script>
+<script src="scenes.js"></script>
 <script>
 // Épisode 1 · Japon. render(t) dessine l'image à l'instant t (secondes).
 const W = 1080, H = 1920, ORANGE = '#FF9A2E';
@@ -29,25 +30,17 @@ const noCane = s => s.replace(/<path[^>]*#7A4E2E[^>]*\/>/, '');
 
 // Les scènes, calées sur le script (episodes/01-japon/script.md).
 const SCENES = [
-  { t0: 0, t1: 3, kind: 'roue', bg: '#1D1A3A',
-    say: "Aujourd'hui, la roue décide où tu nais… Japon." },
-  { t0: 3, t1: 11, kind: 'vie', idx: 0, label: 'NAISSANCE', bg: '#8C7FD6',
-    say: "Bonne pioche : ici, un bébé a deux fois moins de risques de mourir avant 1 an qu'en France." },
-  { t0: 11, t1: 19, kind: 'vie', idx: 1, label: '6 ANS', bg: '#3FA36B',
-    say: "À 6 ans, tu pars à l'école sans tes parents, avec les enfants du quartier. Et après le repas, c'est toi qui nettoies ta classe." },
-  { t0: 19, t1: 27, kind: 'vie', idx: 2, label: '15 ANS', bg: '#4A2C6B',
-    say: "À 15 ans, pour entrer au lycée, il faut réussir un examen. Alors le soir, comme plus d'un collégien sur deux, tu vas au juku, l'école du soir." },
-  { t0: 27, t1: 35, kind: 'vie', idx: 3, label: '25 ANS', bg: '#2F5FA8',
-    say: "À 25 ans, tu travailles. Tu as droit à 17 jours de congés… tu n'en prends que 11. En France, c'est 5 semaines." },
-  { t0: 35, t1: 43, kind: 'vie', idx: 4, label: '31 ANS', bg: '#D9668F',
-    say: "À 31 ans, tu te maries, pile l'âge moyen. Puis un enfant : au Japon, c'est 1,14 par femme. En France, 1,56." },
-  { t0: 43, t1: 51, kind: 'vie', idx: 5, label: '67 ANS', bg: '#E07B2A',
-    say: "À 67 ans, la retraite ? Pas encore : entre 65 et 69 ans, plus d'un Japonais sur deux travaille toujours." },
-  { t0: 51, t1: 57, kind: 'vie', idx: 6, label: '81 ANS', bg: '#B8892A',
-    say: "Et tu vis jusqu'à 81 ans. En France : 80. Une fille, elle, vivrait 87 ans : le record du monde." },
-  { t0: 57, t1: 62.5, kind: 'fin', bg: '#1D1A3A', say: "Et toi, tu veux renaître où ? Le pays le plus commenté sera le prochain épisode !" },
+  { t0: 0, t1: 4.5, kind: 'roue', bg: '#1D1A3A', say: "La roue décide où tu nais… Japon. Et rien ne va se passer comme prévu." },
+  { t0: 4.5, t1: 10.5, kind: 'vie', idx: 0, bg: '#8C7FD6', say: "Jour 1 : la terre tremble. Normal, c'est le Japon. Personne ne panique." },
+  { t0: 10.5, t1: 17.5, kind: 'vie', idx: 1, bg: '#7CC7F5', say: "6 ans : un corbeau te vole ton onigiri ! Le grand du quartier te donne la moitié du sien." },
+  { t0: 17.5, t1: 25, kind: 'vie', idx: 2, bg: '#3A2A5E', say: "15 ans : tu t'endors au juku, les cours du soir. Ta mère te glisse un KitKat porte-bonheur… Admis !" },
+  { t0: 25, t1: 33, kind: 'vie', idx: 3, bg: '#E4E9F0', say: "25 ans : tu t'endors debout dans le métro. 17 jours de congés, tu en prends 11. Heureusement, la loi t'en impose 5." },
+  { t0: 33, t1: 41, kind: 'vie', idx: 4, bg: '#EBDCC0', say: "31 ans : mariage, puis bébé… qui ne dort jamais. Solution : le plus long congé papa du monde. Un père sur deux le prend." },
+  { t0: 41, t1: 48, kind: 'vie', idx: 5, bg: '#D9C7A8', say: "67 ans : la retraite ! Une semaine après, tu t'ennuies. Alors tu retournes bosser, comme plus d'un Japonais sur deux." },
+  { t0: 48, t1: 55, kind: 'vie', idx: 6, bg: '#F7B267', say: "81 ans : ta femme te bat encore à la course. Normal, les Japonaises vivent 87 ans, record du monde !" },
+  { t0: 55, t1: 60.5, kind: 'fin', bg: '#1D1A3A', say: "Et toi, tu renais où ? Le pays le plus commenté sera le prochain épisode !" },
 ];
-const DURATION = 62.5;
+const DURATION = 60.5;
 const AGES_BAR = ['0', '6', '15', '25', '31', '67', '81'];
 
 // Mots des sous-titres, chacun avec son instant (réparti selon la longueur des mots).
@@ -161,24 +154,31 @@ function sfxCues() {
   const S = SCENES, T = (i, w) => S[i].t0 + at(S[i], w);
   const cues = [];
   const add = (type, t, extra = {}) => cues.push({ type, t: +t.toFixed(3), ...extra });
-  let last = -1, prev = 0; // cliquetis de la roue : un « tic » à chaque case qui passe
+  const amb = (type, a, b) => add(type, a, { end: +b.toFixed(3) });
+  let last = -1, prev = 0; // cliquetis de la roue
   for (let t = 0; t < 2.3; t += 0.002) { const c = Math.floor(1800 * easeOut(t / 2.3) / 45); if (c !== prev && t - last > 0.03) { add('tick', t); last = t; } prev = c; }
   prev = 0; last = -1;
   for (let lt = 0; lt < 5; lt += 0.002) { const c = Math.floor(360 * 6 * easeIn(lt / 5) / 45); if (c !== prev && lt - last > 0.04) { add('tick', S[8].t0 + lt); last = lt; } prev = c; }
-  add('ding', 2.3); add('confetti', 2.3);
+  add('ding', 2.3); add('confetti', 2.3); add('stamp', T(0, 'rien'));
   for (const sc of S) if (sc.t0 > 0) add('whoosh', sc.t0 - 0.12);
   for (const t of [...SFXLOG]) add('pop', t);
-  add('strike', T(4, '11'));
+  // galère et solution de chaque âge
+  BEATS.forEach((b, i) => { add('stamp', T(i + 1, b.P)); add('success', T(i + 1, b.S)); });
   [1.0, 1.5, 2.1, 2.6, 3.1].forEach(d => add('notif', S[8].t0 + d));
-  // ambiances, avec début et fin
-  const amb = (type, a, b) => add(type, a, { end: +b.toFixed(3) });
-  amb('musicbox', S[1].t0, S[1].t1);
-  amb('chime', S[2].t0 + 0.2, S[2].t0 + 4); amb('birds', S[2].t0, T(2, 'repas')); amb('sweep', T(2, 'repas'), S[2].t1);
-  amb('crickets', S[3].t0, S[3].t1); amb('clock', S[3].t0, S[3].t1);
-  amb('city', S[4].t0, S[4].t1); amb('train', S[4].t0, S[4].t1);
-  amb('shrine', S[5].t0 + 0.2, T(5, 'enfant')); amb('birds', S[5].t0, T(5, 'enfant'));
-  amb('traffic', S[6].t0, S[6].t1); add('doorchime', S[6].t0 + 1.2);
-  amb('furin', S[7].t0, S[7].t1); amb('birds', S[7].t0, S[7].t1);
+  // naissance : berceuse, puis séisme
+  amb('musicbox', S[1].t0, T(1, 'tremble')); amb('quake', T(1, 'tremble'), T(1, 'panique') + 0.3); amb('musicbox', T(1, 'panique'), S[1].t1);
+  // 6 ans : oiseaux, corbeau
+  amb('birds', S[2].t0, S[2].t1); add('crow', T(2, 'onigiri')); add('crow', T(2, 'corbeau'));
+  // 15 ans : horloge, ronflement, tampon « admis »
+  amb('clock', S[3].t0, S[3].t1); amb('snore', T(3, "t'endors"), T(3, 'KitKat')); add('hanko', T(3, 'Admis')); add('confetti', T(3, 'Admis'));
+  // 25 ans : métro, ronflement
+  amb('metro', S[4].t0, S[4].t1); amb('snore', T(4, "t'endors"), T(4, 'Heureusement')); add('strike', T(4, '11'));
+  // 31 ans : sanctuaire, bébé qui pleure, puis calme
+  amb('shrine', S[5].t0 + 0.1, T(5, 'bébé')); amb('baby', T(5, 'bébé'), T(5, 'Solution')); amb('birds', T(5, 'Solution'), S[5].t1);
+  // 67 ans : fête, ennui (horloge), puis circulation
+  add('confetti', S[6].t0 + 0.1); add('ding', S[6].t0 + 0.1); amb('clock', T(6, 'semaine'), T(6, 'retournes')); amb('traffic', T(6, 'retournes'), S[6].t1); add('doorchime', T(6, 'retournes') + 0.4);
+  // 81 ans : course dans le parc
+  amb('steps', S[7].t0, S[7].t1); amb('furin', S[7].t0, S[7].t1); amb('birds', S[7].t0, S[7].t1);
   amb('drumroll', S[8].t0, S[8].t1);
   return cues;
 }

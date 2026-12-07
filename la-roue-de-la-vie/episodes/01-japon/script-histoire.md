@@ -3,20 +3,24 @@
 Une vie qui ne se passe pas comme prévu : à chaque âge, une galère, puis une solution typiquement japonaise.
 Les galères sont inventées pour l'histoire ; les chiffres sont réels et sourcés (tableau en bas).
 
-Durée visée : ~80 s · environ 250 mots (voix un peu rapide) · narration en « tu »
+Durée : 60,5 s · environ 166 mots · narration en « tu » (version courte et rythmée)
 Barre des âges : 0 → 6 → 15 → 25 → 31 → 67 → 81
+À chaque âge, un tampon rouge « PROBLÈME ! » tombe sur la galère, puis un tampon vert « SOLUTION ✓ ».
 
-| Temps | Étape | Galère → solution | Voix off | À l'écran |
-|---|---|---|---|---|
-| 0:00–0:04 | La roue | — | « La roue décide où tu nais… Japon. Et rien ne va se passer comme prévu. » | La roue s'arrête sur 🇯🇵. Perso : surpris. |
-| 0:04–0:12 | Naissance | Séisme le jour J → personne ne panique | « Jour 1 : tu nais… et la terre tremble. Normal : le Japon, c'est près d'un grand séisme sur cinq de la planète. Personne ne panique. » | La chambre tremble, le mobile se balance, l'infirmière sourit. Gros texte : « 1 SÉISME SUR 5 ». Étiquette : « bébés : 2× plus sûr qu'en 🇫🇷 ». |
-| 0:12–0:23 | 6 ans | Un corbeau vole ton onigiri → le groupe du quartier partage | « À 6 ans, tu vas à l'école sans tes parents. Problème : un corbeau te pique ton onigiri ! Heureusement, tu marches avec les enfants du quartier, et le grand te donne la moitié du sien. » | Le corbeau plonge et repart avec l'onigiri. Perso : surpris → joie. Gros texte : « SANS LES PARENTS ». |
-| 0:23–0:36 | 15 ans | Tu t'endors au juku → KitKat porte-bonheur, admis | « À 15 ans, examen d'entrée au lycée. Comme un collégien sur deux, tu vas au juku, les cours du soir… et tu t'endors dessus. Ta mère te glisse un KitKat : en japonais, ça sonne comme “tu vas gagner”. Admis ! » | Tête sur le bureau, « Zzz ». Le KitKat arrive. Tampon rouge « 合格 ADMIS ». Perso : épuisé → fier. |
-| 0:36–0:46 | 25 ans | Tu t'endors debout dans le métro → la loi t'oblige à souffler | « À 25 ans, tu t'endors debout dans le métro. 17 jours de congés… tu en prends 11. Heureusement, depuis 2019, la loi oblige ton patron à t'en faire prendre au moins 5. » | Métro bondé, perso qui pique du nez sur l'épaule d'un voisin. « 17 » barré → « 11 JOURS ». Puis tampon « LOI 2019 : 5 JOURS MINIMUM ». |
-| 0:46–0:56 | 31 ans | Bébé ne dort jamais → congé paternité | « À 31 ans, tu te maries. Bébé arrive… et ne dort jamais. Solution : le congé paternité le plus généreux du monde. Aujourd'hui, un papa sur deux le prend. Toi aussi. » | Mariage au torii, puis nuit blanche (cernes, bébé qui pleure), puis papa à la maison avec bébé. Étiquettes : « 1 PAPA SUR 2 », « 1,14 enfant par femme · 🇫🇷 1,56 ». |
-| 0:56–1:05 | 67 ans | La retraite t'ennuie → tu retournes bosser | « À 67 ans, la retraite ! Une semaine après, tu t'ennuies à mourir. Alors tu retournes bosser, comme plus d'un Japonais sur deux entre 65 et 69 ans. » | Canapé, horloge qui tourne, bâillement. Puis gilet jaune et bâton lumineux devant la supérette. « 1 SUR 2 TRAVAILLE ». |
-| 1:05–1:15 | 81 ans | Ta femme te bat encore à la course → record du monde | « À 81 ans, ta femme te bat encore à la course. Normal : les Japonaises vivent 87 ans, record du monde. Toi, 81 : un an de plus qu'en France. » | Parc, mont Fuji. Elle passe en trottinant, lui suit avec sa canne. « 87 ANS · RECORD DU MONDE », « 81 ANS · 🇫🇷 80 ». |
-| 1:15–1:21 | Fin | — | « Et toi, tu veux renaître où ? Le pays le plus commenté sera le prochain épisode ! » | La roue repart, bulles de commentaires. « COMMENTE TON PAYS 👇 ». |
+| Temps | Étape | Voix off | À l'écran |
+|---|---|---|---|
+| 0:00–0:04,5 | La roue | « La roue décide où tu nais… Japon. Et rien ne va se passer comme prévu. » | La roue s'arrête sur 🇯🇵, confettis, « ⚠ RIEN NE SE PASSERA COMME PRÉVU ». |
+| 0:04,5–0:10,5 | Naissance | « Jour 1 : la terre tremble. Normal, c'est le Japon. Personne ne panique. » | Le berceau tremble, bébé surpris puis joyeux. « 1 GRAND SÉISME SUR 5 EST AU JAPON », « BÉBÉS : 2× PLUS SÛR QU'EN 🇫🇷 ». |
+| 0:10,5–0:17,5 | 6 ans | « 6 ans : un corbeau te vole ton onigiri ! Le grand du quartier te donne la moitié du sien. » | Le corbeau plonge (« カー! ») et repart avec l'onigiri. Le grand arrive et partage. « ON MARCHE EN GROUPE DE QUARTIER ». |
+| 0:17,5–0:25 | 15 ans | « 15 ans : tu t'endors au juku, les cours du soir. Ta mère te glisse un KitKat porte-bonheur… Admis ! » | Salle de juku le soir, « Zzz ». Le KitKat « きっと勝つ » arrive. Tampon rouge « 合格 ADMIS », confettis. « JUKU : 1 COLLÉGIEN SUR 2 ». |
+| 0:25–0:33 | 25 ans | « 25 ans : tu t'endors debout dans le métro. 17 jours de congés, tu en prends 11. Heureusement, la loi t'en impose 5. » | Intérieur du métro, la ville défile, il oscille et dort. « 17 JOURS » barré, « 11 PRIS », « LOI 2019 : 5 JOURS MINIMUM ». |
+| 0:33–0:41 | 31 ans | « 31 ans : mariage, puis bébé… qui ne dort jamais. Solution : le plus long congé papa du monde. Un père sur deux le prend. » | Mariage au torii, nuit blanche (3 h du matin, « OUIIIN ! »), puis papa à la maison avec bébé. « CONGÉ PAPA N°1 MONDIAL (UNICEF) », « 1 PAPA SUR 2 LE PREND ». |
+| 0:41–0:48 | 67 ans | « 67 ans : la retraite ! Une semaine après, tu t'ennuies. Alors tu retournes bosser, comme plus d'un Japonais sur deux. » | Fête « おつかれさま », puis canapé et calendrier qui défile, puis gilet jaune devant la supérette. « PLUS D'1 SUR 2 TRAVAILLE (65-69 ANS) ». |
+| 0:48–0:55 | 81 ans | « 81 ans : ta femme te bat encore à la course. Normal, les Japonaises vivent 87 ans, record du monde ! » | Course dans le parc devant le mont Fuji. « 87 ANS », « RECORD DU MONDE 🏆 », « LUI : 81 ANS · 🇫🇷 80 ». |
+| 0:55–1:00,5 | Fin | « Et toi, tu renais où ? Le pays le plus commenté sera le prochain épisode ! » | La roue repart, bulles de commentaires, « COMMENTE TON PAYS 👇 », « LE PLUS COMMENTÉ = ÉPISODE 2 ». |
+
+Le ménage de la classe, le chiffre de la fécondité (1,14) et le détail « jusqu'à un an » du congé papa
+ne sont plus dans cette version courte.
 
 ## Sources des chiffres
 
