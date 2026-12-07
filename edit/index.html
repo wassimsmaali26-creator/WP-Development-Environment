@@ -335,8 +335,10 @@ tl.set('#wall',{opacity:0},0)
 /* coups sur les temps pendant la partie musicale */
 S.beats.filter(b=>b>D+.2&&b<T.banner-.1).forEach((b,i)=>{
   punch(b,'#kin .kp,#word',i%4===0?1.06:1.03);
-  if(i%4===0)flash(b,.12,.2);
 });
+/* grosses 808 : flash + secousse pendant la musique, petit coup pendant la conversation */
+S.big.filter(b=>b>D+.3&&b<T.banner-.05).forEach(b=>{flash(b,.18,.22);shake(b,'#kin .kp',10)});
+S.big.filter(b=>b>T.open+.6&&b<T.out-.1&&Math.abs(b-T.reply)>.2).forEach(b=>punch(b,'#thread',1.018));
 
 /* 3 — la notif de Lina, puis la conversation */
 sfx(T.banner,'ding');sfx(T.open-.15,'tap');sfx(T.open,'swipe');
