@@ -66,6 +66,49 @@ function birds(lt, y0) {
   return s;
 }
 
+// --- Clichés du Japon ---
+function maneki(x, y, k, lt) { // chat porte-bonheur qui agite la patte
+  const a = Math.sin(lt * 6) * 25;
+  return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="-40" rx="38" ry="40" fill="#fff" stroke="#333" stroke-width="3"/><circle cx="0" cy="-100" r="34" fill="#fff" stroke="#333" stroke-width="3"/><path d="M-30,-120 L-24,-146 L-8,-128 Z M30,-120 L24,-146 L8,-128 Z" fill="#fff" stroke="#333" stroke-width="3"/><path d="M-26,-128 L-22,-140 L-14,-130 Z M26,-128 L22,-140 L14,-130 Z" fill="#F7A1A1"/><path d="M-16,-102 q6,-6 12,0 M4,-102 q6,-6 12,0" stroke="#333" stroke-width="3" fill="none"/><path d="M-6,-88 q6,6 12,0" stroke="#333" stroke-width="3" fill="none"/><rect x="-30" y="-74" width="60" height="10" rx="5" fill="#E94B3C"/><circle cx="0" cy="-60" r="9" fill="#F2C230"/><ellipse cx="0" cy="-30" rx="20" ry="16" fill="#F2C230"/><text x="0" y="-24" text-anchor="middle" font-size="16" font-weight="900" fill="#8A5A10">千万</text><g transform="rotate(${-a} 30 -70)"><ellipse cx="38" cy="-100" rx="12" ry="22" fill="#fff" stroke="#333" stroke-width="3"/></g><ellipse cx="-20" cy="-4" rx="14" ry="8" fill="#fff" stroke="#333" stroke-width="3"/></g>`;
+}
+function koinobori(x, y, lt) { // carpes en tissu sur un mât
+  let s = `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - 360}" stroke="#8A6A4A" stroke-width="8"/><circle cx="${x}" cy="${y - 366}" r="10" fill="#F2C230"/>`;
+  [['#1F3B8A', 120], ['#E94B3C', 100], ['#F28AB2', 80]].forEach(([c, L], i) => {
+    const yy = y - 330 + i * 70, w = Math.sin(lt * 4 + i) * 10;
+    s += `<path d="M${x},${yy} Q${x + L / 2},${yy - 18 + w} ${x + L},${yy + w} L${x + L - 18},${yy + 22 + w} L${x + L},${yy + 44 + w} Q${x + L / 2},${yy + 50 + w} ${x},${yy + 40} Z" fill="${c}"/><circle cx="${x + 18}" cy="${yy + 18}" r="8" fill="#fff"/><circle cx="${x + 18}" cy="${yy + 18}" r="4" fill="#111"/>`;
+    for (let j = 1; j < 4; j++) s += `<path d="M${x + j * L / 4},${yy + 8 + w * j / 4} q10,12 0,24" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`;
+  });
+  return s;
+}
+function onigiri(x, y, k = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0,-44 Q30,-40 40,0 Q40,12 0,12 Q-40,12 -40,0 Q-30,-40 0,-44 Z" fill="#fff" stroke="#DDD" stroke-width="3"/><rect x="-20" y="-16" width="40" height="28" rx="4" fill="#1E3A2A"/></g>`;
+}
+function cupNoodle(x, y, lt) {
+  let s = `<path d="M${x - 34},${y - 80} L${x + 34},${y - 80} L${x + 26},${y} L${x - 26},${y} Z" fill="#fff"/><rect x="${x - 34}" y="${y - 62}" width="68" height="22" fill="#E94B3C"/><text x="${x}" y="${y - 45}" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">ラーメン</text><rect x="${x - 38}" y="${y - 88}" width="76" height="10" rx="3" fill="#C9C2B0"/><line x1="${x + 10}" y1="${y - 88}" x2="${x + 40}" y2="${y - 140}" stroke="#C9965E" stroke-width="5"/><line x1="${x + 18}" y1="${y - 88}" x2="${x + 52}" y2="${y - 136}" stroke="#C9965E" stroke-width="5"/>`;
+  for (let i = 0; i < 3; i++) { const p = (lt * 0.6 + i / 3) % 1; s += `<path d="M${x - 14 + i * 14},${y - 96 - p * 80} q8,-10 0,-20 q-8,-10 0,-20" stroke="#fff" stroke-width="4" fill="none" opacity="${0.6 * (1 - p)}"/>`; }
+  return s;
+}
+function sakeBarrels(x, y) {
+  let s = '';
+  [[0, 0], [110, 0], [55, -100]].forEach(([dx, dy]) => {
+    const bx = x + dx, by = y + dy;
+    s += `<rect x="${bx}" y="${by - 100}" width="104" height="100" rx="14" fill="#F4F1EA" stroke="#C9B48A" stroke-width="4"/><rect x="${bx}" y="${by - 92}" width="104" height="10" fill="#2F5FA8"/><rect x="${bx}" y="${by - 18}" width="104" height="10" fill="#2F5FA8"/><text x="${bx + 52}" y="${by - 36}" text-anchor="middle" font-size="44" font-weight="900" fill="#1A1428">酒</text>`;
+  });
+  return s;
+}
+function pagoda(x, y, k, col) {
+  let s = `<g transform="translate(${x} ${y}) scale(${k})" fill="${col}"><rect x="-4" y="-420" width="8" height="80"/>`;
+  for (let i = 0; i < 5; i++) { const w = 120 - i * 16, yy = -i * 70; s += `<rect x="${-w * 0.35}" y="${yy - 50}" width="${w * 0.7}" height="50"/><path d="M${-w},${yy - 46} Q0,${yy - 76} ${w},${yy - 46} L${w * 0.7},${yy - 60} L${-w * 0.7},${yy - 60} Z"/>`; }
+  return s + `</g>`;
+}
+function bonsai(x, y) {
+  return `<g transform="translate(${x} ${y})"><rect x="-50" y="-30" width="100" height="30" rx="6" fill="#4E5A8A"/><path d="M0,-30 Q-20,-70 10,-100 Q30,-120 0,-150" stroke="#6B4A3A" stroke-width="12" fill="none"/><ellipse cx="-30" cy="-100" rx="44" ry="22" fill="#3E8E5A"/><ellipse cx="34" cy="-130" rx="40" ry="20" fill="#4FA36A"/><ellipse cx="-6" cy="-160" rx="34" ry="18" fill="#3E8E5A"/></g>`;
+}
+function cat(x, y, lt) {
+  const tail = Math.sin(lt * 3) * 12;
+  return `<g transform="translate(${x} ${y})"><path d="M30,-10 q30,${-20 + tail} 20,${-50 + tail}" stroke="#F2A25A" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-26" rx="34" ry="28" fill="#F2A25A"/><circle cx="-22" cy="-60" r="22" fill="#F2A25A"/><path d="M-38,-74 L-36,-94 L-24,-80 Z M-10,-78 L-6,-96 L2,-76 Z" fill="#F2A25A"/><path d="M-30,-62 q4,-4 8,0 M-18,-62 q4,-4 8,0" stroke="#333" stroke-width="3" fill="none"/></g>`;
+}
+
 // Caméra : mots du script où tombe un chiffre clé, et position du personnage visé.
 const CAM = [
   { x: 380, keys: ['deux', 'France'] },
@@ -94,8 +137,15 @@ function scene(sc, t) {
       s += wheel(rot + shake);
       if (lt > 2.3) s += confetti(lt - 2.3) + bigText('JAPON', 1560, 150, lt, 2.3);
     } else {
-      s += wheel(-360 * easeIn(lt / 3) * 3);
-      s += bigText('QUEL PAYS', 1500, 110, lt, 0.4) + bigText('ENSUITE ? 👇', 1630, 110, lt, 0.8, { fill: ORANGE });
+      s += wheel(-360 * easeIn(lt / 5) * 6, 540, 990, 290);
+      // bulles de commentaires qui arrivent
+      [['🇲🇦', 'Maroc !!', 120, 1.0], ['🇧🇷', 'Le Brésil 🔥', 700, 1.5], ['🇩🇿', 'Algérie svp', 160, 2.1], ['🇮🇳', 'Inde !', 760, 2.6], ['🇸🇳', 'Sénégal', 240, 3.1]].forEach(([f, txt, x, t0], i) => {
+        if (lt < t0) return;
+        const k = 1.25 * back((lt - t0) / 0.35), y = 340 + i * 62 - (lt - t0) * 20, w = txt.length * 22 + 90;
+        s += `<g transform="translate(${x} ${y}) scale(${k})" opacity="${clamp(2.5 - (lt - t0))}"><rect x="0" y="-40" width="${w}" height="62" rx="31" fill="#fff"/><path d="M24,18 L14,40 L44,20 Z" fill="#fff"/><text x="20" y="4" font-size="34">${f}</text><text x="66" y="2" font-size="30" font-weight="800" fill="#1A1428">${esc(txt)}</text></g>`;
+      });
+      s += bigText('COMMENTE TON PAYS 👇', 1385, 80, lt, 0.3);
+      s += chip('LE PLUS COMMENTÉ = ÉPISODE 2', 540, 1470, lt, 1.4, ORANGE, '#1A1428', 46);
     }
     return s;
   }
@@ -118,7 +168,7 @@ function scene(sc, t) {
       // fenêtre : ciel, ville lointaine, cerisier, rideaux
       s += vgrad('#BFE6FF', '#FFE4EE', 610, 500, 340, 400);
       s += building(640, 760, 70, 140, '#C7D3EA', '#fff', 1, 0.5) + building(720, 720, 60, 180, '#B6C4E0', '#fff', 2, 0.5) + building(880, 740, 60, 160, '#C7D3EA', '#fff', 3, 0.5);
-      s += `<path d="M640,900 Q700,700 820,640" stroke="#6B4A3A" stroke-width="14" fill="none"/>` + sakura(820, 640, 50) + sakura(720, 720, 42) + sakura(900, 600, 38) + sakura(660, 800, 30);
+      s += `<path d="M640,900 Q700,700 820,640" stroke="#6B4A3A" stroke-width="14" fill="none"/>` + sakura(820, 640, 50) + sakura(720, 720, 42) + sakura(900, 600, 38) + sakura(660, 800, 30) + koinobori(920, 900, lt);
       s += `<rect x="610" y="500" width="340" height="400" rx="16" fill="none" stroke="#fff" stroke-width="18"/><line x1="780" y1="500" x2="780" y2="900" stroke="#fff" stroke-width="12"/><rect x="590" y="900" width="380" height="22" rx="8" fill="#fff"/>`;
       const wv = Math.sin(lt * 1.5) * 8;
       s += `<path d="M590,480 L680,480 Q${650 + wv},700 690,930 L590,930 Z" fill="#FF9FB9"/><path d="M970,480 L880,480 Q${910 - wv},700 870,930 L970,930 Z" fill="#FF9FB9"/><rect x="570" y="468" width="420" height="16" rx="8" fill="#8A6A5A"/>`;
@@ -130,7 +180,8 @@ function scene(sc, t) {
       s += `<line x1="190" y1="560" x2="${190 + 28 * Math.sin(ha)}" y2="${560 - 28 * Math.cos(ha)}" stroke="#333" stroke-width="7" stroke-linecap="round"/><line x1="190" y1="560" x2="${190 + 42 * Math.sin(ma)}" y2="${560 - 42 * Math.cos(ma)}" stroke="#333" stroke-width="4" stroke-linecap="round"/>`;
       s += `<rect x="90" y="830" width="300" height="18" rx="6" fill="#8A6A5A"/>`;
       s += `<g transform="translate(150 830)"><circle cx="0" cy="-38" r="30" fill="#C48A55"/><circle cx="-22" cy="-62" r="12" fill="#C48A55"/><circle cx="22" cy="-62" r="12" fill="#C48A55"/><circle cx="0" cy="-80" r="24" fill="#C48A55"/><circle cx="-8" cy="-84" r="3" fill="#333"/><circle cx="8" cy="-84" r="3" fill="#333"/><ellipse cx="0" cy="-74" rx="8" ry="6" fill="#E8C49A"/></g>`;
-      s += `<rect x="230" y="770" width="40" height="60" rx="10" fill="#fff"/><rect x="238" y="752" width="24" height="20" rx="6" fill="#8FC3F0"/><rect x="290" y="780" width="70" height="50" rx="6" fill="#8FC3F0"/><rect x="290" y="800" width="70" height="8" fill="#fff"/>`;
+      s += `<rect x="230" y="770" width="40" height="60" rx="10" fill="#fff"/><rect x="238" y="752" width="24" height="20" rx="6" fill="#8FC3F0"/>`;
+      s += maneki(330, 830, 0.55, lt);
       // mobile de grues en papier au-dessus du berceau
       s += `<line x1="380" y1="300" x2="380" y2="900" stroke="#fff" stroke-width="3" opacity=".7"/>`;
       const cr = ['#FF9A2E', '#4B8BE0', '#E94B5A', '#2E9E5B'];
@@ -153,6 +204,7 @@ function scene(sc, t) {
         s += rays(930, 520, lt * 10, '#FFF6C4', 0.25) + `<circle cx="930" cy="520" r="80" fill="#FFE070"/><circle cx="930" cy="520" r="62" fill="#FFF0A0"/>`;
         s += cloud((lt * 25) % 1400 - 200, 480, 0.9) + cloud((lt * 15 + 700) % 1400 - 200, 600, 0.7, 0.85);
         // l'école
+        s += `<path d="M40,760 L230,600 Q260,580 290,600 L480,760 Z" fill="#7C8FC0"/><path d="M230,600 Q260,580 290,600 L320,630 Q300,620 285,640 Q262,620 240,640 Q225,620 200,630 Z" fill="#fff"/>`;
         s += `<rect x="90" y="760" width="900" height="420" fill="#F4EFE6"/><rect x="80" y="740" width="920" height="30" fill="#9AA4B5"/>`;
         for (let i = 0; i < 8; i++) for (let j = 0; j < 3; j++) if (!(i >= 3 && i <= 4)) s += `<rect x="${120 + i * 108}" y="${800 + j * 120}" width="80" height="80" fill="#9CD1F2" stroke="#fff" stroke-width="6"/>`;
         s += `<rect x="430" y="640" width="220" height="540" fill="#EDE6D9"/><polygon points="420,640 540,580 660,640" fill="#9AA4B5"/><circle cx="540" cy="720" r="58" fill="#fff" stroke="#6B7380" stroke-width="8"/><line x1="540" y1="720" x2="540" y2="680" stroke="#333" stroke-width="6"/><line x1="540" y1="720" x2="570" y2="720" stroke="#333" stroke-width="6"/>`;
@@ -183,6 +235,7 @@ function scene(sc, t) {
         s += `<circle cx="540" cy="390" r="40" fill="#fff" stroke="#6B7380" stroke-width="6"/><line x1="540" y1="390" x2="540" y2="362" stroke="#333" stroke-width="5"/><line x1="540" y1="390" x2="562" y2="398" stroke="#333" stroke-width="5"/>`;
         for (let i = 0; i < 3; i++) { // tables avec chaises retournées dessus
           const x = 100 + i * 330, y = 1080;
+          if (i === 0) s += `<rect x="${x + 40}" y="${y - 34}" width="100" height="34" rx="6" fill="#E94B3C"/>` + onigiri(x + 150, y, 0.7);
           s += `<rect x="${x}" y="${y}" width="180" height="20" rx="4" fill="#C9965E"/><rect x="${x + 10}" y="${y + 20}" width="8" height="${FLOOR - y - 20}" fill="#8F98A6"/><rect x="${x + 162}" y="${y + 20}" width="8" height="${FLOOR - y - 20}" fill="#8F98A6"/>`;
           s += `<rect x="${x + 30}" y="${y - 100}" width="120" height="14" rx="4" fill="#C9965E"/><rect x="${x + 36}" y="${y - 86}" width="8" height="86" fill="#8F98A6"/><rect x="${x + 136}" y="${y - 86}" width="8" height="86" fill="#8F98A6"/><rect x="${x + 40}" y="${y - 190}" width="100" height="70" rx="6" fill="#C9965E" opacity=".9"/>`;
         }
@@ -210,7 +263,7 @@ function scene(sc, t) {
       s += building(90, 650, 70, 190, '#1C1A40', '#FFD27A', 11, 0.4, lt) + building(170, 600, 90, 240, '#221F4A', '#FFD27A', 12, 0.45, lt) + building(270, 690, 60, 150, '#1C1A40', '#9FD3FF', 13, 0.5, lt) + building(340, 630, 110, 210, '#221F4A', '#FFD27A', 14, 0.4, lt);
       s += `<rect x="80" y="400" width="380" height="440" fill="none" stroke="#2A1A3E" stroke-width="18"/><line x1="270" y1="400" x2="270" y2="840" stroke="#2A1A3E" stroke-width="12"/><rect x="60" y="840" width="420" height="20" fill="#2A1A3E"/>`;
       // poster et calendrier de l'examen
-      s += `<g transform="rotate(-4 600 520)"><rect x="520" y="420" width="170" height="230" fill="#FF8A3D"/><circle cx="605" cy="510" r="50" fill="#FFD27A"/><path d="M560,640 L605,560 L650,640 Z" fill="#1A1428"/><text x="605" y="455" text-anchor="middle" font-size="26" font-weight="900" fill="#1A1428">がんばれ</text></g>`;
+      s += `<g transform="rotate(-4 600 520)"><rect x="520" y="420" width="170" height="230" fill="#fff" stroke="#1A1428" stroke-width="5"/><line x1="520" y1="530" x2="690" y2="530" stroke="#1A1428" stroke-width="5"/><line x1="610" y1="420" x2="610" y2="530" stroke="#1A1428" stroke-width="5"/><circle cx="565" cy="478" r="26" fill="#FFD9B8"/><path d="M539,470 q26,-40 52,0" fill="#1A1428"/><circle cx="556" cy="480" r="7" fill="#1A1428"/><circle cx="574" cy="480" r="7" fill="#1A1428"/><path d="M620,440 L680,440 L670,500 L630,500 Z" fill="#FFE14F"/><text x="650" y="480" text-anchor="middle" font-size="22" font-weight="900" fill="#E94B3C">ドン!</text><path d="M530,640 L560,560 L600,620 L640,550 L680,640 Z" fill="#1A1428" opacity=".85"/><text x="605" y="600" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">がんばれ</text></g>`;
       s += `<rect x="760" y="430" width="230" height="250" rx="8" fill="#F4F1EA"/><rect x="760" y="430" width="230" height="56" rx="8" fill="#E94B5A"/><text x="875" y="470" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">2月</text>`;
       for (let i = 0; i < 20; i++) s += `<rect x="${776 + (i % 5) * 42}" y="${500 + Math.floor(i / 5) * 42}" width="30" height="30" rx="4" fill="${i < 13 ? '#C9C2D8' : '#E3DEEC'}"/>`;
       for (let i = 0; i < 13; i++) s += `<path d="M${780 + (i % 5) * 42},${504 + Math.floor(i / 5) * 42} l22,22 m0,-22 l-22,22" stroke="#7A6E90" stroke-width="3"/>`;
@@ -224,8 +277,7 @@ function scene(sc, t) {
       const cols = ['#E94B5A', '#4B8BE0', '#F2B830', '#2E9E5B', '#9B5DE5', '#FF8A3D'];
       for (let i = 0; i < 6; i++) s += `<rect x="${600 + (i % 2) * 8}" y="${1140 - 30 * (i + 1)}" width="150" height="26" rx="6" fill="${cols[i]}"/>`;
       s += `<path d="M770,1140 L830,1060 L930,1060 L880,1140 Z" fill="#B9C2D0"/><path d="M780,1138 L835,1066 L922,1066 L872,1138 Z" fill="#9FD3FF" opacity="${0.6 + 0.2 * Math.sin(lt * 3)}"/>`;
-      s += `<rect x="940" y="1100" width="40" height="40" rx="6" fill="#F4F1EA"/><path d="M980,1110 q16,0 16,14 q0,14 -16,14" stroke="#F4F1EA" stroke-width="6" fill="none"/>`;
-      for (let i = 0; i < 3; i++) { const p = (lt * 0.6 + i / 3) % 1; s += `<path d="M${950 + i * 10},${1090 - p * 80} q8,-10 0,-20 q-8,-10 0,-20" stroke="#fff" stroke-width="4" fill="none" opacity="${0.6 * (1 - p)}"/>`; }
+      s += cupNoodle(960, 1140, lt);
       s += `<rect x="700" y="1100" width="110" height="38" rx="6" fill="#1A1428"/><text x="755" y="1128" text-anchor="middle" font-size="26" font-weight="700" fill="#FF5A5A" font-family="JetBrains Mono">23:4${Math.floor(lt / 2) % 10}</text>`;
       s += `<line x1="1000" y1="1140" x2="1000" y2="960" stroke="#333" stroke-width="10"/><path d="M960,960 L1050,960 L1020,900 L980,900 Z" fill="#F2B830"/><path d="M960,960 L1050,960 L1080,1140 L860,1140 Z" fill="#FFF3C4" opacity=".2"/>`;
       [[640, 1400], [720, 1380], [460, 1405]].forEach(([x, y]) => s += `<circle cx="${x}" cy="${y}" r="22" fill="#F4F1EA"/><path d="M${x - 12},${y - 6} l14,8 l8,-12" stroke="#C9C2D8" stroke-width="3" fill="none"/>`);
@@ -255,7 +307,8 @@ function scene(sc, t) {
       s += `<g transform="translate(${tx} 0)">`;
       for (let c = 0; c < 2; c++) {
         const cx = c * 620;
-        s += `<rect x="${cx}" y="900" width="600" height="160" rx="26" fill="#E9EEF5"/><rect x="${cx}" y="1010" width="600" height="18" fill="#2E9E5B"/>`;
+        s += `<rect x="${cx}" y="900" width="600" height="160" rx="26" fill="#F4F6FA"/><rect x="${cx}" y="1010" width="600" height="18" fill="#1F4FA8"/><rect x="${cx}" y="1032" width="600" height="6" fill="#1F4FA8"/>`;
+        if (c === 1) s += `<path d="M${cx + 590},900 Q${cx + 720},905 ${cx + 820},1060 L${cx + 590},1060 Z" fill="#F4F6FA"/><path d="M${cx + 600},1010 L${cx + 760},1010 Q${cx + 790},1030 ${cx + 806},1038 L${cx + 600},1038 Z" fill="#1F4FA8"/><path d="M${cx + 640},920 Q${cx + 700},925 ${cx + 735},975 L${cx + 640},975 Z" fill="#2A2F44"/><circle cx="${cx + 790}" cy="1045" r="6" fill="#FFF2C8"/>`;
         for (let w = 0; w < 5; w++) { s += `<rect x="${cx + 30 + w * 115}" y="925" width="90" height="70" rx="8" fill="#FFF2C8"/>`; for (let p = 0; p < 4; p++) s += `<circle cx="${cx + 42 + w * 115 + p * 22}" cy="${960 + (p % 2) * 6}" r="11" fill="#2A2F44"/><rect x="${cx + 33 + w * 115 + p * 22}" y="${968 + (p % 2) * 6}" width="18" height="30" rx="6" fill="#2A2F44"/>`; }
       }
       s += `</g>`;
@@ -289,7 +342,7 @@ function scene(sc, t) {
         s += `<path d="M0,${FLOOR} L1080,${FLOOR} L1080,2100 L0,2100 Z" fill="#D9CDB8"/>`;
         for (let i = 0; i < 40; i++) s += `<circle cx="${rnd(i) * 1080}" cy="${FLOOR + 20 + rnd(i + 5) * 400}" r="${6 + rnd(i + 2) * 8}" fill="#BFB29A"/>`;
         s += `<path d="M380,${FLOOR} L700,${FLOOR} L820,2100 L260,2100 Z" fill="#C4B79F"/>`;
-        s += torii(540, FLOOR, 1.15);
+        s += sakeBarrels(820, FLOOR) + torii(540, FLOOR, 1.15);
         s += `<path d="M300,${FLOOR - 470 * 1.15 + 40} Q540,${FLOOR - 470 * 1.15 + 90} 780,${FLOOR - 470 * 1.15 + 40}" stroke="#C8A86A" stroke-width="14" fill="none"/>`;
         for (let i = 0; i < 5; i++) { const x = 360 + i * 90, y = FLOOR - 470 * 1.15 + 58 + Math.sin(i / 4 * Math.PI) * 20; s += `<path d="M${x},${y} l12,14 l-12,14 l12,14" stroke="#fff" stroke-width="8" fill="none"/>`; }
         for (let i = 0; i < 6; i++) s += lantern(120 + i * 168, 880 + (i % 2) * 30, 0.9, lt, i);
@@ -310,8 +363,13 @@ function scene(sc, t) {
         s += `<g transform="translate(980 1420)"><path d="M-40,0 L40,0 L30,-80 L-30,-80 Z" fill="#C86B4A"/>`;
         for (let i = 0; i < 7; i++) s += `<ellipse cx="${Math.cos(i) * 40}" cy="${-140 - Math.sin(i * 2) * 40}" rx="22" ry="54" fill="#2E9E5B" transform="rotate(${-60 + i * 20} ${Math.cos(i) * 40} ${-140 - Math.sin(i * 2) * 40})"/>`;
         s += `</g>` + tatami(FLOOR);
-        s += `<rect x="600" y="1330" width="300" height="30" rx="8" fill="#8A5A3A"/><rect x="620" y="1360" width="20" height="60" fill="#6E4630"/><rect x="860" y="1360" width="20" height="60" fill="#6E4630"/><rect x="660" y="1300" width="34" height="30" rx="6" fill="#4E7A5A"/><rect x="720" y="1300" width="34" height="30" rx="6" fill="#4E7A5A"/><ellipse cx="820" cy="1318" rx="34" ry="14" fill="#F4F1EA"/>`;
-        for (let i = 0; i < 2; i++) { const p = (lt * 0.5 + i / 2) % 1; s += `<path d="M${677 + i * 60},${1290 - p * 60} q6,-10 0,-20" stroke="#fff" stroke-width="4" fill="none" opacity="${0.6 * (1 - p)}"/>`; }
+        // kotatsu : table basse chauffante avec couverture, mandarines et sushis
+        s += `<rect x="580" y="1300" width="340" height="24" rx="6" fill="#8A5A3A"/><path d="M590,1324 L910,1324 Q930,1380 920,1420 L580,1420 Q570,1380 590,1324 Z" fill="#E07A5F"/>`;
+        for (let i = 0; i < 6; i++) s += `<circle cx="${615 + i * 55}" cy="${1372 + (i % 2) * 18}" r="9" fill="#F2C230" opacity=".7"/>`;
+        s += `<ellipse cx="660" cy="1296" rx="44" ry="12" fill="#fff"/><circle cx="645" cy="1284" r="14" fill="#FF9A2E"/><circle cx="672" cy="1286" r="14" fill="#FF9A2E"/><circle cx="660" cy="1272" r="14" fill="#FF9A2E"/>`;
+        s += `<ellipse cx="820" cy="1298" rx="62" ry="12" fill="#1A1428"/>` + [790, 820, 850].map(x => `<rect x="${x - 12}" y="1280" width="24" height="16" rx="5" fill="#fff"/><rect x="${x - 12}" y="1276" width="24" height="9" rx="4" fill="${x === 820 ? '#F2C230' : '#FF6F61'}"/>`).join('');
+        s += maneki(150, 1250, 0.6, lt);
+        for (let i = 0; i < 0; i++) { const p = (lt * 0.5 + i / 2) % 1; s += `<path d="M${677 + i * 60},${1290 - p * 60} q6,-10 0,-20" stroke="#fff" stroke-width="4" fill="none" opacity="${0.6 * (1 - p)}"/>`; }
         s += hero(character({ age: 'adulte', expr: 'triste', outfit: OUT.costume }), 420, FLOOR, 1.75, lt, kb);
         s += hero(character({ age: 'bebe', expr: 'joie' }), 760, FLOOR - 60, 1.6, lt, kb + 0.15);
         s += bigText('1,14', 560, 240, lt, at(sc, '1,14'), { fill: ORANGE }) + bigText('ENFANT PAR FEMME', 640, 56, lt, at(sc, '1,14') + 0.2);
@@ -340,6 +398,7 @@ function scene(sc, t) {
       s += `<g transform="translate(70 ${FLOOR})"><rect x="0" y="-150" width="300" height="50" fill="#F2C230"/>`;
       for (let i = 0; i < 6; i++) s += `<path d="M${i * 60},-150 l30,0 l-30,50 l-30,0 Z" fill="#1A1A1A" transform="translate(30 0)"/>`;
       s += `<rect x="10" y="-100" width="14" height="100" fill="#8F98A6"/><rect x="276" y="-100" width="14" height="100" fill="#8F98A6"/><circle cx="150" cy="-170" r="18" fill="#FF4A1A" opacity="${Math.sin(lt * 8) > 0 ? 1 : 0.3}"/></g>`;
+      s += bonsai(1010, FLOOR) + cat(220, FLOOR - 150, lt);
       [[420, 0], [960, 1]].forEach(([x]) => s += `<path d="M${x - 40},${FLOOR} L${x},${FLOOR - 120} L${x + 40},${FLOOR} Z" fill="#FF6A1A"/><rect x="${x - 22}" y="${FLOOR - 72}" width="44" height="16" fill="#fff"/><rect x="${x - 48}" y="${FLOOR - 10}" width="96" height="10" fill="#E05A10"/>`);
       s += hero(noCane(character({ age: 'vieux', expr: 'fier', outfit: OUT.gilet })), 540, FLOOR, 1.75, lt);
       const cs = 1.75 * HS, headTop = FLOOR - 362 * cs + Math.sin(lt * 5.2) * 6, q = cs / 1.75;
@@ -355,11 +414,13 @@ function scene(sc, t) {
     case 6: { // fin de vie : parc au coucher du soleil, mont Fuji
       s += vgrad('#F7B267', '#F79D84', 0, 0, 1080, 1300) + `<circle cx="300" cy="900" r="120" fill="#FFE5A0"/>`;
       s += `<path d="M120,1150 L470,780 Q540,740 610,780 L960,1150 Z" fill="#6A6F9E"/><path d="M470,780 Q540,740 610,780 L660,840 Q620,820 600,850 Q570,820 540,850 Q510,820 480,850 Q460,820 420,840 Z" fill="#fff"/>`;
+      s += pagoda(930, 1090, 0.9, "#7A5A7E");
       s += `<path d="M0,1080 Q270,1010 540,1080 Q810,1020 1080,1070 L1080,1300 L0,1300 Z" fill="#8FB07A"/>`;
       s += birds(lt, 560);
       // étang et carpes koï
       s += `<rect x="0" y="1220" width="1080" height="200" fill="#7DBF6E"/><ellipse cx="760" cy="1300" rx="300" ry="70" fill="#6FB6D8"/><ellipse cx="760" cy="1300" rx="300" ry="70" fill="none" stroke="#A7D7EC" stroke-width="6"/>`;
       for (let i = 0; i < 3; i++) { const a = lt * 0.8 + i * 2.1, x = 760 + Math.cos(a) * 200, y = 1300 + Math.sin(a) * 40; s += `<ellipse cx="${x}" cy="${y}" rx="26" ry="10" fill="${['#FF8A3D', '#fff', '#E94B5A'][i]}" transform="rotate(${a * 57 + 90} ${x} ${y})"/>`; }
+      s += `<path d="M560,1320 Q760,1170 960,1320" stroke="#D8392B" stroke-width="22" fill="none"/><path d="M560,1290 Q760,1140 960,1290" stroke="#D8392B" stroke-width="8" fill="none"/>` + [620, 690, 760, 830, 900].map(x => `<line x1="${x}" y1="${1290 - Math.sin((x - 560) / 400 * Math.PI) * 150}" x2="${x}" y2="${1320 - Math.sin((x - 560) / 400 * Math.PI) * 150}" stroke="#D8392B" stroke-width="8"/>`).join('');
       // lanterne de pierre
       s += `<g transform="translate(980 1420)"><rect x="-14" y="-110" width="28" height="110" fill="#9A9690"/><rect x="-40" y="-130" width="80" height="22" fill="#8A8680"/><rect x="-30" y="-190" width="60" height="60" fill="#9A9690"/><rect x="-16" y="-176" width="32" height="32" fill="#FFE5A0" opacity="${0.6 + 0.3 * Math.sin(lt * 3)}"/><path d="M-56,-190 L0,-236 L56,-190 Z" fill="#8A8680"/><circle cx="0" cy="-242" r="10" fill="#8A8680"/></g>`;
       s += `<rect x="0" y="${FLOOR}" width="1080" height="700" fill="#6FA85E"/>`;

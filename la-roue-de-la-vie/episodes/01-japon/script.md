@@ -1,6 +1,6 @@
 # LA ROUE DE LA VIE · Épisode 1 : JAPON
 
-Durée visée : ~60 s · environ 170 mots de voix off · narration en « tu »
+Durée visée : ~62 s · environ 180 mots de voix off · narration en « tu »
 Barre des âges en haut : 0 → 6 → 15 → 25 → 31 → 67 → 81
 
 | Temps | Étape | Voix off | À l'écran (gros chiffre, décor, expression) |
@@ -13,7 +13,7 @@ Barre des âges en haut : 0 → 6 → 15 → 25 → 31 → 67 → 81
 | 0:35–0:43 | Famille (31 ans) | « À 31 ans, tu te maries, pile l'âge moyen. Puis un enfant : au Japon, c'est 1,14 par femme. En France, 1,56. » | Fond rose, mariage simple, puis un bébé dans les bras. Gros chiffre : « 1,14 ». Perso : ému. |
 | 0:43–0:51 | Senior (67 ans) | « À 67 ans, la retraite ? Pas encore : entre 65 et 69 ans, plus d'un Japonais sur deux travaille toujours. » | Fond orange, gilet de travail, casquette. Gros texte : « 1 SUR 2 TRAVAILLE ». Perso : fier. |
 | 0:51–0:57 | Fin (81 ans) | « Et tu vis jusqu'à 81 ans. En France : 80. Une fille, elle, vivrait 87 ans : le record du monde. » | Fond doré, vieux avec canne sous un cerisier. Gros chiffre : « 81 ANS ». Perso : heureux. |
-| 0:57–1:00 | Boucle | « La roue tourne… Quel pays ensuite ? » | La roue se remet à tourner. Texte : « QUEL PAYS ENSUITE ? 👇 » |
+| 0:57–1:02 | Appel aux commentaires | « Et toi, tu veux renaître où ? Le pays le plus commenté sera le prochain épisode ! » | La roue se remet à tourner, des bulles de commentaires arrivent (Maroc, Brésil, Algérie…). Texte : « COMMENTE TON PAYS 👇 » et « LE PLUS COMMENTÉ = ÉPISODE 2 ». |
 
 ## Sources des chiffres
 
