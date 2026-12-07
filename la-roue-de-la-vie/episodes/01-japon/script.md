@@ -6,13 +6,13 @@ Barre des âges en haut : 0 → 6 → 15 → 25 → 31 → 67 → 81
 | Temps | Étape | Voix off | À l'écran (gros chiffre, décor, expression) |
 |---|---|---|---|
 | 0:00–0:03 | La roue | « Aujourd'hui, la roue décide où tu nais… Japon. » | Titre « LA ROUE DE LA VIE · ÉP. 1 ». La roue tourne, ralentit et s'arrête sur 🇯🇵 JAPON. Perso : surpris. |
-| 0:03–0:11 | Naissance (0 an) | « Bonne pioche : ici, les bébés meurent deux fois moins avant 1 an qu'en France. » | Fond lavande, maternité, cerisiers par la fenêtre. Gros chiffre : « ×2 PLUS SÛR ». Perso : bébé, heureux. |
+| 0:03–0:11 | Naissance (0 an) | « Bonne pioche : ici, un bébé a deux fois moins de risques de mourir avant 1 an qu'en France. » | Fond lavande, maternité, cerisiers par la fenêtre. Gros chiffre : « ×2 PLUS SÛR ». Perso : bébé, heureux. |
 | 0:11–0:19 | Enfant (6 ans) | « À 6 ans, tu pars à l'école sans tes parents, avec les enfants du quartier. Et après le repas, c'est toi qui nettoies ta classe. » | Fond vert. Cartable rouge, chapeau jaune, file d'enfants, puis balai. Perso : fier. |
 | 0:19–0:27 | Ado (15 ans) | « À 15 ans, pour entrer au lycée, il faut réussir un examen. Alors le soir, comme plus d'un collégien sur deux, tu vas au juku, l'école du soir. » | Fond violet nuit, bureau, pile de livres, lampe. Gros texte : « EXAMEN D'ENTRÉE ». Perso : épuisé. |
 | 0:27–0:35 | Jeune adulte (25 ans) | « À 25 ans, tu travailles. Tu as droit à 17 jours de congés… tu n'en prends que 11. En France, c'est 5 semaines. » | Fond bleu bureau, costume, métro bondé. Gros chiffre : « 11 JOURS » (barré « 17 »). Perso : épuisé puis surpris. |
-| 0:35–0:43 | Famille (31 ans) | « À 31 ans, tu te maries, pile l'âge moyen. Un enfant, rarement deux : 1,14 par femme. En France, 1,56. » | Fond rose, mariage simple, puis un bébé dans les bras. Gros chiffre : « 1,14 ». Perso : ému. |
-| 0:43–0:51 | Senior (67 ans) | « À 67 ans, la retraite ? Pas encore : plus d'un Japonais sur deux travaille toujours à cet âge. » | Fond orange, gilet de travail, casquette. Gros texte : « 1 SUR 2 TRAVAILLE ». Perso : fier. |
-| 0:51–0:57 | Fin (81 ans) | « Et tu vis jusqu'à 81 ans. En France : 80. Mais si tu étais née fille, ce serait 87 : le record du monde. » | Fond doré, vieux avec canne sous un cerisier. Gros chiffre : « 81 ANS ». Perso : heureux. |
+| 0:35–0:43 | Famille (31 ans) | « À 31 ans, tu te maries, pile l'âge moyen. Puis un enfant : au Japon, c'est 1,14 par femme. En France, 1,56. » | Fond rose, mariage simple, puis un bébé dans les bras. Gros chiffre : « 1,14 ». Perso : ému. |
+| 0:43–0:51 | Senior (67 ans) | « À 67 ans, la retraite ? Pas encore : entre 65 et 69 ans, plus d'un Japonais sur deux travaille toujours. » | Fond orange, gilet de travail, casquette. Gros texte : « 1 SUR 2 TRAVAILLE ». Perso : fier. |
+| 0:51–0:57 | Fin (81 ans) | « Et tu vis jusqu'à 81 ans. En France : 80. Une fille, elle, vivrait 87 ans : le record du monde. » | Fond doré, vieux avec canne sous un cerisier. Gros chiffre : « 81 ANS ». Perso : heureux. |
 | 0:57–1:00 | Boucle | « La roue tourne… Quel pays ensuite ? » | La roue se remet à tourner. Texte : « QUEL PAYS ENSUITE ? 👇 » |
 
 ## Sources des chiffres
