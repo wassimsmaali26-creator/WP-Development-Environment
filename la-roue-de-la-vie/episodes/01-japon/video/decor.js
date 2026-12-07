@@ -66,6 +66,19 @@ function birds(lt, y0) {
   return s;
 }
 
+// Caméra : mots du script où tombe un chiffre clé, et position du personnage visé.
+const CAM = [
+  { x: 380, keys: ['deux', 'France'] },
+  { x: 540, keys: ['parents', 'nettoies'] },
+  { x: 400, keys: ['examen', 'juku'] },
+  { x: 480, keys: ['17', '11', 'France'] },
+  { x: 540, keys: ['maries', '1,14', '1,56'] },
+  { x: 540, keys: ['retraite', 'Pas', 'deux'] },
+  { x: 380, keys: ['81', '80', '87'] },
+];
+let OVER = null; // textes posés au-dessus de la caméra
+function over(str) { if (OVER) { OVER.push(str); return ''; } return str; }
+
 function scene(sc, t) {
   const lt = t - sc.t0;
   GID = 0;
@@ -87,7 +100,14 @@ function scene(sc, t) {
     return s;
   }
   const FLOOR = 1420; SHIFT = 110;
-  s += `<g transform="translate(0 ${-SHIFT})">`;
+  // zoom lent sur toute l'étape + petit coup de zoom à chaque chiffre clé
+  const cam = CAM[sc.idx], dur = sc.t1 - sc.t0, keys = cam.keys.map(w => at(sc, w));
+  let z = 1 + 0.05 * lt / dur, dim = 0;
+  for (const k of keys) if (lt > k) { z += 0.035 * easeOut((lt - k) / 0.25); dim = Math.max(dim, 0.32 * Math.exp(-(lt - k) / 0.7) * clamp((lt - k) / 0.08)); }
+  const fx = cam.x, fy = 760; // zoom centré sur la tête : elle ne monte pas vers les textes
+  const ob = bigText, oc = chip;
+  OVER = []; bigText = (...a) => over(ob(...a)); chip = (...a) => over(oc(...a));
+  s += `<g transform="translate(${fx} ${fy}) scale(${z}) translate(${-fx} ${-fy})"><g transform="translate(0 ${-SHIFT})">`;
   switch (sc.idx) {
     case 0: { // maternité
       s += vgrad('#A99BEA', '#8C7FD6', 0, 0, 1080, 1500);
@@ -253,7 +273,7 @@ function scene(sc, t) {
       const k17 = at(sc, '17'), k11 = at(sc, '11');
       if (lt > k17) {
         s += bigText('17', 560, 230, lt, k17, { fill: lt > k11 ? '#9FB4D9' : '#fff' });
-        if (lt > k11) { const p = easeOut((lt - k11) / 0.3); s += `<line x1="420" y1="${500 + SHIFT}" x2="${420 + 240 * p}" y2="${500 + SHIFT - 40 * p}" stroke="#E94B5A" stroke-width="22" stroke-linecap="round"/>`; }
+        if (lt > k11) { const p = easeOut((lt - k11) / 0.3); s += over(`<line x1="420" y1="${500 + SHIFT}" x2="${420 + 240 * p}" y2="${500 + SHIFT - 40 * p}" stroke="#E94B5A" stroke-width="22" stroke-linecap="round"/>`); }
         for (let i = 0; i < 6; i++) { const p = clamp((lt - k17) / 4 - i * 0.08); if (p > 0 && p < 1) { const x = 160 + i * 150 + Math.sin(lt * 3 + i) * 30, y = 700 + p * 700; s += `<g transform="translate(${x} ${y}) rotate(${lt * 120 + i * 50})"><rect x="-26" y="-30" width="52" height="60" rx="4" fill="#fff" opacity="${1 - p}"/><rect x="-26" y="-30" width="52" height="16" rx="4" fill="#E94B5A" opacity="${1 - p}"/></g>`; } }
       }
       s += chip('11 JOURS PRIS', 540, 650, lt, k11 + 0.15, ORANGE, '#1A1428', 60);
@@ -356,6 +376,9 @@ function scene(sc, t) {
       break;
     }
   }
-  s += '</g>'; SHIFT = 0;
+  bigText = ob; chip = oc;
+  s += `</g></g><rect width="${W}" height="${H}" fill="#0E0A1E" opacity="${dim}"/>`;
+  s += `<g transform="translate(0 ${-SHIFT})">${OVER.join('')}</g>`;
+  OVER = null; SHIFT = 0;
   return s;
 }
