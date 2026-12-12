@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Tirelire V2</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#02040a}
+body{font-family:"Inter Display","Inter",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;transform-origin:540px 675px}
+.L{position:absolute;left:0;top:0}
+#bg{position:absolute;inset:-60px;background:radial-gradient(90% 70% at 50% 42%,#0f1f63 0%,#071034 42%,#02040b 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(110px)}
+#grid{position:absolute;inset:-200px;opacity:.10;background-image:linear-gradient(#8aa0ff 1px,transparent 1px),linear-gradient(90deg,#8aa0ff 1px,transparent 1px);background-size:90px 90px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,transparent 65%)}
+#blueW{position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 45%,#3f63ff 0%,#2342ee 55%,#1027b8 100%)}
+.marq{position:absolute;white-space:nowrap;font-weight:900;font-size:230px;letter-spacing:-6px;color:transparent;-webkit-text-stroke:2.5px rgba(160,180,255,.22)}
+.slam{position:absolute;width:1080px;text-align:center;font-weight:900;letter-spacing:-4px;line-height:.98}
+.w{display:inline-block;white-space:pre;margin:0 .06em;will-change:transform,filter,opacity}
+.persp{position:absolute;perspective:1700px;perspective-origin:50% 45%}
+.p3{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.card{width:760px;height:430px;border-radius:46px}
+.cardFace{position:absolute;inset:0;border-radius:46px;background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 55%,rgba(120,150,255,.10));border:1.5px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 50px 120px rgba(0,0,0,.55);backdrop-filter:blur(26px);overflow:hidden}
+.edge{position:absolute;inset:0;border-radius:46px;background:#1b2a6a}
+.sheen{position:absolute;top:-50%;width:180px;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(20deg)}
+.pill{display:inline-flex;align-items:center;gap:16px;height:66px;padding:0 26px;border-radius:40px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);font-weight:600;font-size:28px}
+.tog{width:76px;height:42px;border-radius:21px;position:relative}
+.tog i{position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.chip{position:absolute;height:84px;padding:0 34px;border-radius:44px;background:linear-gradient(180deg,#4d70ff,#2747f5);font-weight:800;font-size:42px;display:flex;align-items:center;box-shadow:0 20px 60px rgba(47,91,255,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.amt{position:absolute;font-weight:900;letter-spacing:-3px;white-space:pre}
+.dg{display:inline-block;position:relative;overflow:hidden;vertical-align:top}
+.dg span{display:block}
+.phone{width:500px;height:1010px;border-radius:84px}
+.pFace{position:absolute;inset:0;border-radius:84px;background:#0b0e18;box-shadow:inset 0 0 0 3px #3a4366,inset 0 0 0 12px #05070d}
+.pEdge{position:absolute;inset:0;border-radius:84px;background:#262d47}
+.scr{position:absolute;left:16px;top:16px;right:16px;bottom:16px;border-radius:68px;overflow:hidden;background:linear-gradient(180deg,#f6f7ff,#e7ebff);color:#0b1030}
+.isl{position:absolute;left:50%;top:22px;width:136px;height:40px;margin-left:-68px;border-radius:20px;background:#05060b;z-index:5}
+.row{position:absolute;left:28px;right:28px;height:100px;border-radius:28px;background:#fff;box-shadow:0 10px 26px rgba(20,30,90,.09);display:flex;align-items:center;padding:0 24px;gap:18px}
+.ico{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.rn{font-weight:700;font-size:27px}.rs{font-size:21px;color:#7a80a0;margin-top:3px}
+.rp{margin-left:auto;font-weight:800;font-size:29px;color:#2f5bff}
+#ringW{position:absolute;width:760px;height:760px}
+.mark{position:absolute;width:250px;height:250px;border-radius:72px}
+.mFace{position:absolute;inset:0;border-radius:72px;background:linear-gradient(160deg,#ffffff,#e6ebff);box-shadow:0 40px 100px rgba(0,10,80,.45)}
+.mEdge{position:absolute;inset:0;border-radius:72px;background:#b9c4f5}
+.slot{position:absolute;left:70px;top:64px;width:110px;height:24px;border-radius:12px;background:#1f3df0;box-shadow:inset 0 4px 6px rgba(0,0,0,.35)}
+#grain{position:absolute;inset:-64px;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1350px}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body><div id="stage">
+<div id="bg"></div>
+<div id="b1" class="blob L" style="width:900px;height:900px;background:#2140ff"></div>
+<div id="b2" class="blob L" style="width:700px;height:700px;background:#6a7dff"></div>
+<div id="grid"></div>
+<div id="mq1" class="marq L">BOULANGERIE · MÉTRO · CINÉMA · COURSES · BOULANGERIE · MÉTRO · CINÉMA · COURSES ·</div>
+<div id="mq2" class="marq L">+0,80 € · +0,90 € · +0,50 € · +0,60 € · +0,80 € · +0,90 € · +0,50 € · +0,60 € ·</div>
+<div id="blueW"></div>
+
+<!-- S2 card -->
+<div id="cardP" class="persp L" style="width:1080px;height:1350px"><div id="card" class="p3 card">
+  <div class="edge" style="transform:translateZ(-14px)"></div><div class="edge" style="transform:translateZ(-9px);background:#24398c"></div><div class="edge" style="transform:translateZ(-4px);background:#2f49a8"></div>
+  <div class="cardFace"><div id="sheen1" class="sheen"></div>
+    <div style="position:absolute;left:46px;top:42px;font-weight:700;font-size:34px">Café Lumière</div>
+    <div style="position:absolute;left:46px;top:88px;font-size:25px;color:rgba(255,255,255,.6)">Paiement sans contact · 08:42</div>
+    <svg style="position:absolute;right:46px;top:44px" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"><path d="M18 14c6 8 6 20 0 28"/><path d="M28 9c9 11 9 27 0 38"/><path d="M38 4c12 14 12 34 0 48"/></svg>
+    <div id="pillR" class="pill" style="position:absolute;left:46px;bottom:42px">Arrondi auto <div id="tog" class="tog"><i id="togk"></i></div></div>
+  </div></div></div>
+<div id="nfc" class="L" style="width:0;height:0"></div>
+
+<!-- S3/S4 phone -->
+<div id="phoneP" class="persp L" style="width:1080px;height:1350px"><div id="phone" class="p3 phone">
+  <div class="pEdge" style="transform:translateZ(-22px);background:#121628"></div><div class="pEdge" style="transform:translateZ(-15px)"></div><div class="pEdge" style="transform:translateZ(-8px);background:#3a4366"></div>
+  <div class="pFace"><div class="scr" id="scr"><div class="isl"></div>
+    <div style="position:absolute;left:36px;top:88px;display:flex;align-items:center;gap:14px">
+      <div style="width:48px;height:48px;border-radius:15px;background:#2647ff;position:relative"><div style="position:absolute;left:12px;top:13px;width:24px;height:7px;border-radius:4px;background:#fff"></div></div>
+      <div style="font-weight:800;font-size:31px">Tirelire</div></div>
+    <div style="position:absolute;left:38px;top:178px;font-size:23px;color:#7a80a0;font-weight:600">Mis de côté</div>
+    <div id="bal" class="amt" style="left:34px;top:208px;font-size:92px;color:#0b1030">0,00 €</div>
+    <div id="balSub" style="position:absolute;left:38px;top:318px;font-size:23px;color:#2f5bff;font-weight:700">en 12 mois</div>
+    <div id="rip" style="position:absolute;left:160px;top:250px;width:10px;height:10px;border-radius:50%;border:4px solid #2f5bff"></div>
+    <div id="r1" class="row" style="top:380px"><div class="ico" style="background:#fff1e0">🥐</div><div><div class="rn">Boulangerie</div><div class="rs">1,20 €</div></div><div class="rp">+0,80 €</div></div>
+    <div id="r2" class="row" style="top:496px"><div class="ico" style="background:#e5ecff">🚇</div><div><div class="rn">Métro</div><div class="rs">2,10 €</div></div><div class="rp">+0,90 €</div></div>
+    <div id="r3" class="row" style="top:612px"><div class="ico" style="background:#f2e6ff">🎬</div><div><div class="rn">Cinéma</div><div class="rs">9,50 €</div></div><div class="rp">+0,50 €</div></div>
+    <div id="r4" class="row" style="top:728px"><div class="ico" style="background:#e3f7ea">🛒</div><div><div class="rn">Courses</div><div class="rs">23,40 €</div></div><div class="rp">+0,60 €</div></div>
+    <div style="position:absolute;left:0;width:468px;bottom:28px;text-align:center;font-size:19px;color:#a0a6c4">Montants d'exemple</div>
+  </div></div></div></div>
+
+<!-- S5/S6 ring -->
+<div id="ringW" class="L">
+  <svg width="760" height="760" viewBox="0 0 760 760" style="position:absolute;left:0;top:0">
+    <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb4ff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="10"/></filter></defs>
+    <circle cx="380" cy="380" r="300" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="40"/>
+    <circle id="ringG" cx="380" cy="380" r="300" fill="none" stroke="#5b7cff" stroke-width="40" stroke-linecap="round" transform="rotate(-90 380 380)" stroke-dasharray="1885" stroke-dashoffset="1885" filter="url(#glow)" opacity=".8"/>
+    <circle id="ringP" cx="380" cy="380" r="300" fill="none" stroke="url(#rg)" stroke-width="40" stroke-linecap="round" transform="rotate(-90 380 380)" stroke-dasharray="1885" stroke-dashoffset="1885"/>
+    <g id="ticks"></g>
+  </svg>
+  <div id="pct" class="amt" style="left:0;width:760px;top:290px;text-align:center;font-size:150px">0%</div>
+  <div id="goalAmt" style="position:absolute;left:0;width:760px;top:470px;text-align:center;font-size:34px;color:rgba(255,255,255,.7);font-weight:600">0 € / 400 €</div>
+</div>
+<div id="goalT" class="slam L" style="font-size:68px;letter-spacing:-2px"><span class="w" id="gt0" style="font-size:30px;letter-spacing:4px;font-weight:700;color:#9fb4ff">OBJECTIF</span><br><span class="w" id="gt1">Week-end </span><span class="w" id="gt2">à Lisbonne</span></div>
+
+<!-- S9 logo mark -->
+<div id="markP" class="persp L" style="width:1080px;height:1350px"><div id="mark" class="p3 mark">
+  <div class="mEdge" style="transform:translateZ(-30px);background:#7f92e8"></div><div class="mEdge" style="transform:translateZ(-20px)"></div><div class="mEdge" style="transform:translateZ(-10px);background:#d5dcfb"></div>
+  <div class="mFace"><div class="slot"></div></div></div></div>
+
+<canvas id="gl" width="1080" height="1350"></canvas>
+
+<!-- text layers (front) -->
+<div id="h1" class="slam L" style="font-size:150px"><span class="w" id="h1a">Un </span><span class="w" id="h1b">café.</span></div>
+<div id="h2" class="amt L" style="font-size:210px;width:1080px;text-align:center"></div>
+<div id="amtC" class="amt L" style="font-size:150px"></div>
+<div id="chip" class="chip L">+0,40 €</div>
+<div id="t3" class="slam L" style="font-size:96px"><span class="w" id="t3a">La monnaie</span><br><span class="w" id="t3b" style="color:#9fb4ff">part de côté.</span></div>
+<div id="t4" class="slam L" style="font-size:84px"><span class="w" id="t4a">Chaque achat </span><span class="w" id="t4b" style="color:#9fb4ff">compte.</span></div>
+<div id="t7" class="slam L" style="font-size:190px;letter-spacing:-8px"><span class="w" id="t7a">Lisbonne,</span><br><span class="w" id="t7b">payé.</span></div>
+<div id="t8" class="slam L" style="font-size:132px;letter-spacing:-5px"><span class="w" id="t8a">Sans </span><span class="w" id="t8b">y </span><span class="w" id="t8c">penser.</span></div>
+<div id="t8l2" class="slam L" style="font-size:96px;letter-spacing:-3px"><span class="w" id="t8d">Ta monnaie </span><span class="w" id="t8e" style="color:#cfe0ff">grandit.</span></div>
+<div id="uline" class="L" style="height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff)"></div>
+<div id="ulDot" class="L" style="width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 26px 10px rgba(255,255,255,.85)"></div>
+<div id="wm" class="slam L" style="font-size:118px;letter-spacing:-4px"></div>
+<div id="tag" class="slam L" style="font-size:42px;font-weight:600;letter-spacing:-.5px;color:rgba(255,255,255,.9)">Fais grandir ta monnaie.</div>
+<div id="fict" class="slam L" style="font-size:25px;font-weight:500;letter-spacing:.5px;color:rgba(255,255,255,.6)">Appli fictive · démo motion design</div>
+<div id="flash" class="L" style="width:1080px;height:1350px;background:#fff"></div>
+<canvas id="grain" width="300" height="300"></canvas>
+<div id="vig"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+const W=1080,H=1350,DUR=24.15,B=0.4644,BAR=B*4,DROP=13.003;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,seg=(t,a,b)=>clamp((t-a)/(b-a));
+const oX=x=>x>=1?1:1-Math.pow(2,-10*x), iX=x=>x<=0?0:Math.pow(2,10*x-10);
+const o4=x=>1-Math.pow(1-x,4), i4=x=>x*x*x*x, io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, io4=x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2;
+function spr(x,f=2.4,z=.74){if(x<=0)return 0;const w=2*Math.PI*f,s=Math.sqrt(1-z*z),wd=w*s;return 1-Math.exp(-z*w*x)*(Math.cos(wd*x)+(z/s)*Math.sin(wd*x));}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+function set(el,o){const {x=0,y=0,z=0,s=1,sx=1,sy=1,r=0,rx=0,ry=0,op=1,b=0}=o;
+  el.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotate(${r}deg) scale(${s*sx},${s*sy})`;
+  el.style.opacity=op;el.style.filter=b>.05?`blur(${b.toFixed(2)}px)`:'none';el.style.visibility=op<=.002?'hidden':'visible';}
+// slam-in word: scale down from big with blur, tiny spring overshoot
+function slam(t,t0,{from=1.7,dur=.32}={}){const p=seg(t,t0,t0+dur),e=oX(p),sp=spr(t-t0,3.2,.72);
+  return {s:t<t0?from:lerp(from,1,clamp(sp,0,1.06)),b:lerp(26,0,e),op:clamp((t-t0)/.05)};}
+function rise(t,t0,dur=.45){const p=seg(t,t0,t0+dur),e=oX(p);return {y:lerp(70,0,e),b:lerp(20,0,e),op:clamp((t-t0)/.08)};}
+// per-digit roll from string a to b, progress p, stagger right->left
+function roll(el,a,b,p,col){const n=Math.max(a.length,b.length);a=a.padStart(n);b=b.padStart(n);let h='';
+  for(let i=0;i<n;i++){const k=clamp((p-(n-1-i)*.06)/.6),e=io4(k);
+    if(a[i]===b[i]){h+=`<span class="dg"><span>${b[i]===' '?'&nbsp;':b[i]}</span></span>`;continue;}
+    const bl=(Math.sin(e*Math.PI)*8).toFixed(1);
+    h+=`<span class="dg" style="height:1em;line-height:1em"><span style="transform:translateY(${(-e*100).toFixed(1)}%);filter:blur(${bl}px);line-height:1em">${a[i]===' '?'&nbsp;':a[i]}</span><span style="transform:translateY(${(-e*100).toFixed(1)}%);filter:blur(${bl}px);line-height:1em;color:${col||'inherit'}">${b[i]===' '?'&nbsp;':b[i]}</span></span>`;}
+  el.innerHTML=h;}
+const beatsIn=(t,a,b)=>{let s=0;for(let k=Math.ceil(a/B);k*B<=Math.min(t,b);k++){const d=t-k*B;if(d>=0)s+=Math.exp(-d/.11);}return s;};
+
+// ---------------- grain (seeded, offset per frame) ----------------
+{const g=$('grain').getContext('2d'),im=g.createImageData(300,300),r=mulberry(11);for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}g.putImageData(im,0,0);
+ $('grain').style.width='1208px';$('grain').style.height='1478px';$('grain').style.imageRendering='pixelated';}
+// ring ticks
+{let s='';for(let i=0;i<60;i++){const a=i/60*Math.PI*2;const r1=345,r2=i%5?355:365;s+=`<line x1="${380+Math.cos(a)*r1}" y1="${380+Math.sin(a)*r1}" x2="${380+Math.cos(a)*r2}" y2="${380+Math.sin(a)*r2}" stroke="rgba(255,255,255,${i%5?.18:.4})" stroke-width="3"/>`;}$('ticks').innerHTML=s;}
+$('wm').innerHTML=[...'Tirelire'].map((c,i)=>`<span class="w" style="margin:0" id="wm${i}">${c}</span>`).join('');
+
+// ---------------- THREE ----------------
+const R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.setPixelRatio(1);R.setSize(W,H,false);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+// studio environment: dark dome + softboxes + blue panel
+{const es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.MeshBasicMaterial({color:0x1a2348,side:THREE.BackSide})));
+ const box=(w,h,c,i,p,r)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);if(r)m.rotation.z+=r;es.add(m);};
+ box(16,5,0xffffff,5,[0,9,4]);box(5,14,0xffffff,3,[-10,1,3]);box(5,12,0xdfe6ff,2.5,[10,-2,4]);box(16,8,0x2f5bff,1.6,[0,-6,-8]);box(6,6,0xffffff,7,[5,6,10]);box(20,4,0xa8b8ff,2,[0,-10,2]);box(10,10,0xffffff,2.2,[0,0,14]);
+ const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(es,0.02).texture;}
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,200);cam.position.set(0,0,30);
+// pixel <-> world helpers at z=0 plane
+const vh=2*30*Math.tan(THREE.MathUtils.degToRad(15)),pxw=vh/H;
+const P=(x,y)=>[(x-W/2)*pxw,-(y-H/2)*pxw];
+// coin textures
+function faceTex(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(256,230,20,256,256,256);gr.addColorStop(0,'#ffffff');gr.addColorStop(.7,'#dfe5ff');gr.addColorStop(1,'#b5c2ff');g.fillStyle=gr;g.fillRect(0,0,512,512);
+  g.strokeStyle='rgba(60,80,160,.35)';g.lineWidth=10;g.beginPath();g.arc(256,256,214,0,7);g.stroke();
+  for(let i=0;i<80;i++){g.strokeStyle=`rgba(255,255,255,${.04+.04*(i%3)})`;g.beginPath();g.arc(256,256,20+i*2.4,0,7);g.lineWidth=1;g.stroke();}
+  g.fillStyle='#2647ff';g.beginPath();g.roundRect(146,146,220,220,64);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(196,206,120,26,13);g.fill();
+  return c;}
+function bumpTex(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,512,512);
+  g.strokeStyle='#888';g.lineWidth=14;g.beginPath();g.arc(256,256,214,0,7);g.stroke();g.fillStyle='#fff';g.beginPath();g.roundRect(146,146,220,220,64);g.fill();g.fillStyle='#000';g.beginPath();g.roundRect(196,206,120,26,13);g.fill();return c;}
+function reedTex(){const c=document.createElement('canvas');c.width=1024;c.height=16;const g=c.getContext('2d');for(let x=0;x<1024;x+=8){g.fillStyle='#fff';g.fillRect(x,0,4,16);g.fillStyle='#000';g.fillRect(x+4,0,4,16);}return c;}
+const fT=new THREE.CanvasTexture(faceTex());fT.colorSpace=THREE.SRGBColorSpace;fT.anisotropy=8;
+const bT=new THREE.CanvasTexture(bumpTex()),rT=new THREE.CanvasTexture(reedTex());rT.wrapS=THREE.RepeatWrapping;
+const matFace=new THREE.MeshStandardMaterial({map:fT,bumpMap:bT,bumpScale:3,metalness:.7,roughness:.26});
+const matSide=new THREE.MeshStandardMaterial({color:0xc9d3ff,metalness:1,roughness:.3,bumpMap:rT,bumpScale:2});
+const matRim=new THREE.MeshStandardMaterial({color:0xe8edff,metalness:1,roughness:.16});
+const gCyl=new THREE.CylinderGeometry(1,1,.2,96,1,true),gFace=new THREE.CircleGeometry(.96,96),gRim=new THREE.TorusGeometry(.965,.07,16,96);
+function coin(){const g=new THREE.Group();const s=new THREE.Mesh(gCyl,matSide);g.add(s);
+  for(const sgn of [1,-1]){const f=new THREE.Mesh(gFace,matFace);f.rotation.x=-sgn*Math.PI/2;f.position.y=sgn*.1;g.add(f);const r=new THREE.Mesh(gRim,matRim);r.rotation.x=Math.PI/2;r.position.y=sgn*.1;g.add(r);}
+  const pv=new THREE.Group();pv.add(g);g.rotation.x=Math.PI/2;scene.add(pv);pv.visible=false;return pv;}
+const hero=coin();
+const burst=[];{const r=mulberry(42);for(let i=0;i<46;i++){const c=coin();const a=r()*Math.PI*2,sp=.5+r()*1.2;
+  burst.push({c,dx:Math.cos(a)*sp,dy:Math.sin(a)*sp*1.1+.15,dz:6+r()*22,rs:[r()*8-4,r()*8-4,r()*8-4],sc:.55+r()*.7,ph:r()*6.28,de:r()*.12});}}
+const floaters=[];{const r=mulberry(7);for(let i=0;i<14;i++){const c=coin();const sd=r()<.5?-1:1;floaters.push({c,x:sd*(3.5+r()*5),y:(r()-.5)*20,z:-8-r()*16,s:.6+r()*.6,rx:r()*6,ry:r()*6,v:.25+r()*.5,ph:r()*6.28});}}
+scene.add(new THREE.HemisphereLight(0xffffff,0x2a3570,.9));const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(3,6,8);scene.add(key);
+
+function placeCoin(c,{x,y,z=0,s=1,rx=0,ry=0,rz=0,vis=true}){c.visible=vis;c.position.set(x,y,z);c.scale.setScalar(s);c.rotation.set(rx,ry,rz);}
+
+window.seek=async function(t){
+  // ---------- global camera punch on beats ----------
+  const pre=beatsIn(t,0,12.9)*.014, post=beatsIn(t,DROP,22.3)*.026;
+  const dropKick=t>=DROP?Math.exp(-(t-DROP)/.25)*.08:0;
+  $('stage').style.transform=`scale(${1+pre+post+dropKick}) rotate(${(t>=DROP&&t<DROP+.4?Math.sin((t-DROP)*40)*Math.exp(-(t-DROP)/.12)*.8:0).toFixed(3)}deg)`;
+  // ---------- background ----------
+  set($('b1'),{x:-250+Math.sin(t*.5)*260,y:-150+Math.cos(t*.37)*200,op:.55,b:0});$('b1').style.filter='blur(110px)';
+  set($('b2'),{x:500+Math.cos(t*.42)*220,y:650+Math.sin(t*.33)*220,op:.35,b:0});$('b2').style.filter='blur(110px)';
+  $('grid').style.transform=`translate(${(t*30)%90}px,${(t*18)%90}px) perspective(800px) rotateX(${50}deg)`;
+  const blueOn=t>=DROP;
+  // flood circle via clip-path on blue world
+  {const fp=seg(t,DROP-.02,DROP+.32),e=o4(fp);const R0=Math.hypot(W,H)*1.05;
+   $('blueW').style.clipPath=`circle(${(e*R0).toFixed(1)}px at 540px 640px)`;$('blueW').style.visibility=fp>0?'visible':'hidden';}
+  const g=Math.floor(t*24);$('grain').style.transform=`translate(${(g*37)%64-32}px,${(g*53)%64-32}px)`;
+  // marquees (S4)
+  {const on=seg(t,5.45,5.75)*(1-seg(t,9.2,9.45));const sp=t<7.43?220:lerp(220,900,io(seg(t,7.43,9.2)));
+   const x1=-((t-5)*sp)%1800, x2=-1800+((t-5)*sp*.8)%1800;
+   set($('mq1'),{x:x1,y:260,op:on});set($('mq2'),{x:x2,y:880,op:on*.8});}
+
+  // ================= S1 hook 0 - 1.86 =================
+  {const fly=seg(t,0,.46),ef=o4(fly);
+   const zoom=io4(seg(t,1.62,1.95));// zoom-through into coin
+   const [cx,cy]=P(540,560);
+   const spinY=lerp(9,0,ef)+t*.6;
+   const z=lerp(-60,0,ef)+zoom*26;
+   placeCoin(hero,{x:cx,y:cy+Math.sin(t*2)*.05,z,s:3.1,rx:lerp(1.4,.28,ef)+Math.sin(t*1.3)*.06,ry:spinY,rz:-.15,vis:t<1.95});
+   const exit=seg(t,1.62,1.86);
+   const a=slam(t,.93),bb=slam(t,1.10);
+   set($('h1'),{y:880,op:1});
+   set($('h1a'),{...a,op:a.op*(1-exit),b:a.b+exit*20,y:-exit*40});set($('h1b'),{...bb,op:bb.op*(1-exit),b:bb.b+exit*20,y:-exit*40});
+   // big price rolls in on beat 3
+   const pr=seg(t,1.39,1.75);
+   if(t<1.39)$('h2').innerHTML='';else roll($('h2'),'0,00 €','3,60 €',pr);
+   const hs=slam(t,1.39,{from:1.4});
+   set($('h2'),{y:1030,s:hs.s,b:hs.b+exit*24,op:hs.op*(1-exit)});
+   set($('flash'),{op:Math.max(0,1-Math.abs(t-1.9)/.09)*.85});
+  }
+  // ================= S2 card 1.86 - 3.72 =================
+  {const inn=seg(t,1.86,2.4),e=o4(inn);const ex=seg(t,3.6,3.9),ee=i4(ex);
+   const vis=t>1.84&&t<3.95;
+   set($('cardP'),{op:vis?1:0});
+   const sh=spr(t-2.32,4,.5)*(t>2.32?1:0);// tap shake
+   set($('card'),{x:160,y:470+lerp(-40,0,e)-ee*90,z:lerp(500,0,e),rx:lerp(-25,8,e)+Math.sin(t*1.7)*1.5,ry:lerp(35,-10,e)+Math.cos(t*1.3)*2+ee*-30,r:lerp(-8,0,e)+(1-clamp(sh))*3*Math.sin((t-2.32)*30),op:clamp(inn*4)*(1-ex),b:lerp(18,0,e)+ee*22});
+   $('sheen1').style.left=(lerp(-300,1000,seg(t,2.0,2.7)))+'px';
+   const tg=spr(t-2.79,3.4,.78);set($('togk'),{x:clamp(tg,0,1.05)*34});$('tog').style.background=tg>.5?'#3a63ff':'rgba(255,255,255,.28)';
+   // NFC rings
+   let h='';for(let i=0;i<3;i++){const p=seg(t,2.32+i*.09,2.95+i*.09);if(p>0&&p<1){const r=lerp(30,330,o4(p));h+=`<div style="position:absolute;left:${-r}px;top:${-r}px;width:${2*r}px;height:${2*r}px;border-radius:50%;border:${lerp(6,1,p)}px solid rgba(160,185,255,${(1-p)*.8})"></div>`;}}
+   $('nfc').innerHTML=h;set($('nfc'),{x:540,y:690});
+   // amount carried in card
+   const rp=seg(t,3.02,3.42);
+   roll($('amtC'),'3,60 €','4,00 €',rp,'#a9bcff');
+   set($('amtC'),{x:225,y:600-ee*90,op:clamp(inn*3)*(1-ex),b:lerp(16,0,e)+ee*22,s:lerp(1.2,1,e)});
+   // chip pops at 3.25 then morphs into the 3D coin at 3.72
+   const cp=spr(t-3.25,2.8,.7);const mo=seg(t,3.66,3.78);
+   set($('chip'),{x:600,y:440,s:t<3.25?0:clamp(cp,0,1.1)*lerp(1,.5,mo),op:(t<3.25?0:1)*(1-mo),r:lerp(-12,0,clamp(cp))});
+  }
+  // ================= S3 coin flight + phone 3.72 - 5.57 =================
+  {const fl=seg(t,3.72,4.64),ef=io(fl);
+   const [x0,y0]=P(720,482),[x1,y1]=P(540,560);
+   const vis=t>=3.72&&t<4.66;
+   if(t>=1.95){ // hero coin reused
+     placeCoin(hero,{x:lerp(x0,x1,ef),y:lerp(y0,y1,ef)+Math.sin(ef*Math.PI)*7,z:lerp(0,6,Math.sin(ef*Math.PI))-ef*4,s:lerp(.7,1.1,Math.sin(ef*Math.PI))*lerp(1,.55,ef),rx:ef*14,ry:ef*6,rz:.3,vis});
+   }
+   const pin=seg(t,3.75,4.6),ep=o4(pin);
+   const orbit=io(seg(t,5.57,7.43)),orbit2=io(seg(t,7.43,9.0));
+   const whip=seg(t,9.1,9.42),ew=i4(whip);
+   set($('phoneP'),{op:t>3.74&&t<9.45?1:0});
+   const land=t>4.64?spr(t-4.64,3,.6):0;
+   set($('phone'),{x:290+lerp(0,-150,orbit)+lerp(0,90,orbit2)-ew*1500,y:lerp(1500,250,ep)+(t>4.64?(1-clamp(land))*-18:0)+lerp(0,40,orbit2),z:lerp(0,0,ep),
+     rx:lerp(55,10,ep)+lerp(0,-6,orbit)+Math.sin(t*1.1)*1.2,ry:lerp(-30,-14,ep)+lerp(0,30,orbit)+lerp(0,-12,orbit2),r:lerp(10,0,ep),s:1+lerp(0,.06,orbit2),b:lerp(16,0,ep)+ew*36,op:1});
+   // ripple on landing
+   const rpp=seg(t,4.64,5.2);$('rip').style.transform=`scale(${lerp(1,40,o4(rpp))})`;$('rip').style.opacity=rpp>0&&rpp<1?(1-rpp):0;
+   // balance
+   let bal=0;if(t>=4.66)bal=.40;const steps=[5.573,6.037,6.502,6.966],vals=[.8,.9,.5,.6];
+   steps.forEach((s,i)=>{if(t>=s+.18)bal+=vals[i];});
+   const cnt=seg(t,7.43,9.0);if(cnt>0)bal=lerp(3.2,412.6,io(cnt));
+   $('bal').textContent=eur(bal);
+   const fl2=Math.max(0,1-Math.abs(t-4.68)/.3);$('bal').style.color=fl2>0?`rgb(${lerp(11,47,fl2)|0},${lerp(16,91,fl2)|0},${lerp(48,255,fl2)|0})`:'#0b1030';
+   $('bal').style.filter=cnt>0&&cnt<1?`blur(${(Math.sin(cnt*Math.PI)*3).toFixed(1)}px)`:'none';
+   set($('balSub'),{op:clamp(cnt*4)});
+   steps.forEach((s,i)=>{const k=spr(t-s,3,.75);set($('r'+(i+1)),{x:lerp(420,0,clamp(k)),op:t<s?0:clamp((t-s)/.06),b:t<s?0:(1-clamp(oX(seg(t,s,s+.3))))*12});});
+   // captions
+   const a=rise(t,4.18),b=rise(t,4.40);const ex3=seg(t,5.45,5.65);
+   set($('t3'),{y:90,op:1});set($('t3a'),{...a,op:a.op*(1-ex3),b:a.b+ex3*18});set($('t3b'),{...b,op:b.op*(1-ex3),b:b.b+ex3*18});
+   const c=slam(t,5.573,{from:1.4}),d=slam(t,6.037,{from:1.4});const ex4=seg(t,9.1,9.3);
+   set($('t4'),{y:110,op:1});set($('t4a'),{...c,op:c.op*(1-ex4),b:c.b+ex4*20,x:-ex4*300});set($('t4b'),{...d,op:d.op*(1-ex4),b:d.b+ex4*20,x:-ex4*300});
+  }
+  // ================= S5/S6 ring 9.29 - 13.0 =================
+  {const inn=seg(t,9.2,9.6),e=o4(inn);
+   const push=io(seg(t,11.15,12.95));
+   const ex=seg(t,12.95,13.1);
+   set($('ringW'),{x:160+lerp(1400,0,e),y:330,s:lerp(1,1.18,push)*(1+ex*.6),op:(t>9.2?1:0)*(1-ex),b:lerp(36,0,e)+ex*10});
+   const fill=io(seg(t,9.75,11.15));
+   const off=(1885*(1-fill)).toFixed(1);$('ringP').setAttribute('stroke-dashoffset',off);$('ringG').setAttribute('stroke-dashoffset',off);
+   const pc=Math.round(fill*100);$('pct').textContent=pc+'%';$('goalAmt').textContent=Math.round(fill*400)+' € / 400 €';
+   const hit=t>11.15?Math.exp(-(t-11.15)/.15):0;$('pct').style.transform=`scale(${1+hit*.12})`;$('pct').style.color=hit>.05?'#cfe0ff':'#fff';
+   const g0=rise(t,9.5),g1=slam(t,9.75,{from:1.35}),g2=slam(t,10.0,{from:1.35});
+   set($('goalT'),{y:120-push*30,op:(t>9.4?1:0)*(1-ex),s:1});set($('gt0'),g0);set($('gt1'),g1);set($('gt2'),g2);
+  }
+  // ================= S7 drop: burst 13.0 - 14.86 =================
+  {const bt=t-DROP;
+   burst.forEach((q,i)=>{const tt=bt-q.de;const vis=tt>0&&t<22.4;
+     if(!vis){q.c.visible=false;return;}
+     const k=1-Math.exp(-tt*3.2); // decelerating flight
+     const [ox,oy]=P(540,640);
+     const x=ox+q.dx*14*k, y=oy+q.dy*14*k-tt*tt*.5, z=-4+q.dz*k;
+     // after 14.86 they settle into a slow drift field
+     placeCoin(q.c,{x,y,z,s:q.sc*lerp(.3,1,clamp(tt*6)),rx:q.ph+q.rs[0]*tt*(1-k*.7),ry:q.rs[1]*tt*(1-k*.7),rz:q.rs[2]*tt*.3,vis:z<27});
+   });
+   const a=slam(t,DROP+.05,{from:2.2,dur:.35}),b=slam(t,DROP+.464,{from:2.2,dur:.35});const ex=seg(t,14.7,14.86);
+   set($('t7'),{y:470,op:1});set($('t7a'),{...a,op:a.op*(1-ex),b:a.b+ex*30,s:a.s*(1+ex*.5)});set($('t7b'),{...b,op:b.op*(1-ex),b:b.b+ex*30,s:b.s*(1+ex*.5)});
+  }
+  // ================= S8 statement 14.86 - 18.58 =================
+  {floaters.forEach((f,i)=>{const on=clamp(seg(t,14.6,15.4))*(1-seg(t,23.2,24.1));
+     placeCoin(f.c,{x:f.x+Math.sin(t*.3+f.ph)*.8,y:f.y+((t*f.v+f.ph*3)%22)-11,z:f.z,s:f.s*on,rx:f.rx+t*.7,ry:f.ry+t*.9,vis:on>0.01});});
+   const w=[['t8a',14.861],['t8b',15.325],['t8c',15.79]];const ex=seg(t,16.6,16.75);
+   set($('t8'),{y:470-seg(t,16.6,16.75)*0,op:1});
+   w.forEach(([id,t0])=>{const k=slam(t,t0,{from:1.45,dur:.26});set($(id),{...k,op:k.op*(1-ex),b:k.b+ex*24,y:-ex*80});});
+   const d=rise(t,16.718),e=slam(t,17.18,{from:1.6});const ex2=seg(t,18.35,18.58),ee=i4(ex2);
+   set($('t8l2'),{y:600,op:1,s:1+ee*1.8});
+   set($('t8d'),{...d,op:d.op*(1-ex2),b:d.b+ee*30});set($('t8e'),{...e,op:e.op*(1-ex2),b:e.b+ee*30});
+   const lw=o4(seg(t,17.4,18.0))*560;$('uline').style.width=lw+'px';
+   set($('uline'),{x:260,y:720,op:(t>17.4?1:0)*(1-ex2)});set($('ulDot'),{x:250+lw,y:713,op:(t>17.4?1:0)*(1-ex2)});
+  }
+  // ================= S9 logo 18.58 - 24.15 =================
+  {const inn=seg(t,18.5,18.95),e=o4(inn);
+   const land=19.04, sq=t>land?spr(t-land,2.6,.55):0;
+   const lift=io(seg(t,19.6,20.3));
+   const my=470-lift*110;
+   set($('markP'),{op:t>18.5?1:0});
+   const squash=t>land?(1-clamp(sq))*.22:0;
+   set($('mark'),{x:415,y:my+lerp(140,0,e),s:lerp(.4,1,e),sx:1+squash,sy:1-squash,rx:lerp(40,12,e)+Math.sin(t*.9)*3,ry:lerp(-40,-14,e)+Math.sin(t*.7)*6,op:clamp(inn*4),b:lerp(20,0,e)});
+   // hero coin falls into slot
+   const cf=seg(t,18.58,land),ec=i4(cf)*.6+cf*cf*.4;
+   const [sx,sy0]=P(540,-300),[,sy1]=P(540,my+70);
+   if(t>=18.58)placeCoin(hero,{x:sx,y:lerp(sy0,sy1,ec),z:2,s:1.15,rx:Math.PI/2*0+0.1,ry:Math.PI/2,rz:ec*8,vis:t<land+.02});
+   set($('flash'),{op:Math.max(0,1-Math.abs(t-1.9)/.09)*.85+(t>land?Math.exp(-(t-land)/.08)*.35:0)});
+   $('wm').style.top='0px';set($('wm'),{y:my+300,op:1});
+   [...'Tirelire'].forEach((c,i)=>{const k=rise(t,19.5+i*.045,.5);set($('wm'+i),{...k,y:k.y*1.2});});
+   const tg=rise(t,20.0);set($('tag'),{y:my+440+tg.y,op:tg.op,b:tg.b});
+   const fi=rise(t,20.9);set($('fict'),{y:1230+fi.y*.3,op:fi.op*.9,b:fi.b});
+   const out=seg(t,23.4,24.15);$('stage').style.opacity=1;
+  }
+  R.render(scene,cam);
+};
+await document.fonts.ready;
+await window.seek(0);window.ready=true;
+let play=false,t0=0;document.addEventListener('keydown',e=>{if(e.code==='Space'){play=!play;t0=performance.now();if(play)requestAnimationFrame(L);}});
+function L(n){if(!play)return;window.seek(((n-t0)/1000)%DUR);requestAnimationFrame(L);}
+</script></body></html>
