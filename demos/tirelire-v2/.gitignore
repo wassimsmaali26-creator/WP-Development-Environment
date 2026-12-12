@@ -1,0 +1,8 @@
+node_modules/
+out/*
+!out/.gitkeep
+probe/
+assets/*.wav
+assets/cat-walk.mp3
+assets/house-vibez.mp3
+assets/vo.mp3
