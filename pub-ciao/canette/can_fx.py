@@ -207,6 +207,23 @@ if os.environ.get('DROPGEO'):
     dm.materials.append(wm)
     print('DROPS big',nb,'mist',nm,'verts',len(dm.vertices))
 
+# ---------- CLAY / WIRE (vue de travail pour l'interface Blender)
+if os.environ.get('CLAY'):
+    clay,n,b=principled('Clay');b.inputs['Base Color'].default_value=(float(os.environ.get('CLAYV','0.09')),)*3+(1,);b.inputs['Roughness'].default_value=0.6;b.inputs['Metallic'].default_value=0.0
+    for o in (can,tab,rivet,score,hole):
+        o.data.materials.clear(); o.data.materials.append(clay)
+    if os.environ.get('WIRE'):
+        wm_=bpy.data.materials.new('WireM');wm_.use_nodes=True;nn=wm_.node_tree.nodes;nn.remove(nn['Principled BSDF']);em=nn.new('ShaderNodeEmission')
+        em.inputs['Color'].default_value=tuple(float(x) for x in os.environ.get('WIREC','0.02,0.02,0.025').split(','))+(1,);em.inputs['Strength'].default_value=float(os.environ.get('WIRES','1.2'))
+        wm_.node_tree.links.new(em.outputs[0],nn['Material Output'].inputs[0])
+        for o in (can,tab):
+            w=bpy.data.objects.new(o.name+'_wire',o.data.copy()); sc.collection.objects.link(w)
+            w.data.materials.clear(); w.data.materials.append(wm_)
+            w.parent=o; w.matrix_parent_inverse.identity(); w.location=(0,0,0); w.rotation_euler=(0,0,0)
+            dc=w.modifiers.new('D','DECIMATE'); dc.decimate_type='UNSUBDIV'; dc.iterations=int(os.environ.get('UNSUB','2'))
+            md=w.modifiers.new('W','WIREFRAME'); md.thickness=float(os.environ.get('WIRET','0.00035')); md.use_even_offset=False; md.use_relative_offset=False; md.use_replace=True
+            w.visible_shadow=False
+    print('CLAY verts',len(can.data.vertices),'polys',len(can.data.polygons))
 # ---------- render
 sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=SAMPLES;sc.cycles.use_denoising=False;sc.cycles.adaptive_threshold=float(os.environ.get('NOISE','0.01'))
 sc.render.resolution_x=1080;sc.render.resolution_y=1920;sc.render.resolution_percentage=int(argv[2]) if len(argv)>2 else 100
@@ -282,7 +299,7 @@ if os.environ.get('SPIN4'):
         for kp in fc.keyframe_points: kp.interpolation='CONSTANT'
     cam.data.lens=85; cam.data.dof.focus_object=can; cam.data.dof.aperture_fstop=float(os.environ.get('FSTOP','4.0'))
     sc.render.film_transparent=True; sweep.visible_camera=False
-    sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=float(os.environ.get('SHUTTER','0.5'))
+    sc.render.use_motion_blur=not os.environ.get('CLAY'); sc.render.motion_blur_shutter=float(os.environ.get('SHUTTER','0.5'))
     if os.environ.get('OIDN'):
         sc.cycles.use_denoising=True; sc.cycles.denoiser='OPENIMAGEDENOISE'
         try: sc.cycles.denoising_input_passes='RGB_ALBEDO_NORMAL'; sc.cycles.denoising_prefilter='ACCURATE'
@@ -321,7 +338,7 @@ elif os.environ.get('HERO3'):
         cam.data.dof.aperture_fstop=4.0*(1+5*sm((fr-14)/16)); cam.data.dof.keyframe_insert('aperture_fstop',frame=fr)
     cam.data.lens=85; cam.data.dof.focus_object=tg
     sc.render.film_transparent=True; sweep.visible_camera=False
-    sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=float(os.environ.get('SHUTTER','0.5'))
+    sc.render.use_motion_blur=not os.environ.get('CLAY'); sc.render.motion_blur_shutter=float(os.environ.get('SHUTTER','0.5'))
     if os.environ.get('OIDN'):
         sc.cycles.use_denoising=True; sc.cycles.denoiser='OPENIMAGEDENOISE'
     sc.render.image_settings.color_mode='RGBA'; sc.render.filepath=OUT
@@ -473,7 +490,7 @@ elif os.environ.get('ANIM2'):
         tg.location=(0.02-0.012*sm(ta)-0.008*sm(tb),0,0.068); tg.keyframe_insert('location',frame=fr)
     cam.data.dof.focus_object=can; cam.data.dof.aperture_fstop=float(os.environ.get('FSTOP','4.0'))
     sc.render.film_transparent=True; sweep.visible_camera=False
-    sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=float(os.environ.get('SHUTTER','0.5'))
+    sc.render.use_motion_blur=not os.environ.get('CLAY'); sc.render.motion_blur_shutter=float(os.environ.get('SHUTTER','0.5'))
     sc.cycles.max_bounces=int(os.environ.get('BOUNCES','6'))
     sc.render.image_settings.color_mode='RGBA'; sc.render.filepath=OUT
     bpy.ops.render.render(animation=True)
