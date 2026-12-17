@@ -19,7 +19,8 @@ const url = 'http://localhost:8769/index.html';
   } else if (mode === 'chunk') {
     const k = +args[0], n = +args[1];
     const total = Math.round(DUR * FPS), per = Math.ceil(total / n);
-    const a = k * per, b = Math.min(total, a + per);
+    let a = k * per, b = Math.min(total, a + per);
+    if (process.env.RANGE) { const [r0, r1] = process.env.RANGE.split(',').map(Number); a = Math.round(r0 * FPS); b = Math.round(r1 * FPS); }
     fs.mkdirSync(path.join(__dirname, 'out'), { recursive: true });
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS * SUB), '-i', '-',
       '-vf', `tmix=frames=${SUB},select='eq(mod(n\\,${SUB})\\,${SUB - 1})',setpts=N/${FPS}/TB`, '-r', String(FPS),
