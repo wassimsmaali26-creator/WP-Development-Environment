@@ -65,7 +65,7 @@ for o,m in [(body,glass),(liq,lq),(cap,capm),(neck,metal),(txt,frost)]:
     o.data.materials.clear();o.data.materials.append(m)
 # ---- studio: dark navy, glossy floor, strip lights for glass edges
 fl=boxmesh('Floor',4,4,.001,-.001)
-flm=pbsdf('floor',**{'Base Color':(.006,.007,.02,1),'Roughness':.3});fl.data.materials.append(flm)
+flm=pbsdf('floor',**{'Base Color':(.003,.004,.012,1),'Roughness':.35});fl.data.materials.append(flm)
 bd=bpy.data.objects.new('Back',bpy.data.meshes.new('Back'));sc.collection.objects.link(bd)
 bm=bmesh.new();bmesh.ops.create_grid(bm,x_segments=1,y_segments=1,size=1.2);bm.to_mesh(bd.data);bm.free()
 bd.rotation_euler=(math.radians(90),0,0);bd.location=(0,.9,.6)
@@ -82,7 +82,7 @@ def light(name,loc,power,sx,sy,col=(1,1,1),tgt=(0,0,.07)):
     o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler();return o
 light('StripL',(-.32,.10,.12),30,.03,.5,(.85,.88,1))
 light('StripR',(.32,.10,.12),30,.03,.5,(.85,.88,1))
-light('Top',(0,-.15,.5),10,.4,.25)
+light('Top',(0,-.05,.5),6,.4,.25)
 light('Key',(-.3,-.35,.2),5,.25,.35)
 light('Glow',(0,.25,.05),6,.2,.2,(.55,.4,1),(0,0,.04))
 w=bpy.data.worlds.new('W');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs['Color'].default_value=(.01,.012,.03,1)
