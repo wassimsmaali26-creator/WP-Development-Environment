@@ -50,7 +50,11 @@ def pbsdf(name,**kw):
     m=bpy.data.materials.new(name);m.use_nodes=True;p=m.node_tree.nodes['Principled BSDF']
     for k,v in kw.items(): p.inputs[k].default_value=v
     return m
+import os
+GD=float(os.environ.get('GDENS','60'));GC=tuple(float(x) for x in os.environ.get('GCOL','.10,.14,.42').split(','))
 glass=pbsdf('glass',**{'Base Color':(1,1,1,1),'Roughness':.0,'IOR':1.5,'Transmission Weight':1.0})
+gt=glass.node_tree;gv=gt.nodes.new('ShaderNodeVolumeAbsorption');gv.inputs['Color'].default_value=(*GC,1);gv.inputs['Density'].default_value=GD
+gt.links.new(gv.outputs[0],gt.nodes['Material Output'].inputs['Volume'])
 lq=pbsdf('liquid',**{'Base Color':(1,1,1,1),'Roughness':.0,'IOR':1.36,'Transmission Weight':1.0})
 nt=lq.node_tree;va=nt.nodes.new('ShaderNodeVolumeAbsorption');va.inputs['Color'].default_value=(.78,.30,1.0,1);va.inputs['Density'].default_value=70
 nt.links.new(va.outputs[0],nt.nodes['Material Output'].inputs['Volume'])
