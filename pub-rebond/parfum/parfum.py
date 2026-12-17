@@ -97,4 +97,18 @@ cam.data.dof.use_dof=True;cam.data.dof.focus_distance=.62;cam.data.dof.aperture_
 tgt=Vector((0,0,.082));d=.62;a,e=math.radians(AZ),math.radians(8)
 cam.location=tgt+Vector((math.sin(a)*math.cos(e),-math.cos(a)*math.cos(e),math.sin(e)))*d
 cam.rotation_euler=(tgt-cam.location).to_track_quat('-Z','Y').to_euler()
-sc.render.filepath=OUT+'.png';bpy.ops.render.render(write_still=True);print('done')
+SPIN=int(os.environ.get('SPIN','0'))
+if SPIN:
+    # turntable: the bottle turns, camera and lights stay; transparent film for the ad
+    piv=bpy.data.objects.new('Piv',None);sc.collection.objects.link(piv)
+    for o in (body,liq,neck,cap,txt): o.parent=piv
+    for o in (fl,bd): o.visible_camera=False;o.visible_transmission=False
+    sc.render.film_transparent=True;sc.cycles.film_transparent_glass=True
+    sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA'
+    R0,R1=(float(x) for x in os.environ.get('ROT','-35,55').split(','))
+    F0,F1=(int(x) for x in os.environ.get('FR','0,%d'%SPIN).split(','))
+    for i in range(F0,F1):
+        piv.rotation_euler=(0,0,math.radians(R0+(R1-R0)*i/(SPIN-1)))
+        sc.render.filepath='%s/%04d.png'%(OUT,i);bpy.ops.render.render(write_still=True);print('frame',i,flush=True)
+else:
+    sc.render.filepath=OUT+'.png';bpy.ops.render.render(write_still=True);print('done')

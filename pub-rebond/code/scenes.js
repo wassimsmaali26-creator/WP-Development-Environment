@@ -32,16 +32,7 @@ PROD.forEach(([k,h],i)=>{if(i<3)return;let inner=prodShape(k,h);
 const CAN=mk(WD,`<canvas id="can" class="L" width="1080" height="1920" style="width:1080px;height:1920px;transform-origin:540px 980px"></canvas>`);
 const SHOCK=mk(WD,`<div id="shock" class="L" style="left:540px;top:960px;width:10px;height:10px;margin:-5px;border-radius:50%;box-shadow:0 0 0 6px rgba(200,215,255,.9),0 0 40px 10px rgba(140,170,255,.6)"></div>`);
 const SPARKS=[...Array(22)].map((_,i)=>mk(WD,`<div id="sp${i}" class="L" style="width:${12+(i%4)*6}px;height:${12+(i%4)*6}px;border-radius:50%;background:#e8edff;box-shadow:0 0 16px #9fb6ff"></div>`));
-const PERF=mk(WD,`<div id="perf" class="L" style="left:290px;top:520px;width:500px;height:900px;transform-origin:250px 460px">
-  <div style="position:absolute;left:150px;top:0;width:200px;height:150px;border-radius:26px;background:linear-gradient(90deg,#6d7282,#f4f5fa 40%,#9ca1b1 60%,#5c6170)"></div>
-  <div style="position:absolute;left:205px;top:140px;width:90px;height:50px;background:linear-gradient(90deg,#8a8fa0,#e6e8f0,#7a7f90)"></div>
-  <div id="perfB" style="position:absolute;left:0;top:180px;width:500px;height:700px;border-radius:90px;overflow:hidden;
-    background:linear-gradient(115deg,rgba(255,255,255,.30),rgba(190,170,255,.10) 30%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.35));
-    box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),inset 0 0 60px rgba(255,255,255,.25),0 50px 120px rgba(0,0,0,.45);backdrop-filter:blur(8px)">
-    <div style="position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(170,120,255,.55),rgba(110,60,220,.8));"></div>
-    <div id="perfH" style="position:absolute;top:-50px;left:60px;width:70px;height:820px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));filter:blur(6px);transform:rotate(8deg)"></div>
-    <div style="position:absolute;left:0;width:500px;top:300px;text-align:center;font:700 44px Inter;letter-spacing:.3em;color:rgba(255,255,255,.85)">NOCTURNE</div>
-  </div></div>`);
+const PERF=mk(WD,`<canvas id="perf" class="L" width="1080" height="1920" style="width:1080px;height:1920px;transform-origin:540px 980px"></canvas>`);
 const PHONE=mk(WD,`<div id="phone" class="L" style="left:300px;top:470px;width:480px;height:980px;transform-origin:240px 490px">
   <div style="position:absolute;inset:0;border-radius:84px;background:linear-gradient(120deg,#3a3d48,#0e0f14 40%,#2c2f38);box-shadow:0 60px 140px rgba(0,0,0,.55),inset 0 0 0 3px rgba(255,255,255,.18)"></div>
   <div id="phS" style="position:absolute;left:16px;top:16px;width:448px;height:948px;border-radius:70px;overflow:hidden;background:linear-gradient(170deg,#141b52,#05071c)">
@@ -132,9 +123,9 @@ function lineFx(i,t){const [a,b]=LINES[i],el=$('ln'+i);if(t<a-.01||t>b+.4){el.st
   set(el,{x:(1-pi)*sl*-70+po*sl*60,y:(1-pi)*22-po*26,op:pi*(1-po),b:(1-pi)*16+po*14,s:1+(1-pi)*.04,f:.6});
   const u=$('u'+i);if(u)u.style.transform=`scaleX(${o4(seg(t,a+.28,a+.62)).toFixed(3)})`;}
 // ---------------------------------------------------------------- image sequences
-const CANF=[],WIREF=[];
+const CANF=[],WIREF=[],PERFF=[];
 function loadSeq(arr,dir,n){const ps=[];for(let i=0;i<n;i++){const im=new Image();im.src=`assets/${dir}/${String(i).padStart(4,'0')}.webp`;arr.push(im);ps.push(im.decode().catch(()=>0));}return ps;}
-const LOADS=[...loadSeq(CANF,'can',271),...loadSeq(WIREF,'wire',77)];
+const LOADS=[...loadSeq(CANF,'can',271),...loadSeq(WIREF,'wire',77),...loadSeq(PERFF,'perf',60)];
 function drawFrame(cv,im,{x=0,y=0,w=cv.width,h=cv.height,clear=true}={}){const g=cv.getContext('2d');if(clear)g.clearRect(0,0,cv.width,cv.height);if(im&&im.complete&&im.naturalWidth)g.drawImage(im,x,y,w,h);}
 // grain
 {const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d'),im=g.createImageData(256,256),r=mulberry(11);for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}g.putImageData(im,0,0);$('grain').style.backgroundImage=`url(${cv.toDataURL()})`;}
@@ -221,7 +212,7 @@ window.seek=async function(t){
   if(t>=8.0&&t<M1[1]){vis(CAN,1);const fi=Math.min(270,Math.floor((t-8.0)*30));drawFrame(CAN,CANF[fi]);
     let o;if(t<M1[0]){const q=spr(seg(t,8.0,8.9),1.6,.5);o={s:lerp(.4,.88,q),y:lerp(-60,0,o4(seg(t,8.0,8.6))),b:6*(1-o4(seg(t,8.0,8.3)))};}else o=contract(M1);
     set(CAN,{...o,f:.8});}else vis(CAN,0);
-  if(t>=M1[1]&&t<M2[1]){vis(PERF,1);const o=t<M2[0]?expand(M1):contract(M2);set(PERF,{...o,ry:12*Math.sin(t*2.2),f:1});$('perfH').style.left=(60+340*(.5+.5*Math.sin(t*2.2))).toFixed(1)+'px';}else vis(PERF,0);
+  if(t>=M1[1]&&t<M2[1]){vis(PERF,1);const o=t<M2[0]?expand(M1):contract(M2);set(PERF,{...o,s:o.s*.84,y:70,f:1});drawFrame(PERF,PERFF[Math.min(59,Math.floor(59*seg(t,M1[1],M2[1])))]);}else vis(PERF,0);
   if(t>=M2[1]&&t<M3[1]){vis(PHONE,1);const o=t<M3[0]?expand(M2):contract(M3);
     set(PHONE,{...o,ry:-24*Math.sin((t-14.1)*.9),rx:6*Math.sin(t*.7),f:1});
     // app UI alive on the beats
