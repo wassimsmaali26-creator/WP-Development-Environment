@@ -44,5 +44,6 @@ function set(el,o){let {x=0,y=0,z=0,s=1,sx=1,sy=1,r=0,rx=0,ry=0,op=1,b=0,f=0,br=
   el.style.opacity=op;let ff='';if(b>.05)ff+=`blur(${b.toFixed(2)}px)`;if(br!==1)ff+=` brightness(${br.toFixed(3)})`;el.style.filter=ff||'none';el.style.visibility=op<=.002?'hidden':'visible';}
 </script>
 <script src="bg.js"></script>
+<script src="assets/phone/quads.js"></script>
 <script src="scenes.js"></script>
 </body></html>

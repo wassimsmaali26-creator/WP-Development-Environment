@@ -33,17 +33,50 @@ const CAN=mk(WD,`<canvas id="can" class="L" width="1080" height="1920" style="wi
 const SHOCK=mk(WD,`<div id="shock" class="L" style="left:540px;top:960px;width:10px;height:10px;margin:-5px;border-radius:50%;box-shadow:0 0 0 6px rgba(200,215,255,.9),0 0 40px 10px rgba(140,170,255,.6)"></div>`);
 const SPARKS=[...Array(22)].map((_,i)=>mk(WD,`<div id="sp${i}" class="L" style="width:${12+(i%4)*6}px;height:${12+(i%4)*6}px;border-radius:50%;background:#e8edff;box-shadow:0 0 16px #9fb6ff"></div>`));
 const PERF=mk(WD,`<canvas id="perf" class="L" width="1080" height="1920" style="width:1080px;height:1920px;transform-origin:540px 980px"></canvas>`);
-const PHONE=mk(WD,`<div id="phone" class="L" style="left:300px;top:470px;width:480px;height:980px;transform-origin:240px 490px">
-  <div style="position:absolute;inset:0;border-radius:84px;background:linear-gradient(120deg,#3a3d48,#0e0f14 40%,#2c2f38);box-shadow:0 60px 140px rgba(0,0,0,.55),inset 0 0 0 3px rgba(255,255,255,.18)"></div>
-  <div id="phS" style="position:absolute;left:16px;top:16px;width:448px;height:948px;border-radius:70px;overflow:hidden;background:linear-gradient(170deg,#141b52,#05071c)">
-    <div style="position:absolute;left:168px;top:18px;width:112px;height:34px;border-radius:17px;background:#000"></div>
-    <div style="position:absolute;left:40px;top:100px;font:700 52px Inter">Bonjour</div>
-    <div id="apC" style="position:absolute;left:30px;top:190px;width:388px;height:300px;border-radius:40px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)">
-      ${[0,1,2,3,4,5].map(i=>`<div id="apb${i}" style="position:absolute;left:${34+i*58}px;bottom:40px;width:36px;height:200px;border-radius:12px;background:linear-gradient(#9fb6ff,#4e64ff);transform-origin:50% 100%"></div>`).join('')}
-    </div>
-    <div id="apT" style="position:absolute;left:30px;top:520px;width:388px;height:120px;border-radius:34px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);display:flex;align-items:center;padding:0 30px;font:600 36px Inter">Mode nuit<div id="apTg" style="margin-left:auto;width:110px;height:62px;border-radius:31px;background:#3a3d48;position:relative"><div id="apTk" style="position:absolute;left:6px;top:6px;width:50px;height:50px;border-radius:50%;background:#fff"></div></div></div>
-    <div id="apN" style="position:absolute;left:30px;top:670px;width:388px;height:120px;border-radius:34px;background:rgba(255,255,255,.92);color:#1a2141;display:flex;align-items:center;gap:20px;padding:0 26px;font:600 32px Inter"><div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(150deg,#5a78ff,#2236e0)"></div>Commande prête</div>
-  </div></div>`);
+const AW=590,AH=1278;
+const PHONE=mk(WD,`<div id="phone" class="L" style="width:1080px;height:1920px;transform-origin:540px 960px">
+ <div id="app" style="position:absolute;left:0;top:0;width:${AW}px;height:${AH}px;transform-origin:0 0;overflow:hidden;background:linear-gradient(180deg,#f7f8ff,#e8ecff);color:#0b1030;font-family:Inter">
+  <div style="position:absolute;left:52px;top:30px;font:700 27px Inter">9:41</div>
+  <div style="position:absolute;right:46px;top:34px;display:flex;gap:8px;align-items:center"><div style="width:30px;height:18px;border-radius:5px;border:2.5px solid #0b1030;position:relative"><div style="position:absolute;left:2px;top:2px;width:20px;height:9px;border-radius:2px;background:#0b1030"></div></div></div>
+  <div style="position:absolute;left:50%;top:22px;width:170px;height:50px;margin-left:-85px;border-radius:25px;background:#000"></div>
+  <div style="position:absolute;left:36px;top:112px;display:flex;align-items:center;gap:16px">
+   <div style="width:56px;height:56px;border-radius:17px;background:linear-gradient(150deg,#4d70ff,#2236e0);position:relative;box-shadow:0 8px 20px rgba(34,54,224,.35)"><div style="position:absolute;left:14px;top:15px;width:28px;height:8px;border-radius:4px;background:#fff"></div></div>
+   <div style="font:800 34px Inter;letter-spacing:-.5px">Tirelire</div></div>
+  <div style="position:absolute;right:36px;top:116px;width:50px;height:50px;border-radius:50%;background:linear-gradient(150deg,#ffd9b8,#ff9f7a)"></div>
+  <div style="position:absolute;left:40px;top:212px;font:600 24px Inter;color:#7a80a0">Mis de côté</div>
+  <div id="apBal" style="position:absolute;left:36px;top:240px;font:900 96px Inter;letter-spacing:-4px;white-space:pre">0,00 €</div>
+  <div id="apGoal" style="position:absolute;left:30px;right:30px;top:372px;height:178px;border-radius:32px;background:linear-gradient(140deg,#3657ff,#1c2fd0);color:#fff;box-shadow:0 18px 40px rgba(34,54,224,.35);overflow:hidden">
+   <div style="position:absolute;left:28px;top:24px;font:700 20px Inter;letter-spacing:3px;opacity:.7">OBJECTIF</div>
+   <div style="position:absolute;left:28px;top:52px;font:800 34px Inter">Week-end à Lisbonne</div>
+   <div style="position:absolute;left:28px;right:28px;top:118px;height:18px;border-radius:9px;background:rgba(255,255,255,.22)"><div id="apGB" style="height:18px;width:0;border-radius:9px;background:linear-gradient(90deg,#b9c8ff,#fff);box-shadow:0 0 18px rgba(255,255,255,.8)"></div></div>
+   <div id="apGP" style="position:absolute;right:28px;top:26px;font:800 26px Inter">0 %</div>
+   <div id="apGA" style="position:absolute;left:28px;top:144px;font:600 19px Inter;opacity:.75">0 € / 400 €</div></div>
+  <div style="position:absolute;left:30px;right:30px;top:570px;height:96px;border-radius:28px;background:#fff;display:flex;align-items:center;padding:0 24px;font:700 27px Inter;box-shadow:0 10px 26px rgba(20,30,90,.08)">Arrondi auto
+   <div id="apTg" style="margin-left:auto;width:92px;height:54px;border-radius:27px;background:#d9dcea;position:relative"><div id="apTk" style="position:absolute;left:5px;top:5px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2)"></div></div></div>
+  <div id="tr0" style="position:absolute;left:30px;right:30px;top:690px;height:96px;border-radius:28px;background:#fff;box-shadow:0 10px 26px rgba(20,30,90,.08);display:flex;align-items:center;gap:18px;padding:0 22px">
+<div style="width:58px;height:58px;border-radius:18px;background:#fff1e0;display:flex;align-items:center;justify-content:center;font-size:30px">🥐</div>
+<div><div style="font:700 27px Inter;color:#0b1030">Boulangerie</div><div style="font:500 21px Inter;color:#7a80a0;margin-top:3px">Payé 1,20 €</div></div>
+<div style="margin-left:auto;font:800 29px Inter;color:#2f5bff">+0,80 €</div></div><div id="tr1" style="position:absolute;left:30px;right:30px;top:802px;height:96px;border-radius:28px;background:#fff;box-shadow:0 10px 26px rgba(20,30,90,.08);display:flex;align-items:center;gap:18px;padding:0 22px">
+<div style="width:58px;height:58px;border-radius:18px;background:#e5ecff;display:flex;align-items:center;justify-content:center;font-size:30px">🚇</div>
+<div><div style="font:700 27px Inter;color:#0b1030">Métro</div><div style="font:500 21px Inter;color:#7a80a0;margin-top:3px">Payé 2,10 €</div></div>
+<div style="margin-left:auto;font:800 29px Inter;color:#2f5bff">+0,90 €</div></div><div id="tr2" style="position:absolute;left:30px;right:30px;top:914px;height:96px;border-radius:28px;background:#fff;box-shadow:0 10px 26px rgba(20,30,90,.08);display:flex;align-items:center;gap:18px;padding:0 22px">
+<div style="width:58px;height:58px;border-radius:18px;background:#f2e6ff;display:flex;align-items:center;justify-content:center;font-size:30px">🎬</div>
+<div><div style="font:700 27px Inter;color:#0b1030">Cinéma</div><div style="font:500 21px Inter;color:#7a80a0;margin-top:3px">Payé 9,50 €</div></div>
+<div style="margin-left:auto;font:800 29px Inter;color:#2f5bff">+0,50 €</div></div><div id="tr3" style="position:absolute;left:30px;right:30px;top:1026px;height:96px;border-radius:28px;background:#fff;box-shadow:0 10px 26px rgba(20,30,90,.08);display:flex;align-items:center;gap:18px;padding:0 22px">
+<div style="width:58px;height:58px;border-radius:18px;background:#e3f7ea;display:flex;align-items:center;justify-content:center;font-size:30px">🛒</div>
+<div><div style="font:700 27px Inter;color:#0b1030">Courses</div><div style="font:500 21px Inter;color:#7a80a0;margin-top:3px">Payé 23,40 €</div></div>
+<div style="margin-left:auto;font:800 29px Inter;color:#2f5bff">+0,60 €</div></div>
+  <div id="apOK" style="position:absolute;left:30px;right:30px;top:36px;height:110px;border-radius:34px;background:rgba(20,24,40,.92);color:#fff;display:flex;align-items:center;gap:18px;padding:0 24px;font:700 26px Inter;box-shadow:0 20px 50px rgba(0,0,0,.3)"><div style="width:62px;height:62px;border-radius:18px;background:linear-gradient(150deg,#4d70ff,#2236e0);display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Objectif atteint<div style="font:500 21px Inter;opacity:.7;margin-top:3px">Lisbonne, c'est payé.</div></div></div>
+  <div style="position:absolute;left:50%;bottom:16px;width:200px;height:8px;margin-left:-100px;border-radius:4px;background:#0b1030"></div>
+ </div>
+ <canvas id="phF" width="1080" height="1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px"></canvas></div>`);
+// homography: rect (0,0,w,h) -> quad TL,TR,BR,BL (px)
+function homog(w,h,q){const adj=m=>[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]];
+ const mm=(a,b)=>{const c=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){let s=0;for(let k=0;k<3;k++)s+=a[3*i+k]*b[3*k+j];c[3*i+j]=s;}return c;};
+ const mv=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+ const basis=(p)=>{const m=[p[0][0],p[1][0],p[3][0],p[0][1],p[1][1],p[3][1],1,1,1];const v=mv(adj(m),[p[2][0],p[2][1],1]);return mm(m,[v[0],0,0,0,v[1],0,0,0,v[2]]);};
+ const s=basis([[0,0],[w,0],[w,h],[0,h]]),d=basis(q);let t=mm(d,adj(s));t=t.map(x=>x/t[8]);
+ return `matrix3d(${t[0]},${t[3]},0,${t[6]},${t[1]},${t[4]},0,${t[7]},0,0,1,0,${t[2]},${t[5]},0,${t[8]})`;}
 // ---------------------------------------------------------------- S8-S9 UI (search bar, idea card, pills) inside a container that later shrinks into a phone
 const UI=mk(WD,`<div id="ui" class="L" style="width:1080px;height:1920px;transform-origin:540px 960px"></div>`);
 const UIBG=mk(UI,`<div id="uibg" class="L" style="width:1080px;height:1920px;border-radius:0;overflow:hidden;background:url(${BG.C}) center/cover"></div>`);
@@ -123,9 +156,9 @@ function lineFx(i,t){const [a,b]=LINES[i],el=$('ln'+i);if(t<a-.01||t>b+.4){el.st
   set(el,{x:(1-pi)*sl*-70+po*sl*60,y:(1-pi)*22-po*26,op:pi*(1-po),b:(1-pi)*16+po*14,s:1+(1-pi)*.04,f:.6});
   const u=$('u'+i);if(u)u.style.transform=`scaleX(${o4(seg(t,a+.28,a+.62)).toFixed(3)})`;}
 // ---------------------------------------------------------------- image sequences
-const CANF=[],WIREF=[],PERFF=[];
+const CANF=[],WIREF=[],PERFF=[],PHF=[];
 function loadSeq(arr,dir,n){const ps=[];for(let i=0;i<n;i++){const im=new Image();im.src=`assets/${dir}/${String(i).padStart(4,'0')}.webp`;arr.push(im);ps.push(im.decode().catch(()=>0));}return ps;}
-const LOADS=[...loadSeq(CANF,'can',271),...loadSeq(WIREF,'wire',77),...loadSeq(PERFF,'perf',60)];
+const LOADS=[...loadSeq(CANF,'can',271),...loadSeq(WIREF,'wire',77),...loadSeq(PERFF,'perf',60),...loadSeq(PHF,'phone',Object.keys(window.PQ).length)];
 function drawFrame(cv,im,{x=0,y=0,w=cv.width,h=cv.height,clear=true}={}){const g=cv.getContext('2d');if(clear)g.clearRect(0,0,cv.width,cv.height);if(im&&im.complete&&im.naturalWidth)g.drawImage(im,x,y,w,h);}
 // grain
 {const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d'),im=g.createImageData(256,256),r=mulberry(11);for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}g.putImageData(im,0,0);$('grain').style.backgroundImage=`url(${cv.toDataURL()})`;}
@@ -214,11 +247,16 @@ window.seek=async function(t){
     set(CAN,{...o,f:.8});}else vis(CAN,0);
   if(t>=M1[1]&&t<M2[1]){vis(PERF,1);const o=t<M2[0]?expand(M1):contract(M2);set(PERF,{...o,s:o.s*.84,y:70,f:1});drawFrame(PERF,PERFF[Math.min(59,Math.floor(59*seg(t,M1[1],M2[1])))]);}else vis(PERF,0);
   if(t>=M2[1]&&t<M3[1]){vis(PHONE,1);const o=t<M3[0]?expand(M2):contract(M3);
-    set(PHONE,{...o,ry:-24*Math.sin((t-14.1)*.9),rx:6*Math.sin(t*.7),f:1});
-    // app UI alive on the beats
-    for(let i=0;i<6;i++){const b=$('apb'+i);const ht=.25+.75*o4(seg(t,14.6+i*.12,15.1+i*.12))*(0.45+.55*Math.abs(Math.sin(i*1.7+Math.floor((t-14)*2)*.9)));b.style.transform=`scaleY(${ht.toFixed(3)})`;}
-    const tg=o4(seg(t,16.0,16.25));$('apTk').style.left=(6+48*tg)+'px';$('apTg').style.background=tg>.5?BLUE:'#3a3d48';
-    const n=spr(seg(t,17.0,17.6),2.2,.55);$('apN').style.transform=`translateY(${(1-n)*-120}px) scale(${.8+.2*n})`;$('apN').style.opacity=clamp(n*2);
+    set(PHONE,{...o,s:o.s*.9,y:45+8*Math.sin((t-14.1)*1.3),f:1});
+    const NF=PHF.length,fi=Math.min(NF-1,Math.floor((NF-1)*seg(t,M2[1],M3[1])));drawFrame($('phF'),PHF[fi]);
+    $('app').style.transform=homog(AW,AH,PQ[fi].map(p=>[p[0]*1080,p[1]*1920]));
+    // app life, on the 120 BPM grid
+    const tg=o4(seg(t,14.9,15.12));$('apTk').style.left=(5+38*tg)+'px';$('apTg').style.background=tg>.5?'#2f5bff':'#d9dcea';
+    for(let i=0;i<4;i++){const k=spr(seg(t,15.0+i*.5,15.55+i*.5),2,.55);set($('tr'+i),{y:(1-k)*60,s:.92+.08*k,op:clamp(k*2.5)});}
+    const bal=lerp(0,412.6,io4(seg(t,15.0,17.6)));$('apBal').textContent=bal.toFixed(2).replace('.',',')+' €';
+    const g=Math.min(1,bal/400);$('apGB').style.width=(g*100).toFixed(2)+'%';$('apGP').textContent=Math.round(g*100)+' %';$('apGA').textContent=Math.round(g*400)+' € / 400 €';
+    set($('apGoal'),{s:1+.04*Math.sin(Math.PI*seg(t,17.95,18.3))});
+    const n=spr(seg(t,18.15,18.75),2.2,.55);set($('apOK'),{y:(1-n)*-150,s:.85+.15*n,op:clamp(n*2)});
   }else vis(PHONE,0);
   // orb between morphs
   const mo=[M1,M2,M3].find(m=>t>=m[0]-.02&&t<m[1]+.22);
