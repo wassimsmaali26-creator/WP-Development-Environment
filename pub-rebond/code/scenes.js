@@ -98,30 +98,32 @@ const TOPSH=mk(ST,`<div id="topsh" class="L" style="width:1080px;height:760px;ba
 const TXT=mk(ST,`<div id="txt" class="L" style="width:1080px;height:1920px"></div>`);
 // [tin, tout, html, y, size, dark?, ulDelay]
 const LINES=[
- [0.15,0.92,'Votre produit',330,132],
- [0.92,1.72,'a une seconde.',330,132],
- [2.15,3.0,'Une seconde,',330,132],
- [3.0,3.85,'avant le <u>scroll.</u>',330,132],
- [4.3,5.3,'Photo posée ?',300,132],
- [5.3,6.6,'<u>On passe.</u>',300,140],
- [6.95,8.0,'Ça bouge ?',300,140],
- [8.2,9.9,"On <u>s’arrête.</u>",240,150],
- [11.95,12.75,'Une boisson,',250,122],
- [12.85,13.95,'un parfum,',250,122],
- [13.95,15.2,'une appli…',250,122],
- [15.3,16.8,'Votre produit',250,132],
- [16.8,18.7,'prend <u>vie.</u>',250,140],
- [20.2,21.75,'Vous avez l’idée ?',300,112,1],
- [21.85,23.85,'On la <u>construit.</u>',300,124,1],
- [24.2,25.2,'Pas encore ?',300,124,1],
- [25.2,26.7,'On la <u>trouve.</u>',300,124,1],
- [26.8,27.65,'Votre besoin.',300,124,1],
- [27.65,28.7,'On <u>s’adapte.</u>',300,124,1],
- [29.4,30.75,'Le pouce',210,124],
- [30.75,32.9,'<u>s’arrête.</u>',210,140],
+ [0.15,0.79,'Votre produit',330,132],
+ [0.79,1.95,'a une seconde.',330,132],
+ [2.1,3.3,'Une seule seconde,',330,112],
+ [3.3,4.1,'avant le <u>scroll.</u>',330,132],
+ [4.5,5.55,'Photo posée ?',300,132],
+ [5.62,6.6,'<u>On passe.</u>',300,140],
+ [7.05,8.0,'Qui bouge ?',300,140],
+ [8.15,9.9,"On <u>reste.</u>",240,150],
+ [12.08,12.95,'Une boisson,',250,122],
+ [13.02,13.85,'un parfum,',250,122],
+ [13.88,14.9,'une appli.',250,122],
+ [15.6,16.65,'Votre produit',250,132],
+ [16.75,18.7,'prend <u>vie.</u>',250,140],
+ [20.2,21.45,'Vous avez l’idée ?',300,112,1],
+ [21.52,23.85,'On la <u>construit.</u>',300,124,1],
+ [24.2,24.95,'Pas encore ?',300,124,1],
+ [25.02,26.35,'On la <u>trouve.</u>',300,124,1],
+ [26.75,28.0,'Votre besoin.',300,124,1],
+ [28.06,28.9,'On <u>s’adapte.</u>',300,124,1],
+ [29.9,30.48,'Et là,',210,124],
+ [30.5,30.95,'le pouce',210,124],
+ [30.97,32.9,'<u>s’arrête.</u>',210,140],
  [34.75,42.5,'Rebond Motion',1010,118],
  [35.9,42.5,'Faites bouger',1210,92,0,0,1],
  [36.35,42.5,'<u>votre</u> produit.',1320,92,0,0,1],
+ [37.86,42.5,'Écrivez-moi.',1700,64,0,0,1],
 ];
 LINES.forEach((L,i)=>{const html=L[2].replace(/<u>(.*?)<\/u>/,(m,a)=>`<span style="position:relative">${a}<i id="u${i}" class="ul ${L[5]?'uld':''}"></i></span>`);
   mk(TXT,`<div id="ln${i}" class="L tt" style="left:0;width:1080px;text-align:center;top:${L[3]}px;font-size:${L[4]}px;${L[5]?'text-shadow:0 2px 24px rgba(255,255,255,.7);':''}color:${L[5]?NAVY:(L[7]?'rgba(255,255,255,.92)':'#fff')}">${html}</div>`);});
@@ -304,9 +306,9 @@ window.seek=async function(t){
     orbAt(ox,oy,{s:.62,sx:1+k,sy:1-k*.7,col:null,br:1});ORB.style.background=lime>0?`radial-gradient(circle at 40% 35%,#f6ffc8 0%,#D4FF00 ${(40+lime*25).toFixed(0)}%,rgba(212,255,0,0) 72%)`:'';ORB.style.boxShadow=lime>0?`0 0 40px 10px rgba(212,255,0,${(.45*lime).toFixed(2)})`:'';
     set($('lg2'),{op:1,f:.6});
     // handle typing
-    const hp=spr(seg(t,37.2,37.8),2,.55);const k2=clamp(Math.floor((t-37.45)*14),0,13);
+    const hp=spr(seg(t,36.4,37.0),2,.55);const k2=clamp(Math.floor((t-36.6)*14),0,13);
     $('hval').innerHTML='@rebondmotion'.slice(0,k2)+`<span style="display:inline-block;width:5px;height:58px;margin-left:5px;vertical-align:-8px;background:#1A1AFF;opacity:${(Math.floor(t*2.4)%2===0||k2<13)?1:0}"></span>`;
-    vis(HAND,t>=37.2);if(t>=37.2){HAND.style.left=(540-HAND.offsetWidth/2)+'px';set(HAND,{y:(1-hp)*70,s:.7+.3*hp,op:clamp(hp*2),f:.6});}
+    vis(HAND,t>=36.4);if(t>=36.4){HAND.style.left=(540-HAND.offsetWidth/2)+'px';set(HAND,{y:(1-hp)*70,s:.7+.3*hp,op:clamp(hp*2),f:.6});}
     $('flash').style.opacity=t>41.6?(seg(t,41.6,42)).toFixed(3):$('flash').style.opacity;
     if(t>41.6){$('flash').style.background='#000';}
   }else{vis(END,0);vis(HAND,0);$('flash').style.background='#fff';}

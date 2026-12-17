@@ -61,14 +61,14 @@ c(31.9,'pop-medium-in',-8); c(32.6,'pop-small-bubble',-6)
 c(34.0,'zip-out-soft',-8); c(34.15,'whoosh-medium-medium',-6)
 c(34.75,'impact-light-firm',-5); c(35.07,'swish-soft',-11); c(35.4,'impact-light-soft',-5); c(35.62,'impact-light-soft',-11,1.08); c(35.78,'impact-light-soft',-17,1.15)
 c(35.42,'sting-warm-long',-7); c(35.92,'shimmer-short-bright',-12)
-c(37.2,'pop-medium-in',-8)
-for k in range(13): c(37.45+k/14,'keyboard-letter-soft',-15,0.95+0.1*((k*7)%3)/2)
+c(36.4,'pop-medium-in',-8)
+for k in range(13): c(36.6+k/14,'keyboard-letter-soft',-15,0.95+0.1*((k*7)%3)/2)
 c(40.3,'impact-light-soft',-15,1.1)
 # ---- text entrances (soft, under everything)
-LINES=[0.15,0.92,2.15,3.0,4.3,5.3,6.95,11.95,12.85,13.95,15.3,16.8,20.2,21.85,24.2,25.2,26.8,27.65,29.4,30.75,34.75,35.9,36.35]
+LINES=[0.15,0.79,2.1,3.3,4.5,5.62,7.05,12.08,13.02,13.88,15.6,16.75,20.2,21.52,24.2,25.02,26.75,28.06,29.9,30.5,30.97,34.75,35.9,36.35,37.86]
 busy=[t for t,_,g,_ in C if g>-8]
 for t in LINES:
-    if min(abs(t-b) for b in busy)>.2: c(t+.06,'swish-soft',-18)
+    if min(abs(t-b) for b in busy)>.2: c(t+.06,'swish-soft',-21)
 
 def rs(a,rate):
     if rate==1.0: return a
@@ -89,8 +89,21 @@ tt=np.arange(len(mus))/SR
 env=np.clip(tt/0.6,0,1)
 env*=np.where((tt>=28.0)&(tt<28.95),10**(-12/20),1.0)            # one-bar break
 env*=np.clip((34.0-tt)/0.05,0,1)                                    # stop on the bar
-mus=mus*env[:,None]*0.55
+# ---- voice-over: each phrase of the user's take placed on its picture moment
+VO=os.path.join(OUT,'../vo1/vo.mp3')
+PH=[(0.0,1.70,0.15),(2.0,3.94,2.1),(4.58,6.18,4.4),(6.66,7.62,6.75),(7.80,8.34,8.15),(8.80,11.0,12.08),(11.52,14.04,15.12),
+    (14.46,17.06,20.2),(17.46,19.22,24.2),(19.76,22.10,26.4),(22.44,24.84,29.93),(25.32,25.88,34.75),(26.28,28.66,36.0)]
+v=load(VO);vo=np.zeros_like(sfx);duck=np.ones(len(sfx),np.float32)
+for a,b,at in PH:
+    a0=max(0,a-.06);b0=b+.16;seg=v[int(a0*SR):int(b0*SR)].copy();n=len(seg);f=int(.02*SR)
+    seg[:f]*=np.linspace(0,1,f)[:,None];seg[-f*3:]*=np.linspace(1,0,f*3)[:,None]
+    st=int((at-(a-a0))*SR);vo[st:st+n]+=seg[:len(vo)-st]
+    d0,d1=int((at-.15)*SR),int((at+(b-a)+.3)*SR);duck[d0:d1]=np.minimum(duck[d0:d1],10**(-11/20))
+k=int(.08*SR);duck=np.convolve(duck,np.ones(k)/k,mode='same').astype(np.float32)
+mus=mus*env[:,None]*0.55*duck[:,None]
+sfx=sfx*(0.6+0.4*duck)[:,None]
+vo*=10**(9/20)
 def wr(name,x):
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s16le',os.path.join(OUT,name)],input=np.clip(x,-1,1).astype(np.float32).tobytes())
-wr('out/sfx.wav',sfx); wr('out/music_tmp.wav',mus); wr('out/mix_raw.wav',sfx+mus)
+wr('out/sfx.wav',sfx); wr('out/music_tmp.wav',mus); wr('out/vo.wav',vo); wr('out/mix_raw.wav',(sfx+mus+vo)*0.6)
 print(len(C),'cues')
