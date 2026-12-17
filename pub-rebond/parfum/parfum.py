@@ -44,7 +44,7 @@ try: cu.font=bpy.data.fonts.load('/usr/share/fonts/opentype/inter/Inter-Bold.otf
 except Exception: pass
 cu.space_character=1.9
 txt=bpy.data.objects.new('Name',cu);sc.collection.objects.link(txt)
-txt.rotation_euler=(math.radians(90),0,0);txt.location=(0,-BD/2-.00008,BH*.70)
+txt.visible_transmission=False;txt.visible_glossy=False;txt.rotation_euler=(math.radians(90),0,0);txt.location=(0,-BD/2-.00008,BH*.70)
 # ---- materials
 def pbsdf(name,**kw):
     m=bpy.data.materials.new(name);m.use_nodes=True;p=m.node_tree.nodes['Principled BSDF']
@@ -84,7 +84,7 @@ light('StripL',(-.32,.10,.12),30,.03,.5,(.85,.88,1))
 light('StripR',(.32,.10,.12),30,.03,.5,(.85,.88,1))
 light('Top',(0,-.05,.5),6,.4,.25)
 light('Key',(-.3,-.35,.2),5,.25,.35)
-light('Glow',(0,.25,.05),6,.2,.2,(.55,.4,1),(0,0,.04))
+light('Glow',(0,.25,.09),3,.12,.12,(.55,.4,1),(0,0,.06))
 w=bpy.data.worlds.new('W');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs['Color'].default_value=(.01,.012,.03,1)
 # ---- render
 sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=SAMP;sc.cycles.use_denoising=True
