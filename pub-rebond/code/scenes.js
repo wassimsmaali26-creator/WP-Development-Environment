@@ -159,6 +159,8 @@ function lineFx(i,t){const [a,b]=LINES[i],el=$('ln'+i);if(t<a-.01||t>b+.4){el.st
 const CANF=[],WIREF=[],PERFF=[],PHF=[];
 function loadSeq(arr,dir,n){const ps=[];for(let i=0;i<n;i++){const im=new Image();im.src=`assets/${dir}/${String(i).padStart(4,'0')}.webp`;arr.push(im);ps.push(im.decode().catch(()=>0));}return ps;}
 const LOADS=[...loadSeq(CANF,'can',271),...loadSeq(WIREF,'wire',77),...loadSeq(PERFF,'perf',60),...loadSeq(PHF,'phone',Object.keys(window.PQ).length)];
+// slow playback: blend two neighbour frames (frame f can be fractional)
+function drawBlend(cv,arr,f,o={}){const i=Math.max(0,Math.floor(f)),a=f-i,g=cv.getContext('2d');drawFrame(cv,arr[i],o);const n=arr[i+1];if(a>.001&&n&&n.complete){g.globalAlpha=a;g.drawImage(n,o.x||0,o.y||0,o.w||cv.width,o.h||cv.height);g.globalAlpha=1;}}
 function drawFrame(cv,im,{x=0,y=0,w=cv.width,h=cv.height,clear=true}={}){const g=cv.getContext('2d');if(clear)g.clearRect(0,0,cv.width,cv.height);if(im&&im.complete&&im.naturalWidth)g.drawImage(im,x,y,w,h);}
 // grain
 {const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d'),im=g.createImageData(256,256),r=mulberry(11);for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}g.putImageData(im,0,0);$('grain').style.backgroundImage=`url(${cv.toDataURL()})`;}
@@ -242,7 +244,7 @@ window.seek=async function(t){
   const M1=[12.88,13.12],M2=[13.86,14.1],M3=[19.0,19.28];
   const contract=(a)=>({s:lerp(1,.06,i3(seg(t,a[0],a[1]))),b:12*seg(t,a[0],a[1]),br:1+2.5*seg(t,a[0],a[1])});
   const expand=(a)=>{const q=seg(t,a[1],a[1]+.75);return {s:lerp(.06,1,spr(q,1.9,.5)),b:10*(1-o3(seg(t,a[1],a[1]+.25))),br:1+2*(1-o3(seg(t,a[1],a[1]+.3)))};};
-  if(t>=8.0&&t<M1[1]){vis(CAN,1);const fi=Math.min(270,Math.floor((t-8.0)*30));drawFrame(CAN,CANF[fi]);
+  if(t>=8.0&&t<M1[1]){vis(CAN,1);drawBlend(CAN,CANF,66*seg(t,8.0,13.12)); // calm part only (whips start at frame 67)
     let o;if(t<M1[0]){const q=spr(seg(t,8.0,8.9),1.6,.5);o={s:lerp(.4,.88,q),y:lerp(-60,0,o4(seg(t,8.0,8.6))),b:6*(1-o4(seg(t,8.0,8.3)))};}else o=contract(M1);
     set(CAN,{...o,f:.8});}else vis(CAN,0);
   if(t>=M1[1]&&t<M2[1]){vis(PERF,1);const o=t<M2[0]?expand(M1):contract(M2);set(PERF,{...o,s:o.s*.84,y:70,f:1});drawFrame(PERF,PERFF[Math.min(59,Math.floor(59*seg(t,M1[1],M2[1])))]);}else vis(PERF,0);
@@ -290,9 +292,9 @@ window.seek=async function(t){
     const caret=(Math.floor(t*2.4)%2===0)||t<21.4;bt.innerHTML=txt.replace(/ /g,'&nbsp;')+`<span style="display:inline-block;width:5px;height:64px;margin-left:6px;background:${BLUE};opacity:${caret?1:0}"></span>`;
     // idea card
     if(t>=21.7&&t<24.5){vis(IDEA,1);const p=spr(seg(t,21.7,22.4),1.8,.55),q=o4(seg(t,24.05,24.45));set(IDEA,{y:(1-p)*-160-q*0,x:-1300*i2(q),r:-10*q,s:.85+.15*p,op:clamp(p*2),f:.6});
-      vis(IDEA,1);const wf=WIREF[Math.floor((t-21.7)*30)%77];drawFrame($('ideaW'),wf,{x:110,y:-40,w:540,h:960});
+      vis(IDEA,1);const cf=Math.min(66,(t-21.7)*15);drawBlend($('ideaW'),WIREF,cf,{x:110,y:-40,w:540,h:960});
       const fill=o3(seg(t,22.55,23.45));const cv=$('ideaC');const g2=cv.getContext('2d');g2.clearRect(0,0,760,900);
-      if(fill>0){g2.save();const yy=900*(1-fill);g2.beginPath();g2.rect(0,yy,760,900);g2.clip();g2.fillStyle='#14193C';g2.fillRect(0,0,760,900);g2.drawImage(CANF[Math.floor((t-21.7)*30)%77],110,-40,540,960);g2.restore();}
+      if(fill>0){g2.save();const yy=900*(1-fill);g2.beginPath();g2.rect(0,yy,760,900);g2.clip();g2.fillStyle='#14193C';g2.fillRect(0,0,760,900);{const i=Math.floor(cf),a=cf-i;g2.drawImage(CANF[i],110,-40,540,960);if(a>.001){g2.globalAlpha=a;g2.drawImage(CANF[i+1],110,-40,540,960);g2.globalAlpha=1;}}g2.restore();}
       set($('ideaL'),{y:900*(1-fill)-4,op:fill>0&&fill<1?1:0});$('ideaTag').textContent=fill>.5?'Rendu':'Esquisse';}
     else vis(IDEA,0);
     // pills stack
@@ -312,7 +314,7 @@ window.seek=async function(t){
     $('f2clip').style.opacity=clamp((t-28.95)*10);
     set(FEED2,{s:1+.06*seg(t,30.8,34),y:drop*900,op:1-drop,b:drop*20});
     // product video in the feed
-    const fi=Math.floor((t-29)*30)%271;drawFrame($('f2can'),CANF[(fi+60)%271],{x:-20,y:-40,w:600,h:1067});
+    drawBlend($('f2can'),CANF,Math.min(137,102+(t-29)*15),{x:-20,y:-40,w:600,h:1067});
     const hp=spr(seg(t,32.55,33.0),2.4,.45);$('heartP').setAttribute('fill',t>32.55?'#ff3b5c':'rgba(255,255,255,.9)');$('heart').style.transform=`scale(${(1+.35*Math.sin(Math.PI*clamp(hp))*(t<33.2?1:0)).toFixed(3)})`;
     // thumb
     const swp=sw.map(a=>seg(t,a-.05,a+.3));let ty=1250,on=0;sw.forEach((a,i)=>{const q=seg(t,a-.06,a+.28);if(q>0&&q<1){on=1;ty=lerp(1300,800,o3(q));}});
