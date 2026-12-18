@@ -35,7 +35,7 @@ const SPARKS=[...Array(22)].map((_,i)=>mk(WD,`<div id="sp${i}" class="L" style="
 const PERF=mk(WD,`<canvas id="perf" class="L" width="1080" height="1920" style="width:1080px;height:1920px;transform-origin:540px 980px"></canvas>`);
 const AW=590,AH=1278;
 const PHONE=mk(WD,`<div id="phone" class="L" style="width:1080px;height:1920px;transform-origin:540px 960px">
- <div id="app" style="position:absolute;left:0;top:0;width:${AW}px;height:${AH}px;transform-origin:0 0;overflow:hidden;background:linear-gradient(180deg,#f7f8ff,#e8ecff);color:#0b1030;font-family:Inter">
+ <div id="app" style="position:absolute;left:0;top:0;border-radius:82px;width:${AW}px;height:${AH}px;transform-origin:0 0;overflow:hidden;background:linear-gradient(180deg,#f7f8ff,#e8ecff);color:#0b1030;font-family:Inter">
   <div style="position:absolute;left:52px;top:30px;font:700 27px Inter">9:41</div>
   <div style="position:absolute;right:46px;top:34px;display:flex;gap:8px;align-items:center"><div style="width:30px;height:18px;border-radius:5px;border:2.5px solid #0b1030;position:relative"><div style="position:absolute;left:2px;top:2px;width:20px;height:9px;border-radius:2px;background:#0b1030"></div></div></div>
   <div style="position:absolute;left:50%;top:22px;width:170px;height:50px;margin-left:-85px;border-radius:25px;background:#000"></div>
