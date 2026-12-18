@@ -1,9 +1,6 @@
 // Rebond Motion v4 — « La preuve, c'est vous ». Chaque mot fait ce qu'il dit.
 // Temps des mots (voix provisoire, mesurés par Whisper) : modifier K quand la vraie voix arrive.
-const K={stop:.15,prouve:1.44,trente:2.44,scroll:3.74,aussi:4.76,photo:5.88,posee:6.26,passent:7.08,achete:7.9,ailleurs:8.6,
- regardez:9.74,vous:10.48,encore:11.18,oeil:12.14,suit:12.48,bouge:12.9,empecher:13.48,boisson:15.1,parfum:16.62,appli:18.16,
- imaginez:20.22,ici:22.34,tourne:23.18,brille:24.12,envie:25.02,client:26.5,partait:27.12,reste:27.92,
- fin:30.32,reste2:31.08,preuve:33.04,envoyez:34.2,produit:35.76,rebond:36.76,END:41.5};
+const K={stop:0.15,prouve:1.67,trente:2.61,scroll:3.919,aussi:5.119,photo:6.046,posee:6.246,passent:7.266,achete:8.448,ailleurs:8.968,regardez:10.008,vous:10.438,encore:10.868,oeil:12.396,suit:12.556,bouge:13.196,empecher:14.522,boisson:15.422,parfum:16.908,appli:18.487,imaginez:21.134,ici:22.34,tourne:23.381,brille:24.372,envie:25.448,client:26.626,partait:27.046,reste:28.065,fin:30.254,reste2:31.05,preuve:33.082,envoyez:34.356,produit:35.756,rebond:36.75,END:41.5};
 const BLUE='#2236e0',NAVY='#1A2141';
 const ST=$('stage');
 const WD=mk(ST,`<div id="wd" class="L" style="width:1080px;height:1920px;transform-origin:540px 960px"></div>`);
@@ -65,33 +62,33 @@ const TRAIL=[...Array(6)].map((_,i)=>mk(ST,`<div id="ot${i}" class="L" style="wi
 // ---------------------------------------------------------------- captions: each word does what it says
 // [t0,t1,html,mode,y,size,dark]
 const CAPS=[
- [K.stop,1.0,'Stop.','stop',600,190],
+ [K.stop,1.15,'Stop.','stop',600,190],
  [1.06,2.08,'Je vous prouve','in',640,96],
  [2.1,3.55,'en 30 secondes','in',880,96],
- [K.scroll,4.7,'Vous scrollez.','scroll',300,104],
- [K.aussi,5.8,'Vos clients aussi.','echo',300,96],
- [K.photo,7.0,'Une photo posée ?','still',300,96],
- [K.passent,7.85,'Ils passent.','up',300,104],
- [K.achete,8.55,'Et ils achètent…','in',420,92],
- [K.ailleurs,9.6,'ailleurs.','right',600,150],
- [K.regardez,10.45,'Regardez.','grow',380,130],
- [K.vous,12.05,'Vous êtes <u>encore là</u>.','in',330,92],
- [K.oeil,13.4,'L’œil suit','trail',300,110],
- [K.bouge,13.42,'ce qui bouge.','shake',1470,96],
- [K.empecher,14.95,'Il ne peut pas<br>s’en empêcher.','tug',1430,84],
- [K.boisson,16.55,'Une boisson.','in',300,104],
- [K.parfum,18.1,'Un parfum.','in',300,104],
- [K.appli,20.1,'Une appli.','in',300,104],
- [K.imaginez,22.25,'Imaginez le vôtre.','focus',330,92,1],
- [K.ici,23.1,'Ici.','in',1450,110,1],
- [K.tourne,24.05,'Qui tourne.','spin',1450,104,1],
- [K.brille,24.95,'Qui brille.','shine',1450,104,1],
- [K.envie,26.4,'Qui donne envie.','color',1450,100,1],
- [K.client,27.85,'Le client qui partait…','right2',330,84,1],
- [K.reste,30.25,'reste.','land',1500,150,1],
- [K.fin,33.0,'Vous êtes resté','in',500,96],
- [K.preuve,34.15,'Preuve faite.','stamp',1340,120],
- [K.envoyez,36.7,'Envoyez une photo.','send',330,92],
+ [K.scroll,5.05,'Vous scrollez.','scroll',300,104],
+ [K.aussi,5.98,'Vos clients aussi.','echo',300,96],
+ [K.photo,7.17,'Une photo posée ?','still',300,96],
+ [K.passent,8.38,'Ils passent.','up',300,104],
+ [K.achete,8.93,'Et ils achètent…','in',420,92],
+ [K.ailleurs,9.88,'ailleurs.','right',600,150],
+ [K.regardez,10.42,'Regardez.','grow',380,130],
+ [K.vous,12.25,'Vous êtes <u>encore là</u>.','in',330,92],
+ [K.oeil,14.34,'L’œil suit','trail',300,110],
+ [K.bouge,14.38,'ce qui bouge.','shake',1470,96],
+ [K.empecher,15.34,'Il ne peut pas<br>s’en empêcher.','tug',1430,84],
+ [K.boisson,16.84,'Une boisson.','in',300,104],
+ [K.parfum,18.43,'Un parfum.','in',300,104],
+ [K.appli,20.98,'Une appli.','in',300,104],
+ [K.imaginez,22.29,'Imaginez le vôtre.','focus',330,92,1],
+ [K.ici,23.28,'Ici.','in',1450,110,1],
+ [K.tourne,24.3,'Qui tourne.','spin',1450,104,1],
+ [K.brille,25.36,'Qui brille.','shine',1450,104,1],
+ [K.envie,26.55,'Qui donne envie.','color',1450,100,1],
+ [K.client,27.98,'Le client qui partait…','right2',330,84,1],
+ [K.reste,30.19,'reste.','land',1500,150,1],
+ [K.fin,33.04,'Vous êtes resté','in',500,96],
+ [K.preuve,34.3,'Preuve faite.','stamp',1340,120],
+ [K.envoyez,36.69,'Envoyez une photo.','send',330,92],
 ];
 const CAPEL=CAPS.map((c,i)=>mk(ST,`<div id="cap${i}" class="L tt" style="left:0;top:${c[4]}px;width:1080px;text-align:center;font-size:${c[5]}px;font-weight:800;${c[6]?'color:'+NAVY+';text-shadow:none':''}"><span id="cw${i}" class="w">${c[2]}</span></div>`));
 // letters for "L'œil suit" (trail) and "Rebond"

@@ -1,13 +1,10 @@
 # Rebond Motion v4 — "La preuve, c'est vous". SFX on the word cues (K), music edit of Mixkit "Sleepy Cat",
-# provisional Piper voice. Each word acts on screen AND has its sound.
+# voice: Atma (ElevenLabs), placed line by line. Each word acts on screen AND has its sound.
 import json, subprocess, os, numpy as np
 BANK=os.path.expanduser('~/.cache/banque-sons/sfx-kit'); HERE=os.path.dirname(os.path.abspath(__file__))
 S={s['id']:s for s in json.load(open(BANK+'/sounds.json'))['sounds']}
 SR=48000; DUR=41.5
-K=dict(stop=.15,prouve=1.44,trente=2.44,scroll=3.74,aussi=4.76,photo=5.88,posee=6.26,passent=7.08,achete=7.9,ailleurs=8.6,
- regardez=9.74,vous=10.48,encore=11.18,oeil=12.14,suit=12.48,bouge=12.9,empecher=13.48,boisson=15.1,parfum=16.62,appli=18.16,
- imaginez=20.22,ici=22.34,tourne=23.18,brille=24.12,envie=25.02,client=26.5,partait=27.12,reste=27.92,
- fin=30.32,reste2=31.08,preuve=33.04,envoyez=34.2,produit=35.76,rebond=36.76)
+K=dict(stop=0.15,prouve=1.67,trente=2.61,scroll=3.919,aussi=5.119,photo=6.046,posee=6.246,passent=7.266,achete=8.448,ailleurs=8.968,regardez=10.008,encore=10.868,oeil=12.396,suit=12.556,bouge=13.196,empecher=14.522,boisson=15.422,parfum=16.908,appli=18.487,imaginez=21.134,ici=22.34,tourne=23.381,brille=24.372,envie=25.448,client=26.626,partait=27.046,reste=28.065,reste2=31.05,preuve=33.082,envoyez=34.356,produit=35.756,rebond=36.75,vous=10.438,fin=30.254)
 def load(path,extra=[]):
     raw=subprocess.run(['ffmpeg','-v','error','-i',path,*extra,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout
     return np.frombuffer(raw,np.float32).reshape(-1,2).copy()
@@ -75,7 +72,7 @@ MU=os.path.join(HERE,'../v4/music_dl/mk135.mp3')
 src=load(MU); tt=np.arange(N)/SR
 def take(off):
     idx=np.clip(((tt+off)*SR).astype(int),0,len(src)-1);return src[idx]
-mus=np.where((tt<34.2)[:,None],take(1.007),take(35.443-34.2))
+mus=np.where((tt<K['envoyez'])[:,None],take(10.747-K['regardez']),take(35.443-K['envoyez']))
 # underwater (lowpass) before the drop and in the 20.2-23 breakdown: two versions crossfaded
 def lp(x,fc):
     a=np.exp(-2*np.pi*fc/SR);y=np.zeros_like(x)
@@ -93,12 +90,12 @@ env*=np.clip((k['fin']-tt)/.03,0,1)+np.clip((tt-k['envoyez'])/.04,0,1)*(tt>=k['e
 env=np.clip(env,0,1)
 env*=np.clip((DUR-.3-tt)/2.8,0,1)                              # tail into silence
 # ---- voice (provisional): already placed on the film timeline
-vo=load(os.path.join(HERE,'../v4/vo/vo_raw.wav'))[:N]; vo=np.pad(vo,((0,N-len(vo)),(0,0)))
+vo=load(os.path.join(HERE,'../v4/vo_real/vo_real.wav'))[:N]; vo=np.pad(vo,((0,N-len(vo)),(0,0)))
 lv=np.sqrt(np.convolve(vo[:,0]**2,np.ones(int(.05*SR))/int(.05*SR),mode='same'))
 duck=np.where(lv>.01,10**(-6/20),1.0); sm=int(.12*SR); duck=np.convolve(duck,np.ones(sm)/sm,mode='same').astype(np.float32)
 mus=mus*env[:,None]*0.5*duck[:,None]
 sfx=sfx*(0.75+0.25*duck)[:,None]*10**(11/20)
-vo*=10**(-1/20)
+vo*=10**(9.8/20)
 def wr(name,x):
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',os.path.join(HERE,name)],input=np.clip(x,-1,1).astype(np.float32).tobytes())
 os.makedirs(os.path.join(HERE,'out'),exist_ok=True)
