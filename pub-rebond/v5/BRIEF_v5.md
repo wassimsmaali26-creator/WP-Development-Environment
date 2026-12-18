@@ -115,6 +115,8 @@ Le **parfum NOCTURNE** (rendu 3D maison, verre bleu nuit, 60 images de rotation)
 
 [dry] Résultat ? [slowly] Personne ne s'arrête.
 
+[knowing, a bit amused] Avouez... vous faites pareil.
+
 [long pause] [low, intense] Sauf ici.
 
 [confident] Une accroche, avant le logo.
