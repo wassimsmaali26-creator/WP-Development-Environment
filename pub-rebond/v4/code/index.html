@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Rebond Motion — pub v4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:"Inter Display","Inter",sans-serif;color:#fff;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+#stage{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%}
+.L{position:absolute;left:0;top:0}
+.bg{position:absolute;left:-300px;top:-200px;width:1680px;height:2320px;background-size:cover;background-position:center}
+.tt{text-shadow:0 0 30px rgba(0,0,0,.45),0 4px 18px rgba(0,0,0,.35);font-weight:700;letter-spacing:-.025em;line-height:1.04;white-space:nowrap}
+.ul{position:absolute;left:2px;bottom:-12px;height:10px;border-radius:5px;background:linear-gradient(90deg,rgba(120,150,255,.15),#9fb6ff);box-shadow:0 0 18px #7e97ff;transform-origin:0 50%}
+.uld{background:linear-gradient(90deg,rgba(34,54,224,.1),#2236e0);box-shadow:0 0 14px rgba(34,54,224,.6)}
+.pill{position:absolute;height:108px;padding:0 48px 0 40px;border-radius:54px;display:flex;align-items:center;gap:20px;font-weight:600;font-size:52px;white-space:nowrap}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07));backdrop-filter:blur(24px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.30),inset 0 2px 0 rgba(255,255,255,.5),0 24px 60px rgba(0,0,0,.35)}
+.dark{background:rgba(20,21,26,.92);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),0 0 24px rgba(255,255,255,.12)}
+.light{background:#fff;color:#1a2141;box-shadow:0 14px 34px rgba(30,40,100,.18)}
+.dot{width:16px;height:16px;border-radius:50%;background:currentColor;flex:none}
+.orb{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#fff 0%,#f2f5ff 34%,#c3cfff 58%,rgba(150,175,255,0) 72%);
+  box-shadow:0 0 50px 16px rgba(170,190,255,.7),0 0 150px 50px rgba(90,120,255,.32)}
+.card{position:absolute;border-radius:44px;overflow:hidden;background:#f3f4f7;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.fname{position:absolute;left:34px;bottom:28px;font:500 30px Inter;color:#9aa0b4}
+#grain{position:absolute;inset:-64px;width:1208px;height:2048px;opacity:.035;mix-blend-mode:overlay;pointer-events:none}
+.rowf{display:flex;gap:24px}
+.w{display:inline-block;white-space:pre;will-change:transform,filter,opacity}
+</style></head>
+<body><div id="stage"></div><div id="flash" class="L" style="width:1080px;height:1920px;background:#fff;opacity:0;pointer-events:none"></div><div id="grain"></div>
+<script>
+const W=1080,H=1920;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,seg=(t,a,b)=>clamp((t-a)/(b-a));
+const o2=x=>1-(1-x)*(1-x),o3=x=>1-Math.pow(1-x,3),o4=x=>1-Math.pow(1-x,4),o5=x=>1-Math.pow(1-x,5),i2=x=>x*x,i3=x=>x**3,io3=x=>x<.5?4*x**3:1-Math.pow(-2*x+2,3)/2,io4=x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2,ios=x=>.5-.5*Math.cos(Math.PI*x);
+function spr(x,f=2.4,z=.6){if(x<=0)return 0;const w=2*Math.PI*f,s=Math.sqrt(1-z*z),wd=w*s;return 1-Math.exp(-z*w*x)*(Math.cos(wd*x)+(z/s)*Math.sin(wd*x));}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function kf(t,keys,ease=io4){if(t<=keys[0][0])return keys[0][1];for(let i=1;i<keys.length;i++){if(t<=keys[i][0]){const a=keys[i-1],b=keys[i];const e=(b[2]||ease)(seg(t,a[0],b[0]));return lerp(a[1],b[1],e);}}return keys[keys.length-1][1];}
+function mk(parent,html){const d=document.createElement('div');d.innerHTML=html.trim();const el=d.firstChild;parent.appendChild(el);return el;}
+let __T=0;const __PH=new Map();
+function fl(id,k=1){let p=__PH.get(id);if(!p){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))|0;const r=mulberry(h);p=[r()*6.28,r()*6.28,r()*6.28,3.2+r()*2.4,3.8+r()*2.6];__PH.set(id,p);}
+  const t=__T;return [k*12*Math.sin(t*6.28/p[3]+p[0]),k*16*Math.sin(t*6.28/p[4]+p[1]),k*.5*Math.sin(t*6.28/(p[3]+1.3)+p[2])];}
+// set transform; o.f = float amount
+function set(el,o){let {x=0,y=0,z=0,s=1,sx=1,sy=1,r=0,rx=0,ry=0,op=1,b=0,f=0,br=1}=o;
+  if(f&&el.id){const q=fl(el.id,f);x+=q[0];y+=q[1];r+=q[2];}
+  el.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotate(${r.toFixed(3)}deg) scale(${(s*sx).toFixed(4)},${(s*sy).toFixed(4)})`;
+  el.style.opacity=op;let ff='';if(b>.05)ff+=`blur(${b.toFixed(2)}px)`;if(br!==1)ff+=` brightness(${br.toFixed(3)})`;el.style.filter=ff||'none';el.style.visibility=op<=.002?'hidden':'visible';}
+</script>
+<script src="bg.js"></script>
+<script src="assets/phone/quads.js"></script>
+<script src="scenes.js"></script>
+</body></html>

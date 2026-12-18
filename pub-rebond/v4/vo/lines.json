@@ -1,0 +1,134 @@
+[
+ {
+  "i": 0,
+  "t": 0.15,
+  "dur": 0.495,
+  "txt": "Stop."
+ },
+ {
+  "i": 1,
+  "t": 1.195,
+  "dur": 2.101,
+  "txt": "Je vous prouve un truc, en trente secondes."
+ },
+ {
+  "i": 2,
+  "t": 3.646,
+  "dur": 1.94,
+  "txt": "Vous scrollez. Vos clients aussi."
+ },
+ {
+  "i": 3,
+  "t": 5.886,
+  "dur": 1.862,
+  "txt": "Une photo posée ? Ils passent."
+ },
+ {
+  "i": 4,
+  "t": 7.948,
+  "dur": 1.204,
+  "txt": "Et ils achètent, ailleurs."
+ },
+ {
+  "i": 5,
+  "t": 9.602,
+  "dur": 2.164,
+  "txt": "Mais regardez : vous, vous êtes encore là."
+ },
+ {
+  "i": 6,
+  "t": 12.116,
+  "dur": 1.241,
+  "txt": "Notre œil suit ce qui bouge."
+ },
+ {
+  "i": 7,
+  "t": 13.507,
+  "dur": 1.146,
+  "txt": "Il ne peut pas s'en empêcher."
+ },
+ {
+  "i": 8,
+  "t": 15.152,
+  "dur": 0.635,
+  "txt": "Une boisson."
+ },
+ {
+  "i": 9,
+  "t": 16.788,
+  "dur": 0.58,
+  "txt": "Un parfum."
+ },
+ {
+  "i": 10,
+  "t": 18.367,
+  "dur": 0.486,
+  "txt": "Une appli."
+ },
+ {
+  "i": 11,
+  "t": 20.454,
+  "dur": 1.629,
+  "txt": "Maintenant, imaginez le vôtre."
+ },
+ {
+  "i": 12,
+  "t": 22.333,
+  "dur": 0.338,
+  "txt": "Ici."
+ },
+ {
+  "i": 13,
+  "t": 23.221,
+  "dur": 0.621,
+  "txt": "Qui tourne."
+ },
+ {
+  "i": 14,
+  "t": 24.192,
+  "dur": 0.606,
+  "txt": "Qui brille."
+ },
+ {
+  "i": 15,
+  "t": 25.148,
+  "dur": 0.658,
+  "txt": "Qui donne envie."
+ },
+ {
+  "i": 16,
+  "t": 26.506,
+  "dur": 1.109,
+  "txt": "Le client qui partait,"
+ },
+ {
+  "i": 17,
+  "t": 28.065,
+  "dur": 0.515,
+  "txt": "reste."
+ },
+ {
+  "i": 18,
+  "t": 30.75,
+  "dur": 1.982,
+  "txt": "Vous êtes resté trente et une secondes."
+ },
+ {
+  "i": 19,
+  "t": 33.082,
+  "dur": 0.574,
+  "txt": "Preuve faite."
+ },
+ {
+  "i": 20,
+  "t": 34.356,
+  "dur": 1.895,
+  "txt": "Envoyez-moi une photo de votre produit."
+ },
+ {
+  "i": 21,
+  "t": 36.75,
+  "dur": 0.806,
+  "txt": "Rebond Motion."
+ }
+]
