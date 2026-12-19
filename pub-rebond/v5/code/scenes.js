@@ -2,7 +2,7 @@
 // K = temps des mots (voix provisoire, Whisper). Recaler quand la vraie voix arrive.
 const K={scroll:.15,pub1:1.26,pub2:1.82,pub3:2.28,logo:3.02,promo:3.98,photo:4.86,resultat:5.92,personne:6.8,arrete:7.42,
  avouez:8.2,sauf:10.56,ici:10.92,accroche:11.78,avant:12.46,image:13.7,bouge:14.32,message:15.08,vous:16.36,
- et:17.04,pouce:17.6,arrete2:17.94,rebond:19.44,votre:20.48,pas:21.5,END:25.5};
+ et:17.04,pouce:17.6,arrete2:17.94,rebond:19.44,votre:20.48,pas:21.5,END:23.6};
 const BLUE='#3B5BFF',GREY='#72758E';
 const ST=$('stage');
 const WD=mk(ST,`<div id="wd" class="L" style="width:1080px;height:1920px;transform-origin:540px 960px"></div>`);
@@ -155,7 +155,7 @@ window.seek=function(t){__T=t;
   drawFrame(PERF,PERFF[Math.floor((t-a)*12)%60]);set(PERF,{s:.78*(first?.85+.15*q:lerp(1.15,1,q)),op:clamp(q*1.4),y:40+(first?(1-q)*-120:0),b:(1-clamp(q))*14,f:.6});set(HALO,{s:.8+.2*q+.04*Math.sin(t*3),op:clamp(q)*.9});}
  // P12 accroche
  const p12=t>=K.accroche&&t<K.image;vis(SMALL,p12);vis(HOOK,p12&&t>=K.avant-.05);
- if(p12){set(SMALL,{x:260,y:560+(1-ap(t-K.accroche,.42))*120,op:o3(seg(t,K.accroche,K.accroche+.2))});
+ if(p12){set(SMALL,{x:260,s:1.2,y:640+(1-ap(t-K.accroche,.42))*120,op:o3(seg(t,K.accroche,K.accroche+.2))});
   const lg=SMALL.querySelector('.bl'),e=i3(seg(t,K.avant,K.avant+.28));set(lg.parentNode,{y:-900*e,r:-8*e,b:18*e,op:1-seg(t,K.avant+.15,K.avant+.3)});
   const h=ap(t-K.avant,.36);set(HOOK,{op:h,b:(1-h)*14,s:lerp(.96,1,h),y:(1-h)*-30});}
  // P13 photo comes alive
@@ -181,14 +181,14 @@ window.seek=function(t){__T=t;
   if(t>=K.rebond&&t<K.rebond+1.1){const u=t-K.rebond;for(const c of [0,.42,.73,.96]){const d=Math.abs(u-c);if(c>0&&d<.06){const k=1-d/.06;sx=1+.22*k;sy=1-.2*k;}}}
   if(t>=K.rebond+1.1)s=lerp(1,.3,ap(t-K.rebond-1.1,.36));
   if(t>=K.ici-.5&&t<K.ici+.15)s=1-.6*seg(t,K.ici,K.ici+.15);
-  set(ORB,{x:P[0],y:P[1],s,sx,sy,op:t>=K.END-.5?1-seg(t,K.END-.5,K.END-.05):1});}
+  set(ORB,{x:P[0],y:P[1],s,sx,sy,op:1});}
  // logo + tagline + handle
  const lgOn=t>=K.rebond+.4;vis(LOGO,lgOn);
- if(lgOn){const a=ap(t-K.rebond-.4,.42);set($('lgR'),{y:(1-a)*60,op:a,b:(1-a)*14});const m=ap(t-K.rebond-.55,.42);set($('lgM'),{y:(1-m)*60,op:m,b:(1-m)*14});set(LOGO,{op:1-seg(t,K.END-.5,K.END-.05)});}
- vis(TAG,t>=K.votre);if(t>=K.votre){const a=ap(t-K.votre,.4),b=ap(t-K.pas,.4);set($('tg1'),{op:a,y:(1-a)*30,b:(1-a)*12});set($('tg2'),{op:b,y:(1-b)*30,b:(1-b)*12});set(TAG,{op:1-seg(t,K.END-.5,K.END-.05)});}
- const hs=K.pas+1.0;vis(HANDLE,t>=hs);
- if(t>=hs){const hp=ap(t-hs,.4);const s='Écrivez-moi · @rebondmotion';const n=Math.floor(s.length*seg(t,hs+.3,hs+1.4));
-  $('hT').textContent=s.slice(0,Math.max(1,n));const w=HANDLE.offsetWidth||600;set(HANDLE,{x:540-w/2,s:.8+.2*hp,op:clamp(hp*2)*(1-seg(t,K.END-.5,K.END-.05))});}
+ if(lgOn){const a=ap(t-K.rebond-.4,.42);set($('lgR'),{y:(1-a)*60,op:a,b:(1-a)*14});const m=ap(t-K.rebond-.55,.42);set($('lgM'),{y:(1-m)*60,op:m,b:(1-m)*14});}
+ vis(TAG,t>=K.votre);if(t>=K.votre){const a=ap(t-K.votre,.4),b=ap(t-K.pas,.4);set($('tg1'),{op:a,y:(1-a)*30,b:(1-a)*12});set($('tg2'),{op:b,y:(1-b)*30,b:(1-b)*12});}
+ const hs=K.pas+.35;vis(HANDLE,t>=hs);
+ if(t>=hs){const hp=ap(t-hs,.4);const s='Écrivez-moi · @rebondmotion';const n=Math.floor(s.length*seg(t,hs+.12,hs+.75));
+  $('hT').textContent=s.slice(0,Math.max(1,n));const w=HANDLE.offsetWidth||600;set(HANDLE,{x:540-w/2,s:.8+.2*hp,op:clamp(hp*2)});}
  // global micro push: nothing stays still
  set(WD,{s:1+.006*Math.sin(t*.9)});
 };
