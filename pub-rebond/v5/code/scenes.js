@@ -69,7 +69,7 @@ const MSG=mk(WD,`<div id="msg" class="L" style="left:0;top:700px;width:1080px;te
  <div id="vous" style="font:800 260px Inter;letter-spacing:-.05em;color:${BLUE};text-shadow:0 0 60px rgba(59,91,255,.5);margin-top:40px;transform-origin:50% 60%">Vous</div></div>`);
 // P15 feed with the good ad, the thumb stops
 const FEED2=mk(WD,`<div id="feed2" class="L" style="width:1080px;height:1920px"></div>`);
-const GOODIDX=4;for(let i=0;i<7;i++){if(i===GOODIDX){mk(FEED2,`<div id="good" class="L" style="left:110px;top:${370+i*FPITCH}px;width:860px;height:1180px;border-radius:18px;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,#1d2a7a,#070a24);box-shadow:0 0 0 3px rgba(120,150,255,.6),0 30px 90px rgba(59,91,255,.45)">
+const FLICKV=20000,GOODIDX=4;for(let i=0;i<7;i++){if(i===GOODIDX){mk(FEED2,`<div id="good" class="L" style="left:110px;top:${370+i*FPITCH}px;width:860px;height:1180px;border-radius:18px;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,#1d2a7a,#070a24);box-shadow:0 0 0 3px rgba(120,150,255,.6),0 30px 90px rgba(59,91,255,.45)">
   <canvas id="gperf" width="860" height="1180" style="position:absolute;left:0;top:0"></canvas>
   <div style="position:absolute;left:0;top:70px;width:100%;text-align:center;font:800 70px Inter;letter-spacing:-.03em;color:#fff">NOCTURNE</div>
   <div style="position:absolute;left:0;top:1060px;width:100%;text-align:center;font:600 34px Inter;color:#aab6ff">La nuit vous va bien.</div></div>`);}
@@ -100,8 +100,13 @@ const CAPEL=CAPS.map((c,i)=>mk(ST,`<div id="cap${i}" class="L" style="left:0;top
 function capFx(i,t){const [t0,t1,,mode]=CAPS[i],el=CAPEL[i],w=$('cw'+i);
  if(t<t0-.02||t>t1){vis(el,0);return;}vis(el,1);
  if(mode==='caps'){const p=seg(t,t0,t0+.1);set(w,{s:lerp(1.12,1,o3(p)),op:1});return;}
- const q=o4(seg(t,t0,t0+.3)),z=seg(t,t1-.18,t1);set(w,{y:(1-q)*36-24*z,op:q*(1-z),b:(1-q)*14+12*z,s:lerp(.96,1,q)});}
+ const q=ap(t-t0,.38),z=seg(t,t1-.18,t1);set(w,{y:(1-q)*36-24*z,op:q*(1-z),b:(1-q)*14+12*z,s:lerp(.96,1,q)});}
 // ---------------------------------------------------------------- helpers
+// apple springs: disp(dt,x0,v0,r,z) = remaining displacement; ap = 0->1 progress from rest
+function disp(dt,x0,v0,r,z){if(dt<=0)return x0;const w=2*Math.PI/r;
+ if(z>=1)return Math.exp(-w*dt)*(x0+(v0+w*x0)*dt);const wd=w*Math.sqrt(1-z*z);
+ return Math.exp(-z*w*dt)*(x0*Math.cos(wd*dt)+(v0+z*w*x0)/wd*Math.sin(wd*dt));}
+function ap(dt,r=.4,z=1){return dt<=0?0:1-disp(dt,1,0,r,z);}
 function vis(el,on){el.style.display=on?'':'none';}
 function feedY(t,t0,t1,stopIdx){// fast scroll that brakes on card stopIdx
  const p=seg(t,t0,t1),end=-(stopIdx*FPITCH)+0;return lerp(1600,end,o4(p));}
@@ -111,9 +116,9 @@ let _ld=null;function logoDot(){if(_ld)return _ld;const L=LOGO,d=L.style.display
 function orbPos(t){
  if(t>=K.ici-.5&&t<K.ici+.15)return [540,lerp(-150,1000,i2(seg(t,K.ici-.5,K.ici)))];
  if(t>=K.arrete2+.55&&t<K.rebond){return [540,960];}
- if(t>=K.rebond){const u=t-K.rebond;const hops=[[0,.42,240],[.42,.74,120],[.74,.96,50],[.96,1.1,14]];let y=1180;
+ if(t>=K.rebond){const u=t-K.rebond;const hops=[[0,.42,240],[.42,.73,131],[.73,.96,72],[.96,1.1,24]];let y=1180;
    for(const[h0,h1,amp]of hops){if(u>=h0&&u<h1){const p=(u-h0)/(h1-h0);y=1180-amp*4*p*(1-p);}}
-   const D=logoDot();const x=lerp(540,D[0],o3(seg(u,0,1.1)));return [x,u>1.1?lerp(1180,D[1],o4(seg(u,1.1,1.5))):(u<0?960:lerp(960,y,o3(seg(u,0,.15))))];}
+   const D=logoDot();const x=lerp(540,D[0],seg(u,0,1.1));return [x,u>1.1?lerp(1180,D[1],ap(u-1.1,.36)):(u<0?960:lerp(960,y,o3(seg(u,0,.15))))];}
  return null;}
 // ---------------------------------------------------------------- seek
 window.seek=function(t){__T=t;
@@ -146,24 +151,24 @@ window.seek=function(t){__T=t;
  if(wvOn){let d='';for(let x=-20;x<=1100;x+=20){const y=1700+38*Math.sin(x/170+t*1.6)+22*Math.sin(x/90-t*2.3);d+=(x<0?'M':'L')+x+' '+y.toFixed(1)+' ';}$('wv1').setAttribute('d',d);$('wv2').setAttribute('d',d);set(WAVE,{op:o3(seg(t,K.ici,K.ici+.5))});}
  // perfume: after the shatter, then again in P13 (photo -> perfume)
  const pOn=(t>=K.ici&&t<K.accroche-.05)||(t>=K.bouge-.25&&t<K.message);vis(PERF,pOn);vis(HALO,pOn);
- if(pOn){const a=t<K.accroche?K.ici:K.bouge-.25;const q=spr(seg(t,a,a+.9),1.6,.55);
-  drawFrame(PERF,PERFF[Math.floor((t-a)*12)%60]);set(PERF,{s:.78*(.85+.15*q),op:clamp(q*1.4),y:40,b:(1-clamp(q))*14,f:.6});set(HALO,{s:.8+.2*q+.04*Math.sin(t*3),op:clamp(q)*.9});}
+ if(pOn){const a=t<K.accroche?K.ici:K.bouge-.25;const first=t<K.accroche,q=first?ap(t-a,.5,.78):ap(t-a,.42,1);
+  drawFrame(PERF,PERFF[Math.floor((t-a)*12)%60]);set(PERF,{s:.78*(first?.85+.15*q:lerp(1.15,1,q)),op:clamp(q*1.4),y:40+(first?(1-q)*-120:0),b:(1-clamp(q))*14,f:.6});set(HALO,{s:.8+.2*q+.04*Math.sin(t*3),op:clamp(q)*.9});}
  // P12 accroche
  const p12=t>=K.accroche&&t<K.image;vis(SMALL,p12);vis(HOOK,p12&&t>=K.avant-.05);
- if(p12){set(SMALL,{x:260,y:560+(1-o4(seg(t,K.accroche,K.accroche+.35)))*120,op:o3(seg(t,K.accroche,K.accroche+.2))});
+ if(p12){set(SMALL,{x:260,y:560+(1-ap(t-K.accroche,.42))*120,op:o3(seg(t,K.accroche,K.accroche+.2))});
   const lg=SMALL.querySelector('.bl'),e=i3(seg(t,K.avant,K.avant+.28));set(lg.parentNode,{y:-900*e,r:-8*e,b:18*e,op:1-seg(t,K.avant+.15,K.avant+.3)});
-  const h=o4(seg(t,K.avant,K.avant+.32));set(HOOK,{op:h,b:(1-h)*14,s:lerp(.96,1,h),y:(1-h)*-30});}
+  const h=ap(t-K.avant,.36);set(HOOK,{op:h,b:(1-h)*14,s:lerp(.96,1,h),y:(1-h)*-30});}
  // P13 photo comes alive
  const p13=t>=K.image&&t<K.bouge+.1;vis(PHOTO,p13);
- if(p13){const q=o4(seg(t,K.image,K.image+.3)),m=seg(t,K.bouge-.25,K.bouge+.1);set(PHOTO,{op:q*(1-m),s:lerp(.94,1,q)*(1+.15*m),b:14*m,y:(1-q)*60});PHOTO.style.filter+=' saturate(.3)';}
+ if(p13){const q=ap(t-K.image,.42),m=i2(seg(t,K.bouge-.25,K.bouge+.1));set(PHOTO,{op:q*(1-m),s:lerp(.94,1,q)*(1+.15*m),b:14*m,y:(1-q)*60});PHOTO.style.filter+=' saturate(.3)';}
  // P14 message
  const p14=t>=K.message&&t<K.et;vis(MSG,p14);
- if(p14){const q=o4(seg(t,K.message,K.message+.3));set($('nous'),{op:q*(1-.55*seg(t,K.vous-.1,K.vous+.2)),y:(1-q)*30,b:(1-q)*12});
+ if(p14){const q=ap(t-K.message,.4);set($('nous'),{op:q*(1-.55*seg(t,K.vous-.1,K.vous+.2)),y:(1-q)*30,b:(1-q)*12});
   set($('strike'),{sx:o3(seg(t,K.message+.75,K.message+1.05)),op:seg(t,K.message+.74,K.message+.76)});
-  const v=seg(t,K.vous,K.vous+.45);set($('vous'),{s:t<K.vous?0.001:spr(v,2.2,.45)*1,op:t<K.vous?0:1,b:(1-o4(v))*10});}
+  const v=seg(t,K.vous,K.vous+.45);const vq=ap(t-K.vous,.42,.72);set($('vous'),{s:lerp(.6,1,vq),op:t<K.vous?0:clamp((t-K.vous)/.08),b:(1-clamp(vq))*10});}
  // P15 feed with the good ad, brakes on it
  const p15=t>=K.et&&t<K.arrete2+.55;vis(FEED2,p15);vis(TOPSH,p15);vis(TOUCH,p15&&t<K.arrete2+.4);
- if(p15){const p=seg(t,K.et,K.arrete2),yy=lerp(2200,-GOODIDX*FPITCH,1-Math.pow(1-p,5));const sh=t>K.arrete2?Math.sin((t-K.arrete2)*60)*4*(1-seg(t,K.arrete2,K.arrete2+.25)):0;
+ if(p15){const p=seg(t,K.et,K.arrete2),yy=-GOODIDX*FPITCH+disp(t-K.et,2200+GOODIDX*FPITCH,-FLICKV,.62,.84);const sh=0;
   set(FEED2,{y:yy+sh,b:Math.max(0,16*(1-o4(p))-.5)});drawFrame($('gperf'),PERFF[Math.floor(t*12)%60],{x:-110,y:-160,w:1080,h:1500});
   const tp=seg(t,K.et,K.et+.2);set(TOUCH,{y:-140*o2(seg(t,K.et,K.arrete2))+0,op:.9*tp*(1-seg(t,K.arrete2+.2,K.arrete2+.4)),s:t>K.arrete2?1-.15*seg(t,K.arrete2,K.arrete2+.1):1});}
  // black silence
@@ -173,15 +178,16 @@ window.seek=function(t){__T=t;
  // orb
  const P=orbPos(t);vis(ORB,!!P&&t<K.END);
  if(P){let s=1,sx=1,sy=1;if(t>=K.arrete2+.55&&t<K.rebond)s=.7+.3*o3(seg(t,K.arrete2+.55,K.arrete2+.9))+.08*Math.sin(Math.PI*seg(t,K.arrete2+1,K.rebond-.1));
-  if(t>=K.rebond+1.1)s=lerp(1,.3,o4(seg(t,K.rebond+1.1,K.rebond+1.5)));
+  if(t>=K.rebond&&t<K.rebond+1.1){const u=t-K.rebond;for(const c of [0,.42,.73,.96]){const d=Math.abs(u-c);if(c>0&&d<.06){const k=1-d/.06;sx=1+.22*k;sy=1-.2*k;}}}
+  if(t>=K.rebond+1.1)s=lerp(1,.3,ap(t-K.rebond-1.1,.36));
   if(t>=K.ici-.5&&t<K.ici+.15)s=1-.6*seg(t,K.ici,K.ici+.15);
   set(ORB,{x:P[0],y:P[1],s,sx,sy,op:t>=K.END-.5?1-seg(t,K.END-.5,K.END-.05):1});}
  // logo + tagline + handle
  const lgOn=t>=K.rebond+.4;vis(LOGO,lgOn);
- if(lgOn){const a=o4(seg(t,K.rebond+.4,K.rebond+.8));set($('lgR'),{y:(1-a)*60,op:a,b:(1-a)*14});const m=o4(seg(t,K.rebond+.55,K.rebond+.95));set($('lgM'),{y:(1-m)*60,op:m,b:(1-m)*14});set(LOGO,{op:1-seg(t,K.END-.5,K.END-.05)});}
- vis(TAG,t>=K.votre);if(t>=K.votre){const a=o4(seg(t,K.votre,K.votre+.35)),b=o4(seg(t,K.pas,K.pas+.35));set($('tg1'),{op:a,y:(1-a)*30,b:(1-a)*12});set($('tg2'),{op:b,y:(1-b)*30,b:(1-b)*12});set(TAG,{op:1-seg(t,K.END-.5,K.END-.05)});}
+ if(lgOn){const a=ap(t-K.rebond-.4,.42);set($('lgR'),{y:(1-a)*60,op:a,b:(1-a)*14});const m=ap(t-K.rebond-.55,.42);set($('lgM'),{y:(1-m)*60,op:m,b:(1-m)*14});set(LOGO,{op:1-seg(t,K.END-.5,K.END-.05)});}
+ vis(TAG,t>=K.votre);if(t>=K.votre){const a=ap(t-K.votre,.4),b=ap(t-K.pas,.4);set($('tg1'),{op:a,y:(1-a)*30,b:(1-a)*12});set($('tg2'),{op:b,y:(1-b)*30,b:(1-b)*12});set(TAG,{op:1-seg(t,K.END-.5,K.END-.05)});}
  const hs=K.pas+1.0;vis(HANDLE,t>=hs);
- if(t>=hs){const hp=spr(seg(t,hs,hs+.5),2,.55);const s='Écrivez-moi · @rebondmotion';const n=Math.floor(s.length*seg(t,hs+.3,hs+1.4));
+ if(t>=hs){const hp=ap(t-hs,.4);const s='Écrivez-moi · @rebondmotion';const n=Math.floor(s.length*seg(t,hs+.3,hs+1.4));
   $('hT').textContent=s.slice(0,Math.max(1,n));const w=HANDLE.offsetWidth||600;set(HANDLE,{x:540-w/2,s:.8+.2*hp,op:clamp(hp*2)*(1-seg(t,K.END-.5,K.END-.05))});}
  // global micro push: nothing stays still
  set(WD,{s:1+.006*Math.sin(t*.9)});
