@@ -1,0 +1,113 @@
+# Réglages du bot Vinted. Copie ce fichier en config.yaml et modifie-le.
+#
+# Les prix de revente viennent du rapport « Vêtements qui se vendent sur Vinted ».
+# Ce sont des ORDRES DE GRANDEUR (blogs de revendeurs) : ajuste-les avec les prix
+# des articles vraiment VENDUS que tu observes sur Vinted.
+
+general:
+  # Temps d'attente entre deux tours de recherche (en secondes). Ne descends pas
+  # sous 180 : aller trop vite fait bloquer l'accès.
+  intervalle_secondes: 300
+  # Pause entre deux recherches d'un même tour (en secondes).
+  pause_entre_recherches: 8
+  # Frais d'envoi estimés que tu paies en tant qu'acheteur (en euros).
+  frais_port_estimes: 4.0
+  # Etats acceptés par défaut (les vêtements « propres »).
+  etats_acceptes:
+    - Neuf avec étiquette
+    - Neuf sans étiquette
+    - Très bon état
+  # Mots qui font rejeter une annonce (contrefaçons, articles abîmés).
+  mots_interdits:
+    - replica
+    - réplique
+    - copie
+    - inspired
+    - inspiré
+    - "1:1"
+    - fake
+    - taché
+    - tache
+    - trou
+    - troué
+    - abîmé
+    - déchiré
+  # Fichier où le bot retient les annonces déjà vues et tes décisions.
+  base_de_donnees: vinted_bot.db
+
+recherches:
+  # --- Sneakers (prix de revente : estimations, aucun chiffre fiable trouvé) ---
+  - nom: New Balance 574
+    mots_cles: new balance 574
+    marque: New Balance
+    prix_max: 30
+    revente_estimee: 45
+    marge_min: 12
+    prix_suspect_sous: 8
+
+  - nom: Nike Air Force 1
+    mots_cles: nike air force 1
+    marque: Nike
+    prix_max: 30
+    revente_estimee: 45
+    marge_min: 12
+    prix_suspect_sous: 8
+
+  - nom: Adidas Samba
+    mots_cles: adidas samba
+    marque: adidas
+    prix_max: 35
+    revente_estimee: 55
+    marge_min: 12
+    prix_suspect_sous: 10
+
+  # --- Streetwear / vintage ---
+  - nom: Polo Ralph Lauren
+    mots_cles: polo ralph lauren
+    marque: Ralph Lauren
+    prix_max: 8
+    revente_estimee: 20
+    marge_min: 7
+    prix_suspect_sous: 2
+
+  - nom: Carhartt
+    mots_cles: carhartt veste
+    marque: Carhartt
+    prix_max: 20
+    revente_estimee: 40
+    marge_min: 12
+    prix_suspect_sous: 5
+
+  - nom: Stüssy
+    mots_cles: stussy
+    marque: Stüssy
+    prix_max: 15
+    revente_estimee: 35
+    marge_min: 10
+    prix_suspect_sous: 4
+
+  # --- Outdoor (beaucoup de contrefaçons : prix suspect élevé) ---
+  - nom: Arc'teryx
+    mots_cles: arcteryx veste
+    marque: Arc'teryx
+    prix_max: 120
+    revente_estimee: 220
+    marge_min: 50
+    prix_suspect_sous: 60
+
+  - nom: Salomon XT-6
+    mots_cles: salomon xt-6
+    marque: Salomon
+    prix_max: 50
+    revente_estimee: 90
+    marge_min: 20
+    prix_suspect_sous: 30
+
+  # --- Doudounes (à stocker pour l'automne) ---
+  - nom: Doudoune The North Face
+    mots_cles: doudoune the north face
+    marque: The North Face
+    prix_max: 40
+    revente_estimee: 80
+    marge_min: 20
+    prix_suspect_sous: 10
