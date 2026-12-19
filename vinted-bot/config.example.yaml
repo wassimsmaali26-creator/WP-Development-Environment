@@ -32,6 +32,23 @@ general:
     - troué
     - abîmé
     - déchiré
+    - à réparer
+    - a réparer
+    - manque
+    # Défauts écrits dans d'autres langues (Vinted mélange les pays)
+    - da sistemare
+    - manca
+    - difetto
+    - macchia
+    - buco
+    - defekt
+    - fleck
+    - loch
+    - mancha
+    - agujero
+    - roto
+  # Ignorer les vendeurs professionnels (ils vendent déjà au prix du marché).
+  ignorer_vendeurs_pro: true
   # Fichier où le bot retient les annonces déjà vues et tes décisions.
   base_de_donnees: vinted_bot.db
 

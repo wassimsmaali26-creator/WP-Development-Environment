@@ -30,6 +30,7 @@ class Config:
     etats_acceptes: list[str] = field(default_factory=list)
     mots_interdits: list[str] = field(default_factory=list)
     base_de_donnees: str = "vinted_bot.db"
+    ignorer_vendeurs_pro: bool = True
     telegram_token: str = ""
     telegram_chat_id: str = ""
     webhook_url: str = ""
@@ -63,6 +64,7 @@ def charger_config(chemin: Path) -> Config:
         etats_acceptes=list(general.get("etats_acceptes", [])),
         mots_interdits=[m.lower() for m in general.get("mots_interdits", [])],
         base_de_donnees=str(general.get("base_de_donnees", "vinted_bot.db")),
+        ignorer_vendeurs_pro=bool(general.get("ignorer_vendeurs_pro", True)),
         telegram_token=os.environ.get("TELEGRAM_BOT_TOKEN", ""),
         telegram_chat_id=os.environ.get("TELEGRAM_CHAT_ID", ""),
         webhook_url=os.environ.get("WEBHOOK_URL", ""),

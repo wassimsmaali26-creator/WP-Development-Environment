@@ -20,7 +20,7 @@ from .config import Config, charger_config, charger_env
 from .notify import Telegram, envoyer_webhook, texte_alerte
 from .scoring import evaluer
 from .storage import Memoire
-from .vinted import ClientVinted
+from .vinted import ClientVinted, SiteChange
 
 log = logging.getLogger("vinted_bot")
 DOSSIER = Path(__file__).resolve().parent.parent
@@ -47,8 +47,17 @@ def un_tour(config: Config, client: ClientVinted, memoire: Memoire, telegram: Te
             time.sleep(config.pause_entre_recherches + random.uniform(0, 3))
         try:
             annonces = client.chercher(recherche.mots_cles, recherche.prix_max)
-        except requests.RequestException as err:
+        except (requests.RequestException, SiteChange, ValueError) as err:
             log.warning("Recherche « %s » impossible : %s", recherche.nom, err)
+            continue
+        cle_init = f"initialisee:{recherche.nom}"
+        if not essai and memoire.lire(cle_init) != "oui":
+            # Premier passage : on mémorise ce qui est déjà en ligne sans l'envoyer,
+            # pour ne recevoir ensuite que les NOUVELLES annonces.
+            for annonce in annonces:
+                memoire.marquer_vue(annonce.id)
+            memoire.ecrire(cle_init, "oui")
+            log.info("Recherche « %s » initialisée (%d annonces mémorisées).", recherche.nom, len(annonces))
             continue
         for annonce in annonces:
             if memoire.deja_vue(annonce.id):

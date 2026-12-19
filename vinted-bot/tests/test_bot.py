@@ -97,3 +97,80 @@ def test_config_exemple_valide():
     assert len(cfg.recherches) >= 9
     for r in cfg.recherches:
         assert r.revente_estimee > r.prix_max
+
+
+def test_mot_entier_seulement():
+    cfg = Config(recherches=[], etats_acceptes=[], mots_interdits=["trou", "tache"])
+    assert raison_de_rejet(item(title="Veste Carhartt capuche détachable"), CARHARTT, cfg) is None
+    assert raison_de_rejet(item(title="Carhartt + trousse offerte"), CARHARTT, cfg) is None
+    assert "trou" in raison_de_rejet(item(title="Carhartt petit trou manche"), CARHARTT, cfg)
+
+
+PAGE = (
+    "<html><script>self.__next_f.push([1,"
+    + __import__("json").dumps(
+        'xx"items":{"items":[{"id":42,"productItem":{"id":42,"title":"Veste Carhartt Detroit",'
+        '"url":"/items/42-veste","price":{"amount":"15.00","currencyCode":"EUR"},'
+        '"totalItemPrice":{"amount":"16.45","currencyCode":"EUR"},'
+        '"user":{"isBusiness":false},"photos":[{"url":"https://img/42.webp"}],'
+        '"itemBox":{"firstLine":"Carhartt","secondLine":"L · Très bon état",'
+        '"accessibilityLabel":"Veste Carhartt Detroit, marque: Carhartt, état: Très bon état, taille: L, 15.00 €"}}}]},"suite":1'
+    )
+    + "])</script></html>"
+)
+
+
+def test_lecture_page_catalogue_actuelle():
+    from vinted_bot.vinted import extraire_items
+
+    items = extraire_items(PAGE)
+    a = lire_annonce(items[0])
+    assert (a.id, a.prix, a.prix_total) == (42, 15.0, 16.45)
+    assert (a.marque, a.taille, a.etat) == ("Carhartt", "L", "Très bon état")
+    assert a.url == "https://www.vinted.fr/items/42-veste"
+    assert a.photo == "https://img/42.webp" and a.vendeur_pro is False
+    assert evaluer(a, CARHARTT, config_test()) is not None
+
+
+def test_page_sans_annonces():
+    import pytest
+    from vinted_bot.vinted import SiteChange, extraire_items
+
+    with pytest.raises(SiteChange):
+        extraire_items("<html>rien</html>")
+
+
+def test_vendeur_pro_ignore():
+    cfg = config_test()
+    pro = item()
+    pro.vendeur_pro = True
+    assert raison_de_rejet(pro, CARHARTT, cfg) == "vendeur professionnel"
+
+
+def test_premier_tour_n_envoie_rien_puis_seulement_les_nouvelles(tmp_path):
+    from vinted_bot.main import un_tour
+
+    class FauxClient:
+        def __init__(self):
+            self.lots = [[item(id=1)], [item(id=1), item(id=2)]]
+
+        def chercher(self, mots_cles, prix_max):
+            return self.lots.pop(0)
+
+    class FauxTelegram:
+        def __init__(self):
+            self.envoyees = []
+
+        def envoyer_affaire(self, affaire):
+            self.envoyees.append(affaire.annonce.id)
+
+        def lire_clics(self, decalage):
+            return [], decalage
+
+    cfg = config_test()
+    cfg.recherches = [CARHARTT]
+    memoire = Memoire(str(tmp_path / "t.db"))
+    client, tg = FauxClient(), FauxTelegram()
+    assert un_tour(cfg, client, memoire, tg, essai=False) == 0
+    assert un_tour(cfg, client, memoire, tg, essai=False) == 1
+    assert tg.envoyees == [2]

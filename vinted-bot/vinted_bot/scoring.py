@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from .config import Config, Recherche
@@ -31,6 +32,8 @@ def cout_achat(annonce: Annonce, frais_port: float) -> float:
 
 def raison_de_rejet(annonce: Annonce, recherche: Recherche, config: Config) -> str | None:
     """Renvoie pourquoi l'annonce est rejetée, ou None si elle est retenue."""
+    if config.ignorer_vendeurs_pro and annonce.vendeur_pro:
+        return "vendeur professionnel"
     if recherche.marque.lower() not in annonce.marque.lower():
         return f"marque différente ({annonce.marque or 'aucune'})"
     etats = recherche.etats or config.etats_acceptes
@@ -38,7 +41,8 @@ def raison_de_rejet(annonce: Annonce, recherche: Recherche, config: Config) -> s
         return f"état « {annonce.etat} » non accepté"
     titre = annonce.titre.lower()
     for mot in config.mots_interdits:
-        if mot in titre:
+        # Mot entier seulement : « trou » ne doit pas rejeter « trousse ».
+        if re.search(rf"(?<!\w){re.escape(mot)}(?!\w)", titre):
             return f"mot interdit « {mot} »"
     if annonce.prix > recherche.prix_max:
         return "trop cher"
