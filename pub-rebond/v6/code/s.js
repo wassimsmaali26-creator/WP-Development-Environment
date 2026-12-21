@@ -171,18 +171,18 @@ window.seek=t=>{
  // F
  const inG=io(sg(t,SH-.02,SH+.42));
  if(show(Fz,t>=9.6&&t<Cut-.05)){Fz.style.opacity=sg(t,9.6,9.68);drift(aF,t);Fg.style.opacity=lp(.0,1,Math.max(.28*sg(t,9.7,10.4),sg(t,P-.02,P+.06)));
-  const pres=sg(t,P,P+.5);giant.style.opacity=o3(sg(t,P,P+.25));giant.style.transform=`translateX(${lp(300,-1500,sg(t,P,P+3.4))-500*o5(sg(t,P,P+.6))}px)`;
+  const pres=sg(t,P,P+.5);giant.style.opacity=0;giant.style.transform=`translateX(${lp(300,-1500,sg(t,P,P+3.4))-500*o5(sg(t,P,P+.6))}px)`;
   const ex=i3(sg(t,P-.12,P+.06));f1.at(t,[10.30],{ox:-1200*i3(sg(t,10.62,10.8))});f2.at(t,[10.79,10.95],{oy:-700*ex});f3.at(t,[11.37,11.47,11.56],{oy:-900*ex});
   const g=Fc.getContext('2d');g.clearRect(0,0,1080,1920);if(t<P+.1){const c=sg(t,10,P);for(let k=0;k<9;k++){const sp=1.6+k*.23,a0=t*sp*(1+2.2*c*c)*2+k*.9,rr=lp(560+k*28,150+k*20,i2(c)),el=.34+.07*(k%4);g.save();g.translate(540,1080);g.rotate(k*.7);for(let j=0;j<18;j++){g.beginPath();g.ellipse(0,0,rr,rr*el,0,a0-j*.05,a0-j*.05-.055,true);g.strokeStyle=k%3?'#7f97ff':'#fff';g.globalAlpha=(1-j/18)*sg(t,9.9,10.4)*(.35+.65*c);g.lineWidth=7*(1-j/22);g.stroke();}g.restore();}g.globalAlpha=1;}
   const q=Fpc.getContext('2d');q.clearRect(0,0,1080,1920);if(t>=P){const k=spr(t-P,2.2,.55),s=lp(.35,1.72,k)*(1+.045*(t-P)),fr=lp(0,44,o3(sg(t,P,P+1.2)))+10*sg(t,P+.7,P+3.2);q.globalAlpha=cl((t-P)*16);pf(q,1080,1920,fr,s,540,lp(1040,930,cl(k,0,1.1)),false);q.globalAlpha=1;
     // reflet au sol
     const sw=sg(t,P+.25,P+1.0);if(sw>0&&sw<1){q.globalCompositeOperation='source-atop';const gx=lp(-200,1300,io3(sw));const G=q.createLinearGradient(gx-160,0,gx+160,120);G.addColorStop(0,'rgba(255,255,255,0)');G.addColorStop(.5,'rgba(255,255,255,.55)');G.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=G;q.fillRect(0,0,1080,1920);q.globalCompositeOperation='source-over';}}
   // le plan entier rétrécit en carte
-  if(inG>0){const s=lp(1,.42,inG),up=0;const ex2=i3(sg(t,Cut-.42,Cut-.12));Fz.style.transform=`translate(${540-540*s+ex2*0}px,${lp(0,960-960*s+30,inG)}px) rotate(${-5*Math.sin(inG*3.14)}deg) scale(${s*(1-.6*ex2)},${s*(1-.6*ex2)})`;Fz.style.transformOrigin='0 0';Fz.style.clipPath=`inset(${lp(0,380,inG)}px ${lp(0,70,inG)}px ${lp(0,380,inG)}px ${lp(0,70,inG)}px round ${lp(0,100,inG)}px)`;if(ex2>0){const S=s*(1-.6*ex2);Fz.style.transform=`translate(${540-540*S}px,${990-960*S}px) scale(${S})`;Fz.style.opacity=1-ex2;}}else{Fz.style.transform='none';Fz.style.clipPath='none';}}
+  if(inG>0){const s=lp(1,.37,inG),up=0;const ex2=i3(sg(t,Cut-.42,Cut-.12));Fz.style.transform=`translate(${540-540*s+ex2*0}px,${lp(0,960-960*s+30,inG)}px) rotate(${-5*Math.sin(inG*3.14)}deg) scale(${s*(1-.6*ex2)},${s*(1-.6*ex2)})`;Fz.style.transformOrigin='0 0';Fz.style.clipPath=`inset(${lp(0,200,inG)}px ${lp(0,70,inG)}px ${lp(0,200,inG)}px ${lp(0,70,inG)}px round ${lp(0,100,inG)}px)`;if(ex2>0){const S=s*(1-.6*ex2);Fz.style.transform=`translate(${540-540*S}px,${990-960*S}px) scale(${S})`;Fz.style.opacity=1-ex2;}}else{Fz.style.transform='none';Fz.style.clipPath='none';}}
  // G
  if(show(G,t>=SH-.02&&t<Hh+.5)){const out=i3(sg(t,Cut-.42,Cut-.12));
   g1.at(t,[13.95,14.08],{oy:-900*out});
-  G3.forEach((e,i)=>{const d=t-13.62-i*.12,k=spr(d,2.1,.6);const X=[-330,330,0][i],Y=[-60,-20,500][i];set(e,{x:X*k+(1-k)*0,y:lp(900,Y+18*Math.sin(t*2+i),k)+0,r:[-9,8,-3][i]*k,ry:(1-cl(k))*-60,s:.86*(1-.6*out),op:cl(d*10)*(1-out)});e.style.zIndex=i==2?3:0;});
+  G3.forEach((e,i)=>{const d=t-13.42-i*.12,k=spr(d,2.1,.6);const X=[-330,330,0][i],Y=[-60,-20,540][i];set(e,{x:X*k+(1-k)*0,y:lp(900,Y+18*Math.sin(t*2+i),k)+0,r:[-9,8,-3][i]*k,ry:(1-cl(k))*-60,s:.86*(1-.6*out),op:cl(d*10)*(1-out)});e.style.zIndex=i==2?3:0;});
   // coupe
   const ci=o5(sg(t,Cut-.36,Cut-.02)),cs=sg(t,Cut,Cut+.02),dd=t-Cut,sep=spr(dd,2.4,.6),co=i3(sg(t,An-.34,An-.08)),on=t>Cut-.36&&t<An;
   strip.forEach((e,k)=>{if(!show(e,on))return;const g=k?1:-1;const fall=k?i2(sg(t,Cut+.3,An))*1500:0;e.style.transformOrigin='540px 190px';e.style.transform=`translate(${lp(1200,0,ci)+(dd>0?g*46*sep:0)-(k?0:co*1200)}px,${(dd>0?g*22*sep:0)+fall}px) rotate(${dd>0?g*4.5*sep+(k?fall*.02:0):0}deg)`;});

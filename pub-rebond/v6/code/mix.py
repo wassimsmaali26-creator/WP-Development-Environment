@@ -22,7 +22,7 @@ c(8.05,'swish-soft',-10);c(8.45,'swish-medium',-9);c(9.45,'whoosh-slow-medium',-
 c(10.3,'pop-medium-in',-10);c(10.79,'whoosh-fast-soft',-9);c(11.4,'pop-small-in',-11);c(P,'riser-2s-strong',-7)
 c(P,'boom-hit-strong',-1);c(P,'bass-sub-drop-medium',-5);c(P+.02,'shimmer-long-sparkle',-9);c(P+.6,'whoosh-slow-soft',-9)
 c(b(27)+.18,'whoosh-medium-medium',-5)
-for j in range(3): c(13.72+j*.12,'foley-card-slide',-5,1+.06*j);c(13.8+j*.12,'pop-small-in',-12,1+.1*j)
+for j in range(3): c(13.52+j*.12,'foley-card-slide',-5,1+.06*j);c(13.6+j*.12,'pop-small-in',-12,1+.1*j)
 c(Cut-.26,'whoosh-fast-medium',-6);c(Cut,'props-scissors',-3);c(Cut,'impact-light-hard',-6);c(Cut+.4,'faller-1s-soft',-14)
 for j in range(7): c(b(34)-.08+j*.04,'pop-small-bubble',-13,.85+.08*j)
 c(b(34)+.4,'move-spring',-8);c(b(35.45),'whoosh-fast-medium',-7)
