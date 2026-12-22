@@ -389,6 +389,31 @@ for x in MEAT.node_tree.nodes:
             if max(c[:3])<.9:e.color=(c[0]*1.18,c[1]*.98,c[2]*.86,1)
 hs.inputs['Hue'].default_value=.470
 S.cycles.use_light_tree=False
+if CUT=='C':
+    # scene du steak : viande juteuse, fond chaud, fumee en volutes fines
+    D=bpy.data
+    def lum(n,e,sx=None,sy=None,loc=None):
+        o=D.objects[n];o.data.energy=e
+        if sx:o.data.size=sx;o.data.size_y=sy
+        if loc:o.location=loc;o.rotation_euler=(Vector((FX,FY,.35))-Vector(loc)).to_track_quat('-Z','Y').to_euler()
+    lum('pcle',95,.8,.8,(FX-3.4,FY-1.2,3.0));lum('pcontre',230,2.2,.45,(FX+2.4,FY+3.0,2.0));lum('amb',170)
+    if PASS=='beau':
+        
+        for q in(light('fond',(FX-2.4,3.6,3.4),(FX-1.6,6.2,.3),95,2.5,1.2,(1,.55,.24)),light('fond2',(FX+3.4,3.8,3.2),(FX+3,6.2,.4),60,2,1,(1,.5,.2))):q.visible_glossy=False
+        for i,(x,y,c) in enumerate(((-3.5,4.3,(.5,.10,.02)),(-2.6,4.8,(.55,.30,.05)),(-1.2,4.5,(.14,.22,.05)),(.2,4.9,(.5,.12,.02)),(1.6,4.6,(.55,.32,.06)),(2.7,4.9,(.4,.06,.02)))):lathe('bocalc',[(0,0),(.34,0),(.34,.95),(.24,1.1),(.24,1.22),(0,1.22)],pb('bc%d'%i,c,.1,Coat_Weight=1),(FX+x,y,-.23))
+    g.inputs[1].default_value=.30;g.inputs[2].default_value=.55;g.inputs[3].default_value=.35;p.inputs['Coat Roughness'].default_value=.07;q=p.inputs['Roughness'].links[0].from_node;q.inputs[3].default_value=.42;q.inputs[4].default_value=.72;p.inputs['Specular IOR Level'].default_value=.38
+    for x in MEAT.node_tree.nodes:
+        if x.type=='VALTORGB':
+            for e in x.color_ramp.elements:
+                c=e.color
+                if max(c[:3])<.9:e.color=(c[0]*.98,c[1]*.80,c[2]*.66,1)
+    for o,mp,d,ds,sd in SMOKE:
+        if o.name[:2] in('v2','v3'):
+            nt=o.data.materials[0].node_tree;d.inputs[1].default_value=1.25*ds;mp.inputs['Scale'].default_value=(1.25,.42,1)
+            for x in nt.nodes:
+                if x.type=='TEX_NOISE':x.inputs['Distortion'].default_value=.55
+                if x.type=='MAP_RANGE':x.inputs[1].default_value=.38;x.inputs[2].default_value=.84
+            gr=[x for x in nt.nodes if x.type=='TEX_GRADIENT'][0];w_=nt.nodes.new('ShaderNodeMath');w_.operation='POWER';w_.inputs[1].default_value=1.5;to=gr.outputs[0].links[0].to_socket;nt.links.new(gr.outputs[0],w_.inputs[0]);nt.links.new(w_.outputs[0],to)
 def alleger():
     # supprime l'invisible, fige les modificateurs : la preparation de chaque image devient bien plus courte
     keep=set(MBO)|{q[0] for q in SMOKE}|{q[0] for q in BUB}|set(FLM)|{stk,BALL,cr1,cr2}|set(LT)|{bpy.data.objects[q['tb']] for q in LT}
