@@ -120,7 +120,7 @@ window.seek=async t=>{
  set(seg,{y:(1-spr(t-11.9,2,.62))*200,op:t>11.9?1-sg(t,19.85,20):0});let p=0,sp=0;for(let i=1;i<4;i++){const a=sg(t,TS[i]-.06,TS[i]+.3);p+=spr(t-TS[i]+.06,2.3,.6);sp+=Math.sin(a*Math.PI);}
  blob.style.transform=`translateX(${p*SW}px) scale(${1+.28*sp},${1-.16*sp})`;sl.forEach((e,i)=>e.style.opacity=lp(.62,1,cl(1-Math.abs(p-i))));
  cta._d='flex';const cu=t-32.5;set(cta,{s:cu>0?spr(cu,2,.5)*(1+.02*bump(t)):0,op:cu>0?1:0});
- SH.style.opacity=Math.max(sg(t,5.4,5.5)*(1-sg(t,5.95,6.05)),sg(t,7.4,7.5)*(1-sg(t,8.95,9)));
+ SH.style.opacity=Math.max(sg(t,5.4,5.5)*(1-sg(t,5.95,6.05)),sg(t,7.4,7.5)*(1-sg(t,8.95,9)),sg(t,26.45,26.6)*(1-sg(t,27.45,27.6)));
  TX.forEach(f=>f(t));white(t);
 };
 document.fonts.load('700 40px "Inter Display"').then(()=>window.ready=true);
