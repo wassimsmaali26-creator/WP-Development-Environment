@@ -270,6 +270,8 @@ def cr(k,t):
         if j==0 or j==len(K)-1:return Vector((0,0,0))
         a=(g(j)-g(j-1))/(K[j][0]-K[j-1][0]);b=(g(j+1)-g(j))/(K[j+1][0]-K[j][0]);return Vector([0 if a[i]*b[i]<=0 else 2*a[i]*b[i]/(a[i]+b[i]) for i in range(3)])
     h=t1-t0;m0,m1=tan(i)*h,tan(i+1)*h;return (2*u**3-3*u*u+1)*g(i)+(u**3-2*u*u+u)*m0+(-2*u**3+3*u*u)*g(i+1)+(u**3-u*u)*m1
+# petits ecarts : aucune tranche ne doit en traverser une autre (calcules par opti2.py)
+ECART={'to1':(.204,.068,.004,-.243,-.002),'on1':(.4,.324,.199,.106,.107),'on0':(-.002,-.061,.142,-.085,-.22)}
 def pose(t):
     sq=0;fs=2.2*(1-math.exp(-max(0,t-J)/2.2))
     if J-.28<t<J:sq=.16*math.sin(math.pi*sg(t,J-.28,J)**.8)
@@ -278,6 +280,8 @@ def pose(t):
         h=Vector(g['h']);z,dx,dy,rt=AIR[k];d=e*(1+.05*math.sin(fl*.9+z*2)*(e));
         x=lp(h.x*(1+sq*.4),h.x*.25+dx,d);y=lp(h.y,h.y*.25+dy,d);zz=lp(h.z*(1-sq),z*1.0+.10*fs*(1 if z>1.5 else .45),d);g.location=(x,y,zz)
         g.rotation_euler=(rt[0]*e+(.13*fs+.10*math.sin(fl*.8+z*3))*(.5 if k in('bot','top','patty') else 1)*(1 if rt[0]>0 else -1)*(e>0),rt[1]*e,g.get('rz',0)+(.35 if k=='ch1' else 0)+rt[2]*.35*e+.20*fl*(rt[2] if k[:2] in('on','pi') else .35*rt[2]));s=1+sq*.10;g.scale=(s,s,1-sq)
+        if k in ECART:
+            c=ECART[k];u=sg(t,4.22,5.45);u=u*u*u*(u*(6*u-15)+10);g.location=Vector(g.location)+Vector(c[:3])*u;r=g.rotation_euler;g.rotation_euler=(r[0]+c[3]*u,r[1]+c[4]*u,r[2])
     for i,o in enumerate(FS):
         r=Vector(o['r']);o.location=r+(Vector((r.x*2.2,r.y*2.2,.5+.4*(i%5)/4))*e*(.5+.12*fs))*(.6+.1*(i%7));o.rotation_euler=(e*i+fl,e*i*.7,0)
     for i,(o,p) in enumerate(DR):
@@ -327,7 +331,7 @@ if PASS!='beau' or CUT=='V':
             if o.type=='MESH' and len(o.data.polygons)>700:
                 
                 if o.name.startswith(('patty','steak')):
-                    q=o.modifiers.new('w','WELD');q.merge_threshold=.004;q=o.modifiers.new('d','DECIMATE');q.ratio=.07
+                    q=o.modifiers.new('w','WELD');q.merge_threshold=.004;q=o.modifiers.new('d','DECIMATE');q.ratio=.05
                 else:q=o.modifiers.new('d','DECIMATE');q.ratio=max(.004,520/len(o.data.polygons))
     if CUT=='V':
         n.remove(e0);tr=n.new('ShaderNodeBsdfTransparent');tr.inputs[0].default_value=(.93,.94,1,1);l.new(tr.outputs[0],mx.inputs[1]);S.cycles.transparent_max_bounces=40;e1.inputs[1].default_value=.9
