@@ -93,13 +93,13 @@ seeds=P['Sementes'];dz={'bot':0,'top':.10}
 grp('bot',[L['Pao'][0]]);
 pt=patty(.60,.088,'patty');pt.location=(0,.03,.212);PC['patty']=pt;pt['h']=list(pt.location)
 # cheddar : tranche carree qui tombe et fond sur le steak
-def cheese(name,z,rot,w=.63):
+def cheese(name,z,rot,w=.61):
     N=110;v=[];f=[]
     for i in range(N+1):
         for j in range(N+1):
             a,b=(i/N-.5)*2,(j/N-.5)*2;m=max(abs(a),abs(b));rr=math.hypot(a,b);co=1-.055*(min(abs(a),abs(b))/max(m,1e-6))**6;x=a*w*co;y=b*w*co;r=math.hypot(x,y);an=math.atan2(y,x)
             ov=max(0,r-.50);coul=.10*max(0,ov-.10)*(1+math.sin(9*an+1.3))*(.6+.4*math.sin(4*an))
-            d=-1.05*ov**1.35-coul+.010*noise.noise(Vector((x*3.1,y*3.1,z*9)))+.004*noise.noise(Vector((x*9,y*9,z*5)))
+            d=-.82*ov**1.35-coul+.010*noise.noise(Vector((x*3.1,y*3.1,z*9)))+.004*noise.noise(Vector((x*9,y*9,z*5)))
             k=1-.34*ov;v.append((x*k,y*k,d))
     for i in range(N):
         for j in range(N):a=i*(N+1)+j;f.append((a,a+1,a+N+2,a+N+1))
@@ -107,7 +107,7 @@ def cheese(name,z,rot,w=.63):
     for q in me.polygons:q.use_smooth=True
     o=obj(name,me,CH);m=o.modifiers.new('t','SOLIDIFY');m.thickness=.026;m.offset=1;m.edge_crease_rim=0;b=o.modifiers.new('b','BEVEL');b.width=.010;b.segments=4;b.limit_method='ANGLE';b.angle_limit=1;u=o.modifiers.new('ss','SUBSURF');u.levels=0;u.render_levels=1;o.location=(0,.03,z);o.rotation_euler=(0,0,rot);PC[name]=o;o['h']=[0,.03,z];return o
 CH=pb('cheddar',(.97,.45,.028),.30,Subsurface_Weight=.28,Subsurface_Scale=.045,Coat_Weight=.38,Coat_Roughness=.16)
-cheese('ch1',.318,.35)
+cheese('ch1',.343,.35)
 def lift(o,z):
     o['h']=[o['h'][0],o['h'][1],o['h'][2]+z];return o
 ONW=pb('oignon',(.93,.86,.90),.16,Subsurface_Weight=.5,Subsurface_Scale=.05,Coat_Weight=.6,Coat_Roughness=.05);ONP=pb('oignonP',(.36,.03,.16),.18,Subsurface_Weight=.2,Subsurface_Scale=.03,Coat_Weight=.7)
@@ -405,6 +405,7 @@ if mode=='liste':
     for nom,t in _j.load(open(A[4])):
         fn=os.path.abspath(f"{A[3]}/{nom:04d}.jpg")
         if os.path.exists(fn):continue
+        if time.time()>float(os.environ.get('LIMITE','9e9')):os._exit(7)
         q=time.time();poser(t);S.cycles.seed=nom;bpy.context.view_layer.update();S.render.filepath=fn[:-4]+'_tmp.jpg';bpy.ops.render.render(write_still=True);os.replace(fn[:-4]+'_tmp.jpg',fn);print('IMG %d %.2f %.1fs'%(nom,t,time.time()-q),flush=True)
     sys.exit(0)
 for t in TS:
