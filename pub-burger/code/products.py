@@ -2,7 +2,7 @@ import bpy,sys,math,random,os,glob
 from mathutils import Vector,Matrix
 A=sys.argv[sys.argv.index('--')+1:];W,SP=int(A[0]),int(A[1])
 C={'basket':('8980127f',(0,0,.62),(.20,.03,.55),(.75,1,.12),(.45,.1,1),1.55),'parfum':('c6de4b72',(0,0,-.35),(.42,.13,.02),(1,.62,.2),(1,.3,.08),1.35),'sac':('dcc5c73c',(0,0,.4),(.30,.015,.10),(1,.72,.72),(1,.25,.5),1.5),
-'bague':('052e699d',(0,0,.5),(.02,.05,.22),(.6,.75,1),(.35,.2,1),1.15),'lunettes':('00d1cb5a',(0,0,.35),(.40,.05,.015),(1,.75,.35),(1,.25,.12),1.2),'casque':('b12a7fb7',(0,0,.5),(.01,.07,.30),(.35,.65,1),(.1,.9,1),1.5)}
+'bague':('052e699d',(0,0,.5),(.02,.05,.22),(.6,.75,1),(.35,.2,1),1.15),'lunettes':('00d1cb5a',(0,0,.35),(.012,.045,.085),(1,.78,.4),(1,.55,.15),1.3),'casque':('b12a7fb7',(0,0,.5),(.01,.07,.30),(.35,.65,1),(.1,.9,1),1.5)}
 def mat(n,c,r=.4,**k):
     m=bpy.data.materials.new(n);m.use_nodes=True;p=m.node_tree.nodes['Principled BSDF'];p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=r
     for a,v in k.items():p.inputs[a.replace('_',' ')].default_value=v
