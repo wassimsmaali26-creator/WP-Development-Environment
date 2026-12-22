@@ -18,7 +18,7 @@ VOR='ShaderNodeTexVoronoi'
 bun=mats(L['Pao'][1])[0];det(bun,9,.35,.02);det(bun,55,.45,.006,rough=(.22,.5),rs=6)
 le=mats(L['Alface'][0])[0];det(le,7,.5,.02,VOR);det(le,38,.4,.005,rough=(.16,.42),rs=9)
 to=mats(L['Tomate'][0])[0];det(to,22,.4,.008);det(to,70,.25,.003,VOR,rough=(.05,.25),rs=8)
-det(CH,26,.22,.006);det(CH,4,.25,.02,rough=(.16,.42),rs=7)
+det(CH,26,.22,.006);det(CH,2,.12,.02,rough=(.22,.32),rs=2)
 det(MEAT,48,.7,.008);det(MEAT,120,.4,.003,rough=(.10,.42),rs=11)
 for m in(ONW,ONP):det(m,16,.35,.006,stretch=(1,1,5),rough=(.08,.28),rs=9)
 for m in(PK,PKD):det(m,30,.45,.006,rough=(.08,.3),rs=9)
@@ -29,7 +29,7 @@ det(iron,45,.6,.01,rough=(.35,.75),rs=8);det(dark,60,.25,.004,rough=(.2,.55),rs=
 for m in pan.data.materials:det(m,70,.35,.006,rough=(.25,.6),rs=5)
 det(tile,1.7,.3,.05);det(tile,24,.18,.008,rough=(.06,.5),rs=1.3)
 n_,l_,p_=nodes(tile);bk_=[q for q in n_ if q.type=='TEX_BRICK'][0];bb=n_.new('ShaderNodeBump');bb.invert=True;bb.inputs['Strength'].default_value=.9;bb.inputs['Distance'].default_value=.05;l_.new(bk_.outputs['Fac'],bb.inputs['Height']);l_.new(p_.inputs['Normal'].links[0].from_socket,bb.inputs['Normal']);l_.new(bb.outputs[0],p_.inputs['Normal'])
-det(duct,2.2,.45,.10,VOR);det(duct,40,.3,.01,stretch=(1,1,.08),rough=(.12,.5),rs=1.6)
+det(duct,.5,.12,.08);det(duct,55,.10,.004,stretch=(1,1,.04),rough=(.24,.36),rs=.8)
 det(roof,22,.7,.04,rough=(.04,.75),rs=.35);det(bl,1.5,.3,.05,rough=(.3,.8),rs=.5)
 PERL=pb('perle',(.95,.97,1),.02,Alpha=.16,Specular_IOR_Level=1,Coat_Weight=1,Coat_Roughness=.01);JUS=pb('jusp',(1,.55,.18),.03,Alpha=.3,Specular_IOR_Level=1,Coat_Weight=1,Coat_Roughness=.01)
 # gouttes posees sur les legumes

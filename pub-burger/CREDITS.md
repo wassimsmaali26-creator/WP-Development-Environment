@@ -6,6 +6,15 @@ Modèles 3D sous licence CC-BY (Sketchfab, via Objaverse), modifiés pour le fil
 - Poêle en fonte : Irina.Tuchna
 - Tomate : mosheca
 - Oignon rouge : thesidekick
+- Basket : Xeofrios
+- Parfum : pedrofbfranca
+- Sac : gpetr5288
+- Bague : muratgt
+- Lunettes : Kimppo
+- Casque : re1monsen
+- Ordinateur : CG_Soul_Motion
+
+Bruitages : enregistrements Freesound sous licence CC0 (aucun crédit obligatoire). Musique provisoire : Mixkit n° 132.
 
 Le reste (cheddar, steak, anneaux d'oignon, cornichons, cuisine, conduit, toit, enseigne) est construit par le code.
 

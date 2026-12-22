@@ -161,12 +161,14 @@ def quad(name,vs,fs,mat):me=bpy.data.meshes.new(name);me.from_pydata(vs,[],fs);r
 HB,HT=6.2,9.2;ro=lambda s,z:[(FX-s,FY-s,z),(FX+s,FY-s,z),(FX+s,FY+s,z),(FX-s,FY+s,z)]
 quad('hotte',ro(3.6,HB-.6)+ro(3.6,HB)+ro(1.5,HT),[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,9,8),(5,6,10,9),(6,7,11,10),(7,4,8,11)],steel)
 for sx in(-1,1):box('led',(.35,2.6,.05),(FX+sx*2.7,FY,HB-.05),em('led',(1,.82,.6),4))
-duct=pb('conduit',(.55,.56,.58),.24,Metallic=1);bump(duct,1.6,.25,.08);ZT=33
+duct=pb('conduit',(.62,.64,.68),.24,Metallic=1);bump(duct,.7,.10,.05);ZT=33
 quad('conduit',ro(1.5,HT)+ro(1.5,ZT),[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],duct)
 for i in range(14):
     z=HT+.6+i*1.75
     for sx,sy in((1,0),(-1,0),(0,1),(0,-1)):box('joint',(.09 if sx else 3,.09 if sy else 3,.16),(FX+sx*1.47,FY+sy*1.47,z),duct,.02)
-    if i%3==1:box('feu',(.05 if i%2 else 1.2,1.2 if i%2 else .05,.07),(FX+(1.44 if i%2 else 0),FY+(0 if i%2 else 1.44),z+.8),em('ambre%d'%i,(1,.42,.1),26))
+    if i%2==0:
+        BL=em('blanc%d'%i,(.93,.97,1),9)
+        for sx,sy in((1,0),(-1,0),(0,1),(0,-1)):box('feu',(.05 if sx else 2.86,.05 if sy else 2.86,.09),(FX+sx*1.44,FY+sy*1.44,z+.85),BL)
 # ---------- toit, enseigne, ville
 roof=pb('toit',(.05,.052,.06),.4);bump(roof,3,.4,.05)
 for s,x,y in(((40,18.5),FX,FY-10.75),((40,24),FX,FY+13.5)):box('toit',(s[0],s[1],.6),(x,y,31.6),roof)
@@ -202,7 +204,7 @@ def veil(name,loc,size,dens,scale,col=(1,.95,.88),seed=0):
     a=n.new('ShaderNodeMath');a.operation='MULTIPLY';l.new(r.outputs[0],a.inputs[0]);l.new(g.outputs[0],a.inputs[1]);d=n.new('ShaderNodeMath');d.operation='MULTIPLY';d.inputs[1].default_value=dens;l.new(a.outputs[0],d.inputs[0]);l.new(d.outputs[0],mix.inputs[0]);l.new(tr.outputs[0],mix.inputs[1]);l.new(e.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],out.inputs[0])
     me=bpy.data.meshes.new(name);sx,sy=size;me.from_pydata([(-sx/2,-sy/2,0),(sx/2,-sy/2,0),(sx/2,sy/2,0),(-sx/2,sy/2,0)],[],[(0,1,2,3)]);o=obj(name,me,m);o.location=loc;o.visible_shadow=False;o.visible_glossy=False;o.visible_diffuse=False;SMOKE.append((o,mp,d,dens,seed));return o
 veil('v1',(-.1,.9,1.5),(2.6,3.6),.55,3,seed=1);veil('v2',(FX-.2,FY+.5,2.1),(3.2,4),1.0,3,seed=2);veil('v3',(FX+.5,FY+1.1,2.2),(2.6,3.4),.7,3.6,seed=3)
-for i in range(4):veil('vc%d'%i,(FX,FY,12+i*5.6),(3,3),.75,3,(1,.8,.6),seed=5+i)
+for i in range(4):veil('vc%d'%i,(FX,FY,12+i*5.6),(3,3),.5,3,(.92,.96,1),seed=5+i)
 veil('vt',(FX,FY+1.5,36),(7,8),.9,3,(1,.55,.35),seed=11)
 # ---------- lumieres
 light('cle',(-3.4,-2.6,4.6),(0,0,.9),190,1.6,2.4,(1,.87,.7));light('contre',(2.6,3.4,3.6),(0,0,1.2),330,1.2,2.8,(1,.62,.3));light('contre2',(-3.2,3,2.4),(0,0,1.2),170,.8,2.6,(.55,.72,1));light('face',(1.6,-5,1.2),(0,0,1),45,3,2,(1,.93,.85))
