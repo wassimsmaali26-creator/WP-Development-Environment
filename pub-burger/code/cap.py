@@ -104,7 +104,7 @@ if ST=='matiere':
 if ST=='camera':
     cu=bpy.data.objects['Trajet caméra'];cam=S.camera
     def c0():
-        sh('SOLID');clean();v3().overlay.show_extras=True;cam.animation_data_clear();cam.data.animation_data_clear();cam.data.display_size=2.6;cam.data.lens=35;cam.rotation_mode='QUATERNION'
+        sh('SOLID');clean();v3().overlay.show_extras=True;cam.animation_data_clear();cam.data.animation_data_clear();cam.data.display_size=3.4;cu.data.bevel_depth=.11;cu.color=(1,.32,.02,1);v3().shading.color_type='OBJECT';C.preferences.view.ui_line_width='THICK';cam.data.lens=35;cam.rotation_mode='QUATERNION'
         for o in bpy.data.collections['Conduit'].objects:o.display_type='WIRE'
         for o in bpy.data.collections['Lumières'].objects:o.hide_viewport=True
         for x in(bpy.data.collections['Cuisine'].objects):
