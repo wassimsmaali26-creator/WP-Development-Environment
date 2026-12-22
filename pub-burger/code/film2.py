@@ -279,7 +279,10 @@ if PASS!='beau' or CUT=='V':
     if PASS=='fil' or CUT=='V':
         for o in S.objects:
             if o.type=='MESH' and len(o.data.polygons)>700:
-                q=o.modifiers.new('d','DECIMATE');q.ratio=max(.004,520/len(o.data.polygons))
+                
+                if o.name.startswith(('patty','steak')):
+                    q=o.modifiers.new('w','WELD');q.merge_threshold=.004;q=o.modifiers.new('d','DECIMATE');q.ratio=.07
+                else:q=o.modifiers.new('d','DECIMATE');q.ratio=max(.004,520/len(o.data.polygons))
     if CUT=='V':
         n.remove(e0);tr=n.new('ShaderNodeBsdfTransparent');tr.inputs[0].default_value=(.93,.94,1,1);l.new(tr.outputs[0],mx.inputs[1]);S.cycles.transparent_max_bounces=40;e1.inputs[1].default_value=.9
         w.node_tree.nodes['Background'].inputs[0].default_value=(.004,.007,.03,1)
