@@ -16,6 +16,6 @@ Modèles 3D sous licence CC-BY (Sketchfab, via Objaverse), modifiés pour le fil
 
 Bruitages : enregistrements Freesound sous licence CC0 (aucun crédit obligatoire). Musique provisoire : Mixkit n° 132.
 
-Le reste (cheddar, steak, anneaux d'oignon, cornichons, cuisine, conduit, toit, enseigne) est construit par le code.
+Le reste (cheddar, steak, anneaux d'oignon, cornichons, cuisine, conduit) est construit par le code.
 
-« Maison Croc » est un nom inventé, non vérifié comme marque.
+Film final : `pub_burger_final_1440p.mp4` (32 s, 1440 x 2560, 24 images par seconde).

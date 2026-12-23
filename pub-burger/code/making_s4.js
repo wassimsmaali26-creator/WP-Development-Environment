@@ -13,19 +13,19 @@ function set(e,o){const{x=0,y=0,s=1,sx=1,sy=1,r=0,rx=0,ry=0,z=0,op=1,bl=0}=o;
  e.style.opacity=op;e.style.filter=bl>.2?`blur(${bl.toFixed(1)}px)`:'none';}
 const show=(e,v)=>{e.style.display=v?'block':'none';return v;};
 const IM={},ld=src=>IM[src]||(IM[src]=new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error('manque '+src));i.src=src;}));
-let TF=0;const ff=(d,a,z)=>ld(`B/F/${d}/${String(Math.min(z,Math.max(a,Math.round(TF*24)))).padStart(4,'0')}.jpg`);
+let TF=0;const ff=(d,a,z)=>ld(`B/F2/${d}/${String(Math.min(z,Math.max(a,Math.round(TF*24)))).padStart(4,'0')}.jpg`);
 const lin=x=>x,Q=.5,bump=t=>Math.exp(-9*(((t+1e-6)%Q)));
 const Cs=t=>kf(t,[[24,5.05],[26,7.4,lin],[27,8.2,lin],[28.6,10.1,lin],[29.8,11.0,lin],[31,12.4,lin],[33.6,14.4,lin]]);
-const cimg=()=>ff('c',576,684);
+const cimg=()=>ff('c',576,676);
 const mkc=(p,s)=>{const c=mk(p,`<canvas width="1440" height="2560" style="${s};${/width/.test(s)?'':'width:1080px;height:1920px'}"></canvas>`),x=c.getContext('2d');x.scale(4/3,4/3);x.imageSmoothingQuality='high';return[c,x];};
 // ---------- le bureau et son PC
 const RM=mk(st,'<div class="F" style="transform-origin:0 0"></div>');mk(RM,'<img src="B/pc/bureau.jpg" style="position:absolute;width:1080px;height:1920px">');
 const UW=1632,UH=960,K=.68,RA=[436.6,24.6,475.3,845],RB=[444,49,460,817];let M=null;
 const ui=mk(RM,`<div class="L" style="width:${UW}px;height:${UH}px;transform-origin:0 0;overflow:hidden;background:#303030"></div>`);
 const bc=mk(ui,'<canvas width="2400" height="1412" style="position:absolute;left:0;top:0;width:1632px;height:960px"></canvas>'),bx=bc.getContext('2d');bx.imageSmoothingQuality='high';
-const bl=(d,k)=>ld(`B/bl/${d}/${typeof k=='string'?k:String(k).padStart(4,'0')}.jpg`);
+const bl=(d,k)=>ld(`B/bl3/${d}/${typeof k=='string'?k:String(k).padStart(4,'0')}.jpg`);
 const PDN=['parfum','basket','bague','sac','lunettes','casque'];
-async function blender(t){const q=t<12?['vue','vue']:t<14?['forme',Math.min(47,Math.floor((t-12)*24+.01))]:t<16?['matiere',Math.min(23,Math.floor((t-14)*12+.01))]:t<18?['lumiere',Math.min(16,Math.floor((t-16)*8+.01)+1)]:t<20?['camera',Math.min(47,Math.floor((t-18)*24+.01))]:t<21?['vue','vue']:['vue',PDN[Math.min(5,Math.floor((t-21)*2+.01))]];
+async function blender(t){const q=t<12?['vue','vue']:t<14?['forme',Math.min(47,Math.floor((t-12)*24+.01))]:t<16?['matiere',Math.min(23,Math.floor((t-14)*12+.01))]:t<18?['lumiere',(k=>{const v=(t-16)*2-k;return k*4+(v<.1?1:v<.22?2:v<.36?3:4)})(Math.min(3,Math.floor((t-16)*2+.001)))]:t<20?['camera',Math.min(47,Math.floor((t-18)*24+.01))]:t<21?['vue','vue']:['vue',PDN[Math.min(5,Math.floor((t-21)*2+.01))]];
  bx.globalAlpha=1;bx.drawImage(await bl(...q),0,0,2400,1412);
  const p={12:['vue','vue'],14:['forme',47],16:['matiere',23],18:['lumiere',16],20:['camera',47]}[2*Math.floor(t/2+.0001)];if(p&&t<20.3){const u=sg(t,2*Math.floor(t/2+.0001),2*Math.floor(t/2+.0001)+.16);if(u<1){bx.globalAlpha=1-u;bx.drawImage(await bl(...p),0,0,2400,1412);bx.globalAlpha=1;}}}
 const [cv,cx]=mkc(ui,`position:absolute;`);
@@ -91,7 +91,7 @@ window.seek=async(t,tf)=>{TF=tf??t;
  if(t<12.4)full(await ff('a',0,288));
  const dx=kf(t,[[6,0],[6.4,560,o5],[7,560],[7.3,800,o5],[7.5,800],[7.85,300,o5],[8,300],[8.4,700,o5],[8.5,700],[8.9,540,o5],[9,540],[9.12,-20,i2]]);
  if(t>6&&t<9.12){const f=await ff('fil',144,219);clip(0,0,dx,1920,()=>full(f));}
- if(t>=20&&t<21.3){const f=await ld('B/F/a/0480.jpg'),y=wy(t,20);clip(0,y,1080,1920,()=>{cx.filter=`blur(${lp(0,30,sg(t,20.3,20.9))}px)`;cx.drawImage(f,-60,-106,1200,2132);cx.filter='none';});line(y);}
+ if(t>=20&&t<21.3){const f=await ld('B/F2/a/0480.jpg'),y=wy(t,20);clip(0,y,1080,1920,()=>{cx.filter=`blur(${lp(0,30,sg(t,20.3,20.9))}px)`;cx.drawImage(f,-60,-106,1200,2132);cx.filter='none';});line(y);}
  for(let i=0;i<6;i++){const a=21+i*Q;if(t>=a&&t<a+Q+.3){const f=await ld(`B/prod/${PD[i]}.jpg`),y=wy(t,a,.2),z=1.16-.13*o3(sg(t,a,a+.6));clip(0,y,1080,1920,()=>{cx.save();cx.translate(540,960);cx.scale(z,z);cx.rotate(.03*(1-o3(sg(t,a,a+.4)))*(i%2?1:-1));cx.drawImage(f,-540,-960,1080,1920);cx.restore();});line(y);}}
  if(t>=24){const f=await cimg(),y=wy(t,24,.25);clip(0,y,1080,1920,()=>full(f));line(y);}
  // --- camera

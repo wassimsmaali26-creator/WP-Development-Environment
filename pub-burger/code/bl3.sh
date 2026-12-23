@@ -1,0 +1,3 @@
+CUT=A PASS=beau NET=1 blender -b --factory-startup --python prep3.py > bl3/b.log 2>&1; [ -s bl3/scene.blend ] || { echo RATE; tail -5 bl3/b.log bl3/log.txt; exit; }
+c(){ LIBGL_ALWAYS_SOFTWARE=1 STEP=$1 timeout 1500 xvfb-run -a -s "-screen 0 2400x1412x24 +extension GLX" blender --factory-startup --window-geometry 0 0 2400 1412 bl3/scene.blend --python cap3.py > bl3/g_$1.log 2>&1; for f in bl3/$1/*.png bl3/$1.png; do [ -f $f ] && convert $f -quality 91 ${f%.png}.jpg && rm $f; done; echo $1 $(ls bl3/$1 | wc -l) $(tail -1 bl3/cap_$1.txt); }
+(c vue; c forme; c matiere) & (c camera) & wait; c lumiere; date -u
