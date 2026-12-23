@@ -414,6 +414,7 @@ if CUT=='C':
                 if x.type=='TEX_NOISE':x.inputs['Distortion'].default_value=.55
                 if x.type=='MAP_RANGE':x.inputs[1].default_value=.38;x.inputs[2].default_value=.84
             gr=[x for x in nt.nodes if x.type=='TEX_GRADIENT'][0];w_=nt.nodes.new('ShaderNodeMath');w_.operation='POWER';w_.inputs[1].default_value=1.5;to=gr.outputs[0].links[0].to_socket;nt.links.new(gr.outputs[0],w_.inputs[0]);nt.links.new(w_.outputs[0],to)
+if os.environ.get('VOL'):exec(open('vol2.py').read())
 def alleger():
     # supprime l'invisible, fige les modificateurs : la preparation de chaque image devient bien plus courte
     keep=set(MBO)|{q[0] for q in SMOKE}|{q[0] for q in BUB}|set(FLM)|{stk,BALL,cr1,cr2}|set(LT)|{bpy.data.objects[q['tb']] for q in LT}
