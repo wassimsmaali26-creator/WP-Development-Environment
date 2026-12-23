@@ -19,6 +19,7 @@ for i in range(9):
 for o in set(S.objects)-_n0:fond(o)
 for i,x in enumerate((-4,1.5,7)):
     q=light('mur%d'%i,(x,-6.9,4.6),(x,-9.3,1.8),170,2.5,.8,(1,.58,.28));q.visible_camera=False;q.visible_glossy=False
+exec(open('oignon.py').read())
 _base=pose
 def pose(x):
     _base(tobj(x));vobj(x);w=env(x);p,l,f,a,r,fo=vcam(x);d=(l-p);n=d.normalized();rt=n.cross(Vector((0,0,1))).normalized();up=rt.cross(n);R=Matrix((rt,up,-n)).transposed()@Matrix.Rotation(r,3,'Z')
@@ -27,6 +28,7 @@ def pose(x):
     for o,_ in DR:
         q=o.location-p;s=q.dot(h);pp=q-h*s;m=pp.length;e=w*math.exp(-(s/.55)**2)
         if m<.8 and e>.001:o.location=o.location+pp.normalized()*(((m**4+.26**4)**.25)-m)*e
+    for q in VEIN:q.outputs[0].default_value=sm(x,.05,.8)*(1-sm(x,5.0,6.1))
     for q in SMOKE:
         if q[0].name=='v1':q[2].inputs[1].default_value=q[3]*(1-w);q[0].rotation_quaternion=(p-q[0].location).to_track_quat('Z','Y')
 flou=lambda t:True
