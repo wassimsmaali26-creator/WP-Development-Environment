@@ -58,7 +58,7 @@ const CP=[0,1].map(k=>{const e=mk(st,`<div class="L" style="left:90px;top:${CY[k
 const NV={forme0:85,forme1:85,matiere0:85,matiere1:85,lumiere0:85,lumiere1:85,camera0:1,camera1:85};
 async function compare(T){const i=T>=17&&T<33?Math.floor((T-17)/4):-1,v=i<0?-1:T-17-4*i,on=v>GO[0]&&v<4-1e-3;show(xo,false);if(!on){CP.forEach(c=>show(c.e,false));return;}
  const s=1-sg(v,FI,3.99);set(xo,{op:.96*o3(sg(v,GO[0]-.1,GO[0]+.3))*s});
- for(const k of[0,1]){const c=CP[k],u=v-GO[k],a=o3(sg(u,0,.45));set(c.e,{y:(1-a)*46,op:a*s});if(u<=0)continue;c.tx.forEach((d,j)=>show(d,j==i));c.vo.style.opacity=k?0:.42*sg(v,GO[1],GO[1]+.4);
+ for(const k of[0,1]){const c=CP[k],u=v-GO[k],a=o3(sg(u,0,.45));set(c.e,{y:(1-a)*46,op:a*s});if(u<=0)continue;c.tx.forEach((d,j)=>show(d,j==i));c.vo.style.opacity=k?0:.16*sg(v,GO[1],GO[1]+.4);
   const d=EV[i][0]+k,n=NV[d]||1,f=Math.max(0,Math.min(n-1,Math.round((v-GO[0])*24)));c.x.drawImage(await ld(`B/${window.EXDIR||'F2/x'}/${d}/${String(f).padStart(4,'0')}.jpg`),0,0,1200,715);}}
 const cta=mk(st,""")
 R("...XL.flat().map(q=>[q[0],{lum:.9,plus:0,flou:1.4}])","...CP.map(c=>[c.g,{lum:.95,plus:0,flou:1.2}])")

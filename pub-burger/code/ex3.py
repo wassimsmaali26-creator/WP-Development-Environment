@@ -18,7 +18,12 @@ if VUE=='forme0':
     for q in d_.data.polygons:q.use_smooth=True
     for o in tout(PC['patty']):o.hide_render=True
 if VUE=='matiere0':
-    m_=pb('plastique',(.17,.062,.028),.24,Specular_IOR_Level=.6);PT_.data.materials.clear();PT_.data.materials.append(m_)
+    # chocolat fondu : relief adouci, une seule couleur, bien brillant
+    CH=int(os.environ.get('CHOCO','1'));it,co,ro=[(6,(.17,.062,.028),.22),(22,(.25,.086,.032),.27),(45,(.34,.125,.045),.14)][CH]
+    m_=pb('plastique',co,ro,Specular_IOR_Level=.6);PT_.data.materials.clear();PT_.data.materials.append(m_)
+    mo=PT_.modifiers.new('lisse','SMOOTH');mo.factor=.8;mo.iterations=it
+    for q in PT_.data.polygons:q.use_smooth=True
+    print('CHOCO',CH,len(PT_.data.vertices),[m.type for m in PT_.modifiers],flush=True)
 def lum(n,en,loc=None,col=None,sx=None,sy=None,cib=None):
     o=EL[n];o.data.energy=en
     if col:o.data.color=col
@@ -26,7 +31,7 @@ def lum(n,en,loc=None,col=None,sx=None,sy=None,cib=None):
     if loc:o.location=loc;o.rotation_euler=(Vector(cib or PC0)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
 bg=w.node_tree.nodes['Background']
 # viande plus chaude et plus juteuse
-def viande(r,g_,b,cw=(.45,1.0),cr_=.10):
+def viande(r,g_,b,cw=(.18,.62),cr_=.17):
     for x in MEAT.node_tree.nodes:
         if x.type=='VALTORGB':
             for k_,e in enumerate(x.color_ramp.elements):
@@ -42,10 +47,10 @@ for g in PC.values():
 for o in S.objects:
     if o.name.startswith('palet'):LK.objects.link(o)
 def bon(v=0):
-    k=[(300,95,9,.0),(460,60,6,.0),(260,150,16,.0),(520,120,4,20)][v]
+    k=[(75,190,27,-6),(120,130,20,-6),(75,230,30,-6),(45,190,26,-4)][v]
     for n in('cle','contre','contre2'):EL[n].hide_render=False
     EL['contre'].light_linking.receiver_collection=LK
-    lum('contre',k[0],(1.5,2.5,1.25),(1,.66,.36),1.5,.7);lum('cle',k[1],(-2.9,.5,1.25),(1,.74,.48),.9,.9);lum('face',k[2],(-1.2,-4.2,2.2),(1,.88,.74),2,2);lum('contre2',k[3]+12,(-1.2,3.2,2.2),(1,.6,.3),1.5,1);EL['amb'].data.energy=AM*.35
+    lum('contre',k[0],(1.5,2.5,1.25),(1,.56,.26),1.5,.7);lum('cle',k[1],(-2.9,.5,1.25),(1,.72,.46),.9,.9);lum('face',k[2],(-1.2,-4.2,2.2),(1,.88,.74),2,2);lum('contre2',k[3]+12,(-1.2,3.2,2.2),(1,.6,.3),1.5,1);EL['amb'].data.energy=AM*.35
     bg.inputs[0].default_value=(.02,.018,.02,1);bg.inputs[1].default_value=.5
 def flash(v=0):
     for n in('cle','contre','contre2'):EL[n].hide_render=True
@@ -60,7 +65,7 @@ def pose(t):
     if t>=100:
         v=int(t-100);t=1.5
         if v<4:viande(*VI[0]);bon(v)
-        elif v<6:viande(*VI[v-3]);bon(1)
+        elif v<6:viande(1.7,1.02,.62,*[((.18,.62),.17),((.35,.9),.13)][v-4]);bon(0)
         else:viande(*VI[0]);flash(v-6)
     _pose(0);u=cl(t/3.5);a=lp(-.42,-.26,u);R=3.95;el=lp(.50,.47,u);L=84;f=1.6;q=PC0+Vector((0,0,-.07))
     if VUE=='camera0':a=.06;R=6.4;el=.30;L=40;f=60;q=PC0+Vector((0,0,.55))

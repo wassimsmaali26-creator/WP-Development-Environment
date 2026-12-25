@@ -21,3 +21,5 @@ Le reste (cheddar, steak, anneaux d'oignon, cornichons, cuisine, conduit) est co
 Film final : `pub_burger_final_1440p.mp4` (32 s, 1440 x 2560, 24 images par seconde).
 
 Typographie : Caprasimo (Google Fonts, licence libre OFL), à placer dans B/caprasimo.ttf pour refaire le montage.
+
+Version sobre : `pub_burger_sobre_1440p.mp4` (45 s, 1440 x 2560, 24 images par seconde). Typographies : Young Serif et Inter (licence libre OFL).
