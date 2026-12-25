@@ -10,10 +10,10 @@ Un seul côté est vrai.
 Lequel ?
 Aucun.
 Vous étiez sur un écran.
-La forme : trop parfaite, elle sonne faux. Il faut des défauts.
-Une seule couleur, c'est du chocolat. Du grain, du gras : c'est un steak.
-La lumière de face écrase tout. De côté, elle donne du relief.
-Et si tout est net, l'œil se perd. Fond flou : on voit le produit.
+Trop parfait ? Ça sonne faux. Il faut des défauts.
+Une seule couleur ? Du chocolat. Du grain, du gras : un steak.
+Lumière de face : c'est plat. De côté : ça prend vie.
+Tout est net ? On se perd. Fond flou : on voit le produit.
 Maintenant, à vous.
 Quel que soit votre produit.
 Votre décor.
