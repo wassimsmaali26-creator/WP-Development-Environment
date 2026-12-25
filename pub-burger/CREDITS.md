@@ -19,3 +19,5 @@ Bruitages : enregistrements Freesound sous licence CC0 (aucun crédit obligatoir
 Le reste (cheddar, steak, anneaux d'oignon, cornichons, cuisine, conduit) est construit par le code.
 
 Film final : `pub_burger_final_1440p.mp4` (32 s, 1440 x 2560, 24 images par seconde).
+
+Typographie : Caprasimo (Google Fonts, licence libre OFL), à placer dans B/caprasimo.ttf pour refaire le montage.
